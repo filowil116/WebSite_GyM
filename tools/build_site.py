@@ -30,7 +30,7 @@ HUB = "/servicios-legales-abogada-bogota/"  # Servicios hub (old indexed URL, re
 CONTACT = "/inicio/contacto/"
 # Online payments (header)
 PAY_PSE = "https://www.psepagos.co/PSEHostingUI/ShowTicketOffice.aspx?ID=13589"
-PAY_WOMPI = "https://checkout.wompi.co/method"
+PAY_WOMPI = "https://checkout.wompi.co/l/VPOS_QT2J80"
 MAP_LINK = "https://www.google.com/maps/search/?api=1&query=" + "Calle%2093A%20%2313-24%2C%20Edificio%20QBO%2C%20Bogot%C3%A1"
 
 def wa_link(msg):
