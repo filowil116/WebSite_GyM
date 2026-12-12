@@ -39,6 +39,83 @@
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  // ---- Carruseles (abogados y reseñas): scroll-snap nativo + flechas, puntos y teclado. Sin reproducción automática ----
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function arrowBtn(dir) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel-arrow';
+    b.setAttribute('aria-label', dir < 0 ? 'Anterior' : 'Siguiente');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+    return b;
+  }
+  document.querySelectorAll('.carousel').forEach(function (car) {
+    var track = car.querySelector('.carousel-track');
+    var slides = track.querySelectorAll('.slide');
+    var nav = document.createElement('div');
+    var prev = arrowBtn(-1), next = arrowBtn(1);
+    var dots = document.createElement('div');
+    nav.className = 'carousel-nav';
+    dots.className = 'carousel-dots';
+    nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+    car.appendChild(nav);
+    var perView = 1, pages = 1;
+
+    function stepWidth() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    function current() {
+      if (track.scrollLeft >= maxScroll() - 2) return pages - 1;
+      return Math.round(track.scrollLeft / (perView * stepWidth()));
+    }
+    function goTo(page) {
+      page = Math.max(0, Math.min(pages - 1, page));
+      track.scrollTo({ left: Math.min(page * perView * stepWidth(), maxScroll()), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    function update() {
+      var c = current();
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= maxScroll() - 2;
+    }
+    function layout() {
+      var step = stepWidth();
+      var gap = step - slides[0].getBoundingClientRect().width;
+      perView = Math.max(1, Math.floor((track.clientWidth + gap + 2) / step));
+      pages = slides.length > perView ? Math.ceil((slides.length - perView) / perView) + 1 : 1;
+      car.classList.toggle('static', maxScroll() <= 2);
+      dots.innerHTML = '';
+      for (var i = 0; i < pages; i++) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Ir al grupo ' + (i + 1) + ' de ' + pages);
+        d.addEventListener('click', goTo.bind(null, i));
+        dots.appendChild(d);
+      }
+      // Reseñas: "Leer más en Google" solo si el texto se recorta a 5 líneas
+      car.querySelectorAll('.review').forEach(function (r) {
+        var p = r.querySelector('blockquote p');
+        r.classList.toggle('clamped', p.scrollHeight > p.clientHeight + 1);
+      });
+      update();
+    }
+    prev.addEventListener('click', function () { goTo(current() - 1); });
+    next.addEventListener('click', function () { goTo(current() + 1); });
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    car.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      goTo(current() + (e.key === 'ArrowLeft' ? -1 : 1));
+    });
+    var resizeTimer;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
+    layout();
+  });
+
   // ---- Año del pie ----
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
