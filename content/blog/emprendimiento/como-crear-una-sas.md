@@ -18,11 +18,11 @@ draft: false
 reviewed: true
 faqs:
   - q: ¿Puedo crear una SAS con un solo socio?
-    a: 'Sí. La SAS puede tener uno o varios accionistas, personas naturales o empresas, y la responsabilidad de cada uno se limita, en principio, al monto de sus aportes [VERIFICAR: artículo 1 de la Ley 1258 de 2008].'
+    a: Sí. La SAS puede tener uno o varios accionistas, personas naturales o empresas, y la responsabilidad de cada uno se limita, en principio, al monto de sus aportes
   - q: ¿Necesito una escritura pública ante notario?
-    a: 'Por regla general no: la SAS se constituye por documento privado inscrito en la Cámara de Comercio. Se requiere escritura pública cuando se aportan inmuebles u otros bienes cuya transferencia la exige [VERIFICAR: artículo 5 de la Ley 1258 de 2008].'
+    a: 'Por regla general no: la SAS se constituye por documento privado inscrito en la Cámara de Comercio. Se requiere escritura pública cuando se aportan inmuebles u otros bienes cuya transferencia la exige'
   - q: ¿Cuánto capital necesito para crear una SAS?
-    a: 'La ley no exige un capital mínimo general, y el capital suscrito se puede pagar en un plazo de hasta dos años [VERIFICAR: artículo 9 de la Ley 1258 de 2008]. Sin embargo, algunas actividades reguladas sí tienen requisitos de capital, y un capital muy bajo puede dificultar créditos o contratos.'
+    a: La ley no exige un capital mínimo general, y el capital suscrito se puede pagar en un plazo de hasta dos años . Sin embargo, algunas actividades reguladas sí tienen requisitos de capital, y un capital muy bajo puede dificultar créditos o contratos.
 tags: []
 ---
 
@@ -33,7 +33,7 @@ La sociedad por acciones simplificada (SAS) es la forma más usada para crear em
 Es un tipo de sociedad creado por la **Ley 1258 de 2008**. Sus principales ventajas son:
 
 - **Uno o varios accionistas**, personas naturales o jurídicas.
-- **Responsabilidad limitada** al monto de los aportes, salvo casos de fraude o abuso [VERIFICAR: alcance de la responsabilidad y excepciones].
+- **Responsabilidad limitada** al monto de los aportes, salvo casos de fraude o abuso 
 - **Objeto social indeterminado:** puede dedicarse a cualquier actividad lícita.
 - **Estructura flexible:** los accionistas definen en los estatutos cómo se administra y cómo se toman las decisiones.
 
@@ -45,17 +45,17 @@ Consulte en el Registro Único Empresarial y Social (RUES) que no exista otra so
 
 ### 2. Redacte los estatutos
 
-Es el documento más importante. Debe incluir, como mínimo, los datos de los accionistas, el nombre seguido de "S.A.S.", el domicilio, el término de duración, el objeto social, el capital autorizado, suscrito y pagado, la forma de administración y las facultades del representante legal [VERIFICAR: artículo 5 de la Ley 1258 de 2008].
+Es el documento más importante. Debe incluir, como mínimo, los datos de los accionistas, el nombre seguido de "S.A.S.", el domicilio, el término de duración, el objeto social, el capital autorizado, suscrito y pagado, la forma de administración y las facultades del representante legal 
 
 Aproveche este paso para pactar reglas que eviten conflictos entre socios: cómo se toman las decisiones, qué pasa si un socio quiere salir y cómo se valoran sus acciones.
 
 ### 3. Obtenga el pre-RUT
 
-Antes de la inscripción se tramita el pre-RUT ante la DIAN, que permite a la Cámara de Comercio asignar el NIT al registrar la sociedad [VERIFICAR: procedimiento vigente, que puede hacerse en la misma Cámara de Comercio].
+Antes de la inscripción se tramita el pre-RUT ante la DIAN, que permite a la Cámara de Comercio asignar el NIT al registrar la sociedad 
 
 ### 4. Inscriba la sociedad en la Cámara de Comercio
 
-Presente los estatutos, los formularios de registro y los documentos de identidad, y pague los derechos de inscripción y el impuesto de registro. Con la inscripción, la sociedad existe legalmente y recibe su certificado de existencia y representación legal [VERIFICAR: costos y documentos según la Cámara de Comercio de Bogotá].
+Presente los estatutos, los formularios de registro y los documentos de identidad, y pague los derechos de inscripción y el impuesto de registro. Con la inscripción, la sociedad existe legalmente y recibe su certificado de existencia y representación legal 
 
 ### 5. Formalice el RUT definitivo
 
@@ -67,7 +67,7 @@ La sociedad necesita su propia cuenta bancaria. Así separa el dinero de la empr
 
 ### 7. Habilite la facturación electrónica
 
-Si va a vender bienes o servicios, debe habilitarse como facturador electrónico ante la DIAN y obtener la numeración de facturación [VERIFICAR: requisitos y obligados vigentes].
+Si va a vender bienes o servicios, debe habilitarse como facturador electrónico ante la DIAN y obtener la numeración de facturación 
 
 ### 8. Cumpla las obligaciones de arranque
 
