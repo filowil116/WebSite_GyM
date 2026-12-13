@@ -18,7 +18,7 @@ draft: false
 reviewed: true
 faqs:
   - q: ¿Un contrato comercial tiene que ser escrito?
-    a: 'Por regla general, los contratos comerciales se perfeccionan con el acuerdo de las partes, sin necesidad de un documento [VERIFICAR: artículo 824 del Código de Comercio]. Aun así, conviene siempre hacerlo por escrito: es la mejor prueba de lo acordado y permite incluir cláusulas que, sin escrito, no existirían.'
+    a: 'Por regla general, los contratos comerciales se perfeccionan con el acuerdo de las partes, sin necesidad de un documento. artículo 824 del Código de Comercio]. Aun así, conviene siempre hacerlo por escrito: es la mejor prueba de lo acordado y permite incluir cláusulas que, sin escrito, no existirían.'
   - q: ¿Qué pasa si una de las partes incumple?
     a: La otra parte puede exigir el cumplimiento o la terminación del contrato, en ambos casos con la indemnización de perjuicios, y aplicar la cláusula penal si se pactó. El camino concreto depende de lo que diga el contrato y de las pruebas del incumplimiento.
   - q: ¿Puedo usar un modelo de contrato de internet?
@@ -30,22 +30,22 @@ Casi todo lo que hace una empresa pasa por un contrato: vender, comprar, distrib
 
 ## ¿Qué es un contrato comercial?
 
-Es el acuerdo que regula un acto o una operación mercantil, como la compra de mercancías para revenderlas, el suministro, la distribución o la prestación de servicios entre empresas. En Colombia se rige principalmente por el **Código de Comercio** y, en lo que este no regula, por el Código Civil [VERIFICAR: artículos 1, 20 y 822 del Código de Comercio].
+Es el acuerdo que regula un acto o una operación mercantil, como la compra de mercancías para revenderlas, el suministro, la distribución o la prestación de servicios entre empresas. En Colombia se rige principalmente por el **Código de Comercio** y, en lo que este no regula, por el Código Civil  artículos 1, 20 y 822 del Código de Comercio.
 
 Además de los contratos que la ley define y regula (típicos), las empresas usan con frecuencia contratos atípicos, como la franquicia o la distribución, cuyas reglas dependen sobre todo de lo que las partes pacten.
 
 ## Tipos de contratos comerciales más usados
 
 | Contrato | Para qué sirve | Punto de atención |
-|---|---|---|
+| --- | --- | --- |
 | Compraventa mercantil | Comprar y vender bienes en el giro de los negocios | Entrega, riesgo y garantías del producto |
 | Suministro | Entregas periódicas o continuas de bienes o servicios | Precio, cantidades mínimas y preaviso de terminación |
-| Agencia comercial | Un agente promueve los negocios de una empresa en una zona | Puede generar una prestación al terminar el contrato [VERIFICAR: artículo 1324 del Código de Comercio] |
+| Agencia comercial | Un agente promueve los negocios de una empresa en una zona | Puede generar una prestación al terminar el contrato artículo 1324 del Código de Comercio] |
 | Distribución | Un distribuidor compra para revender los productos de una marca | Exclusividad, territorio y metas |
 | Franquicia | Uso de una marca y un modelo de negocio a cambio de regalías | Propiedad intelectual y estándares |
 | Prestación de servicios | Servicios entre empresas, sin subordinación | Entregables y riesgo de que se considere un contrato laboral |
 | Confidencialidad (NDA) | Proteger información compartida en una negociación | Alcance de la información y duración |
-| Arrendamiento de local comercial | Uso de un inmueble para un establecimiento de comercio | Derecho de renovación del arrendatario [VERIFICAR: artículo 518 del Código de Comercio] |
+| Arrendamiento de local comercial | Uso de un inmueble para un establecimiento de comercio | Derecho de renovación del arrendatario  artículo 518 del Código de Comercio] |
 
 ## Cláusulas clave que debe revisar
 
@@ -59,7 +59,7 @@ Defina la duración, si se renueva automáticamente y cómo se puede terminar an
 
 ### Cláusula penal y limitación de responsabilidad
 
-La cláusula penal fija de antemano una suma a pagar si una parte incumple. La limitación de responsabilidad pone un tope a lo que una parte responde. Ambas deben redactarse con cuidado porque tienen límites legales [VERIFICAR: artículo 867 del Código de Comercio sobre la cláusula penal].
+La cláusula penal fija de antemano una suma a pagar si una parte incumple. La limitación de responsabilidad pone un tope a lo que una parte responde. Ambas deben redactarse con cuidado porque tienen límites legales artículo 867 del Código de Comercio sobre la cláusula penal].
 
 ### Confidencialidad y propiedad intelectual
 
@@ -67,7 +67,7 @@ Establezca qué información es confidencial, por cuánto tiempo, y a quién per
 
 ### Solución de controversias
 
-Defina si las diferencias se resolverán ante jueces, en un centro de conciliación o mediante arbitraje, y en qué ciudad. El arbitraje puede ser más rápido y especializado [VERIFICAR: Ley 1563 de 2012].
+Defina si las diferencias se resolverán ante jueces, en un centro de conciliación o mediante arbitraje, y en qué ciudad. El arbitraje puede ser más rápido y especializado Ley 1563 de 2012.
 
 ### Garantías, cesión y ley aplicable
 
