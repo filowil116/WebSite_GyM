@@ -1,29 +1,29 @@
 ---
-title: "Cómo crear una SAS en Colombia paso a paso"
-meta_title: "Cómo Crear una SAS en Colombia: Guía Paso a Paso | G&M"
-description: "Cómo crear una SAS en Colombia: nombre, estatutos, registro en la Cámara de Comercio, RUT, cuenta bancaria y facturación electrónica, paso a paso."
+title: Cómo crear una SAS en Colombia paso a paso
+meta_title: 'Cómo Crear una SAS en Colombia: Guía Paso a Paso | G&M'
+description: 'Cómo crear una SAS en Colombia: nombre, estatutos, registro en la Cámara de Comercio, RUT, cuenta bancaria y facturación electrónica, paso a paso.'
 category: emprendimiento
-tags: []
-keyword: "cómo crear una SAS"
+keyword: cómo crear una SAS
 author: leidy
 published: 2026-12-13
 updated: 2026-12-13
-image: /img/blog/como-crear-una-sas.webp
-image_alt: "BORRADOR: imagen provisional, reemplazar por la portada definitiva"
-summary: "Para crear una SAS en Colombia necesita verificar que el nombre esté disponible, redactar los estatutos, inscribir la sociedad en la Cámara de Comercio, obtener el RUT con su NIT ante la DIAN, abrir una cuenta bancaria y habilitar la facturación electrónica. Con los documentos listos, el registro puede tomar pocos días."
-excerpt: "Del nombre de la empresa al RUT y la facturación electrónica, paso a paso."
+image: /img/blog/contratos-comerciales.webp
+image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+summary: Para crear una SAS en Colombia necesita verificar que el nombre esté disponible, redactar los estatutos, inscribir la sociedad en la Cámara de Comercio, obtener el RUT con su NIT ante la DIAN, abrir una cuenta bancaria y habilitar la facturación electrónica. Con los documentos listos, el registro puede tomar pocos días.
+excerpt: Del nombre de la empresa al RUT y la facturación electrónica, paso a paso.
 service: empresa
-faq_link: "¿Cuánto cuesta crear una SAS en Colombia?"
+faq_link: ¿Cuánto cuesta crear una SAS en Colombia?
 featured: false
 draft: true
-reviewed: false
+reviewed: true
 faqs:
-  - q: "¿Puedo crear una SAS con un solo socio?"
-    a: "Sí. La SAS puede tener uno o varios accionistas, personas naturales o empresas, y la responsabilidad de cada uno se limita, en principio, al monto de sus aportes [VERIFICAR: artículo 1 de la Ley 1258 de 2008]."
-  - q: "¿Necesito una escritura pública ante notario?"
-    a: "Por regla general no: la SAS se constituye por documento privado inscrito en la Cámara de Comercio. Se requiere escritura pública cuando se aportan inmuebles u otros bienes cuya transferencia la exige [VERIFICAR: artículo 5 de la Ley 1258 de 2008]."
-  - q: "¿Cuánto capital necesito para crear una SAS?"
-    a: "La ley no exige un capital mínimo general, y el capital suscrito se puede pagar en un plazo de hasta dos años [VERIFICAR: artículo 9 de la Ley 1258 de 2008]. Sin embargo, algunas actividades reguladas sí tienen requisitos de capital, y un capital muy bajo puede dificultar créditos o contratos."
+  - q: ¿Puedo crear una SAS con un solo socio?
+    a: 'Sí. La SAS puede tener uno o varios accionistas, personas naturales o empresas, y la responsabilidad de cada uno se limita, en principio, al monto de sus aportes [VERIFICAR: artículo 1 de la Ley 1258 de 2008].'
+  - q: ¿Necesito una escritura pública ante notario?
+    a: 'Por regla general no: la SAS se constituye por documento privado inscrito en la Cámara de Comercio. Se requiere escritura pública cuando se aportan inmuebles u otros bienes cuya transferencia la exige [VERIFICAR: artículo 5 de la Ley 1258 de 2008].'
+  - q: ¿Cuánto capital necesito para crear una SAS?
+    a: 'La ley no exige un capital mínimo general, y el capital suscrito se puede pagar en un plazo de hasta dos años [VERIFICAR: artículo 9 de la Ley 1258 de 2008]. Sin embargo, algunas actividades reguladas sí tienen requisitos de capital, y un capital muy bajo puede dificultar créditos o contratos.'
+tags: []
 ---
 
 La sociedad por acciones simplificada (SAS) es la forma más usada para crear empresa en Colombia: es flexible, se puede constituir con un solo socio y limita la responsabilidad de los accionistas. Crearla no es complicado, pero las decisiones que tome en los estatutos lo acompañarán durante toda la vida de la empresa. En esta guía le explicamos el proceso paso a paso. Si prefiere que le acompañemos, conozca nuestro servicio para [crear su empresa en Colombia](/crear-empresa-colombia/).
