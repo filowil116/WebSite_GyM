@@ -8,7 +8,7 @@ author: rodriguez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/liquidacion-laboral.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: La liquidación laboral es el pago que la empresa debe hacer al terminar un contrato de trabajo, por cualquier causa. Incluye los salarios pendientes, las cesantías y sus intereses, la prima de servicios y las vacaciones no disfrutadas. Se paga al finalizar el contrato y, si hubo despido sin justa causa, se suma la indemnización.
 excerpt: Cesantías, intereses, prima y vacaciones, con un ejemplo práctico.
 service: laboral
