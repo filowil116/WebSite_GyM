@@ -40,7 +40,7 @@
   }
 
   // ---- Carruseles: scroll-snap nativo + flechas, puntos y teclado ----
-  // Abogados: sin reproducción automática. Sectores (data-autoplay): avanza solo, sin flechas, con botón de pausa;
+  // Abogados: sin reproducción automática. Sectores (data-autoplay): avanza solo, sin flechas, puntos ni botón de pausa;
   // se detiene con el cursor encima, con el foco dentro y con la pestaña oculta; con movimiento reducido queda como lista.
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function arrowBtn(dir) {
@@ -51,8 +51,6 @@
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
     return b;
   }
-  var PAUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-  var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   document.querySelectorAll('.carousel').forEach(function (car) {
     var track = car.querySelector('.carousel-track');
     var slides = track.querySelectorAll('.slide');
@@ -63,8 +61,10 @@
     var dots = document.createElement('div');
     nav.className = 'carousel-nav';
     dots.className = 'carousel-dots';
-    if (auto) { nav.appendChild(dots); } else { nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next); }
-    car.appendChild(nav);
+    if (!auto) {
+      nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+      car.appendChild(nav);
+    }
     var perView = 1, pages = 1;
 
     function stepWidth() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
@@ -117,30 +117,19 @@
     layout();
 
     if (auto) {
-      var userPaused = false, hover = false, focused = false, timer = null;
-      var pause = document.createElement('button');
-      pause.type = 'button';
-      pause.className = 'carousel-pause';
-      var paint = function () {
-        pause.setAttribute('aria-label', userPaused ? 'Reanudar el carrusel' : 'Pausar el carrusel');
-        pause.innerHTML = userPaused ? PLAY_SVG : PAUSE_SVG;
-      };
+      var hover = false, focused = false, timer = null;
       var sync = function () {
         clearInterval(timer);
         timer = null;
-        if (userPaused || hover || focused || document.hidden) return;
+        if (hover || focused || document.hidden) return;
         timer = setInterval(function () { var c = current(); goTo(c >= pages - 1 ? 0 : c + 1); }, auto);
       };
-      pause.addEventListener('click', function () { userPaused = !userPaused; paint(); sync(); });
       car.addEventListener('mouseenter', function () { hover = true; sync(); });
       car.addEventListener('mouseleave', function () { hover = false; sync(); });
       track.addEventListener('focusin', function () { focused = true; sync(); });
       track.addEventListener('focusout', function () { focused = false; sync(); });
       track.addEventListener('touchstart', sync, { passive: true });   // a swipe restarts the 4 s count
-      dots.addEventListener('click', sync);
       document.addEventListener('visibilitychange', sync);
-      nav.appendChild(pause);
-      paint();
       sync();
     }
   });

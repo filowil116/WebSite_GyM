@@ -120,11 +120,9 @@ FEMALE = {"gloria", "leidy", "moncayo"}
 # Google Business Profile (data confirmed Dec 2026; update the count by hand about once a month)
 G_RATING = "5.0"
 G_COUNT = 89
-G_REVIEW_WRITE = "https://g.page/r/CRMy_UWk8UCREAE/review"
 G_REVIEWS_URL = "https://maps.app.goo.gl/NQSsiNi3HCQr26oF7"  # Google Business Profile (doc §7.4)
 # Wave 2 §2.7: the review cards are now the SociableKIT widget (it updates from Google by itself)
 SK_EMBED_ID = "25735370"
-G_SVG = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
 STARS = '<span class="stars" aria-hidden="true">★★★★★</span>'
 
 SERVICES = {
@@ -472,26 +470,15 @@ def team_section(keys, h2, alt=False, intro=""):
       </div>
     </section>'''
 
-def reviews_section():
-    """§2.7: the summary card is page HTML (always shows); the SociableKIT widget loads near the section (js/main.js)."""
-    return f'''    <section class="section" id="resenas">
+def reviews_section(alt=False):
+    """§2.7: SociableKIT widget at full width (its own header shows the rating). It loads near the section (js/main.js)."""
+    return f'''    <section class="section{" section-alt" if alt else ""}" id="resenas">
       <div class="container">
         {section_head("Testimonios", "Lo que dicen nuestros clientes")}
-        <div class="reviews-grid">
-          <aside class="rating-card reveal" aria-label="Calificación en Google">
-            {G_SVG}
-            <p class="rating-score">{G_RATING}</p>
-            {STARS}<span class="sr-only">{G_RATING} de 5 estrellas</span>
-            <p>Basado en <strong>{G_COUNT} reseñas</strong> en Google</p>
-            <div class="rating-actions">
-              <a class="btn btn-primary" href="{G_REVIEW_WRITE}" target="_blank" rel="noopener">Escriba su reseña</a>
-              <a class="btn btn-secondary" href="{G_REVIEWS_URL}" target="_blank" rel="noopener">Ver todas en Google</a>
-            </div>
-          </aside>
-          <div class="reviews-widget">
-            <div class="sk-ww-google-reviews" data-embed-id="{SK_EMBED_ID}"></div>
-          </div>
+        <div class="reviews-widget">
+          <div class="sk-ww-google-reviews" data-embed-id="{SK_EMBED_ID}"></div>
         </div>
+        <p class="reviews-link"><a href="{G_REVIEWS_URL}" target="_blank" rel="noopener">Ver todas las reseñas en Google <span aria-hidden="true">→</span></a></p>
       </div>
     </section>'''
 
@@ -908,7 +895,7 @@ faq_com = [
 com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: especialistas en derecho comercial en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su necesidad y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Contratos y sociedades", "Marcas y propiedad intelectual", "Litigios comerciales y arbitraje", "Bogotá y todo el país"]), image="comercial", rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Contratos y sociedades", "Marcas y propiedad intelectual", "Litigios comerciales y arbitraje", "Bogotá y todo el país"]), image="comercial", rating="#resenas")}
 {trust_bar(sectors=True, title="G&amp;M en cifras: derecho comercial colombiano",
     area="Especialistas y magísteres en derecho comercial y societario · Oficina en Bogotá y cobertura en todo el país")}
 
@@ -929,17 +916,18 @@ com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: espec
 {case_block("Caso de éxito: expansión nacional de una empresa familiar de café",
     [("6", "trámites contractuales"), ("6 meses", "para su formalización legal completa")],
     "Una empresa familiar colombiana de café artesanal contrató a G&amp;M para su expansión nacional. Realizamos el análisis normativo regional, registramos su marca a nivel nacional, redactamos los contratos con nuevos distribuidores y minoristas, y ajustamos su estructura societaria para crecer con seguridad jurídica.", alt=False)}
-{team_section(["garcia", "leidy", "gloria"], "Sus abogados comerciales", alt=True)}
+{reviews_section(alt=True)}
+{team_section(["garcia", "leidy", "gloria"], "Sus abogados comerciales")}
 {service_why("¿Por qué necesita un abogado en derecho comercial?", [
     ("Evite sanciones y litigios", "Verificamos que su empresa cumpla las normas comerciales aplicables en Colombia y así prevenimos sanciones y litigios costosos.", "shield"),
     ("Tome decisiones informadas", "Le damos asesoría estratégica antes de firmar, invertir o reorganizarse, para que decida con claridad sobre los riesgos.", "target"),
     ("Haga negocios seguros", "Protegemos los intereses de su empresa en cada transacción, contrato y negociación, cuidando sus derechos y sus activos.", "doc"),
     ("Gestione sus conflictos", "Si surge una disputa, la manejamos con estrategia, por negociación, conciliación, arbitraje o vía judicial, para minimizar su impacto.", "scale"),
-], "derecho comercial", METHOD_SERVICE)}
-{faq_section("Preguntas frecuentes sobre derecho comercial", faq_com, alt=True)}
+], "derecho comercial", METHOD_SERVICE, alt=True)}
+{faq_section("Preguntas frecuentes sobre derecho comercial", faq_com)}
 {form("Derecho Comercial y Societario", "Contacte a un abogado comercial en Bogotá o en todo el país",
     "¿Necesita un abogado comercial en Bogotá? Hablemos: le explicamos sus opciones en una primera asesoría sin costo. Llene el formulario y le contactaremos a la brevedad.",
-    "Solicitar información ahora", alt=False, preselect="Derecho Comercial y Societario", related_keys=["estatal", "tributario", "empresa", "laboral"])}
+    "Solicitar información ahora", alt=True, preselect="Derecho Comercial y Societario", related_keys=["estatal", "tributario", "empresa", "laboral"])}
 '''
 pages.append(page("/abogado-derecho-comercial/", "Abogado Comercial en Colombia | Derecho Comercial | G&amp;M",
     "Abogados especialistas en derecho comercial y societario en Bogotá y toda Colombia. Contratos, sociedades, marcas y litigios. Primera asesoría gratis.",
@@ -1003,7 +991,7 @@ faq_trib = [
 trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho tributario",
     '<p class="lead">Optimizamos la carga fiscal de su empresa y la defendemos ante la DIAN y las Secretarías de Hacienda. Abogados con especializaciones y maestrías en tributación.</p>',
     btn("Agende su consulta", "#formulario"), trail,
-    aside=free_consult_card(["Planeación y cumplimiento", "Defensa ante la DIAN y Hacienda", "Acuerdos de pago y cobro coactivo", "Defensa penal tributaria"]), image="tributario", rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Planeación y cumplimiento", "Defensa ante la DIAN y Hacienda", "Acuerdos de pago y cobro coactivo", "Defensa penal tributaria"]), image="tributario", rating="#resenas")}
 {trust_bar(area="Especialistas en derecho tributario y aduanero · Defensa ante la DIAN y Secretarías de Hacienda")}
 
     <section class="section section-alt">
@@ -1025,15 +1013,16 @@ trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho t
         </div>
       </div>
     </section>
-{team_section(["martinez", "jaramillo"], "Sus abogados tributarios", alt=True)}
+{reviews_section(alt=True)}
+{team_section(["martinez", "jaramillo"], "Sus abogados tributarios")}
 {service_why("¿Por qué necesita un abogado tributario?", [
     ("Pague lo justo", "Planeamos sus obligaciones para que su empresa pague lo que corresponde según la ley, ni más ni menos.", "money"),
     ("Responda a tiempo a la DIAN", "Atendemos requerimientos y emplazamientos dentro de los plazos legales y con la estrategia adecuada.", "clock"),
     ("Evite sanciones e intereses", "Detectamos contingencias antes de que generen sanciones, intereses o procesos de cobro.", "shield"),
     ("Decida con claridad fiscal", "Le mostramos el impacto tributario de cada decisión antes de tomarla.", "target"),
-], "derecho tributario", [("Revisión", "Analizamos su situación tributaria y sus documentos."), ("Estrategia", "Definimos el plan de cumplimiento o de defensa."), ("Gestión ante la autoridad", "Actuamos ante la DIAN o la Secretaría de Hacienda."), ("Seguimiento", "Acompañamos el proceso hasta su cierre.")])}
-{faq_section("Preguntas frecuentes tributarias", faq_trib, alt=True)}
-{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", alt=False, preselect="Derecho Tributario", related_keys=["dian", "comercial", "empresa"])}
+], "derecho tributario", [("Revisión", "Analizamos su situación tributaria y sus documentos."), ("Estrategia", "Definimos el plan de cumplimiento o de defensa."), ("Gestión ante la autoridad", "Actuamos ante la DIAN o la Secretaría de Hacienda."), ("Seguimiento", "Acompañamos el proceso hasta su cierre.")], alt=True)}
+{faq_section("Preguntas frecuentes tributarias", faq_trib)}
+{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", alt=True, preselect="Derecho Tributario", related_keys=["dian", "comercial", "empresa"])}
 '''
 pages.append(page("/inicio/derecho-tributario/", "Abogado Tributario en Bogotá | Planeación y Defensa | G&amp;M",
     "Abogados especialistas en derecho tributario: planeación fiscal, revisión de declaraciones y defensa ante la DIAN y Secretarías de Hacienda.",
@@ -1124,7 +1113,7 @@ faq_lab_ids = dict(zip([q for q, _ in faq_lab], ["contratos-laborales", "liquida
 lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralistas en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su caso y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Contratos y despidos", "Negociación sindical", "Seguridad social y UGPP", "Litigio laboral"]), image="laboral", rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Contratos y despidos", "Negociación sindical", "Seguridad social y UGPP", "Litigio laboral"]), image="laboral", rating="#resenas")}
 {trust_bar(title="Datos de G&amp;M en derecho laboral colombiano",
     area="Especialistas en derecho laboral individual y colectivo · Acompañamos a pymes y grandes empresas en sus relaciones laborales · Oficina en Bogotá y atención remota en Medellín, Cali y todo el país")}
 
@@ -1143,15 +1132,16 @@ lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralist
 {case_block("Caso de éxito: reestructuración laboral en la industria textil",
     [("16", "negociaciones laborales y contractuales"), ("7", "proyectos de cumplimiento legal implementados")],
     "Asesoramos a una empresa textil colombiana en su reestructuración laboral: negociación con sindicatos, cumplimiento normativo y gestión de retiros. Con auditorías de contratos y programas de reubicación, la empresa redujo costos laborales, preservó empleos y mantuvo relaciones laborales estables, mejorando su competitividad.", alt=False)}
-{team_section(["rodriguez", "moncayo", "leidy"], "Sus abogados laborales", alt=True)}
+{reviews_section(alt=True)}
+{team_section(["rodriguez", "moncayo", "leidy"], "Sus abogados laborales")}
 {service_why("¿Por qué necesita un abogado en derecho laboral?", [
     ("Evite sanciones y demandas laborales", "Verificamos que su empresa cumpla la legislación laboral colombiana y prevenimos sanciones del Ministerio del Trabajo y demandas costosas.", "shield"),
     ("Contratos laborales seguros", "Redactamos y revisamos contratos e instrumentos laborales que protegen los intereses de la empresa y respetan los derechos de los trabajadores.", "doc"),
     ("Gestione sus conflictos laborales", "Manejamos con estrategia los conflictos con trabajadores o sindicatos, buscando la solución más favorable y menos costosa.", "people"),
     ("Asesoría en todos los temas laborales", '<a href="#liquidacion-laboral">Liquidación laboral</a>, <a href="#indemnizacion-despido">indemnización por despido</a>, <a href="#contratos-laborales">tipos de contratos</a>, jornada laboral y horas extra, <a href="#desconexion-laboral">desconexión laboral</a> y accidentes de trabajo.', "scale"),
-], "derecho laboral", METHOD_SERVICE)}
-{faq_section("Preguntas frecuentes sobre derecho laboral", faq_lab, alt=True, draft=True, ids=faq_lab_ids)}
-{form("Derecho Laboral", "Contacte a un abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones. Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=False, preselect="Derecho Laboral", related_keys=["publico", "comercial", "empresa"])}
+], "derecho laboral", METHOD_SERVICE, alt=True)}
+{faq_section("Preguntas frecuentes sobre derecho laboral", faq_lab, draft=True, ids=faq_lab_ids)}
+{form("Derecho Laboral", "Contacte a un abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones. Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=True, preselect="Derecho Laboral", related_keys=["publico", "comercial", "empresa"])}
 '''
 pages.append(page("/abogado-laboral/", "Abogados Laborales en Colombia | Consulta Gratis | G&amp;M",
     "Abogados laboralistas para empresas y trabajadores: contratos, despidos, liquidaciones, sindicatos y seguridad social. Asesoría laboral gratis.",
@@ -1172,7 +1162,7 @@ faq_pub = [
 pub_body = f'''{hero("Derecho Público y Administrativo", "Abogado en derecho público y derecho administrativo",
     '<p class="lead">Expertos en derecho público y administrativo que le acompañan en cada etapa: asesoría, representación y defensa frente a las entidades del Estado.</p>',
     btn("Obtener primera consulta gratis", "#formulario"), trail,
-    aside=free_consult_card(["Defensa disciplinaria", "Demandas contra el Estado", "Acciones constitucionales", "Contratación pública"]), image="publico", rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Defensa disciplinaria", "Demandas contra el Estado", "Acciones constitucionales", "Contratación pública"]), image="publico", rating="#resenas")}
 {trust_bar(title="Algunos datos de G&amp;M en derecho público y administrativo",
     area="Magísteres en Derecho del Estado y en Derechos Humanos · Más de 15 años de experiencia en litigios y acciones colectivas · Oficina en Bogotá y cobertura remota en todo el país")}
 
@@ -1196,15 +1186,16 @@ pub_body = f'''{hero("Derecho Público y Administrativo", "Abogado en derecho p�
         ], 5, "h4")}
       </div>
     </section>
-{team_section(["garcia", "gloria", "rodriguez", "moncayo", "leidy"], "Sus abogados en derecho público")}
+{reviews_section()}
+{team_section(["garcia", "gloria", "rodriguez", "moncayo", "leidy"], "Sus abogados en derecho público", alt=True)}
 {service_why("¿Por qué necesita un abogado en derecho administrativo?", [
     ("Defienda sus derechos frente al Estado", "Le representamos ante las entidades públicas para que sus derechos se respeten en cada actuación administrativa.", "shield"),
     ("Cumpla los términos legales", "Las acciones contra el Estado tienen plazos cortos: actuamos a tiempo para que no pierda la oportunidad de reclamar.", "clock"),
     ("Reclame lo que le corresponde", "Buscamos el restablecimiento de sus derechos y la reparación de los daños causados por entidades públicas.", "money"),
     ("Decida con asesoría experta", "Le explicamos sus opciones, sus riesgos y el camino más conveniente antes de iniciar cualquier proceso.", "target"),
-], "derecho público y administrativo", METHOD_SERVICE, alt=True)}
-{faq_section("Preguntas frecuentes sobre derecho administrativo", faq_pub, draft=True)}
-{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=True, preselect="Derecho Público y Administrativo", related_keys=["estatal", "laboral", "comercial"])}
+], "derecho público y administrativo", METHOD_SERVICE)}
+{faq_section("Preguntas frecuentes sobre derecho administrativo", faq_pub, alt=True, draft=True)}
+{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=False, preselect="Derecho Público y Administrativo", related_keys=["estatal", "laboral", "comercial"])}
 '''
 pages.append(page("/inicio/abogado-publico/", "Abogado en Derecho Administrativo y Público | G&amp;M Bogotá",
     "Abogados en derecho público y administrativo: defensa disciplinaria, demandas contra el Estado, contratación pública y acciones constitucionales.",
