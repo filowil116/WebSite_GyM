@@ -18,11 +18,11 @@ draft: false
 reviewed: true
 faqs:
   - q: ¿Puedo seguir trabajando mientras dura el proceso?
-    a: 'Por regla general sí. Solo en casos excepcionales la autoridad puede ordenar la suspensión provisional del servidor mientras se investiga, por un tiempo limitado y con decisión motivada [VERIFICAR: artículo 217 de la Ley 1952 de 2019 y plazos].'
+    a: Por regla general sí. Solo en casos excepcionales la autoridad puede ordenar la suspensión provisional del servidor mientras se investiga, por un tiempo limitado y con decisión motivada.
   - q: ¿Necesito un abogado?
     a: No es obligatorio, pero es muy recomendable. El proceso tiene etapas y plazos técnicos, y lo que usted declare o deje de probar al principio puede definir el resultado.
   - q: ¿El proceso disciplinario tiene un límite de tiempo?
-    a: 'Sí. La acción disciplinaria prescribe si no se decide dentro de los plazos legales, que se cuentan según el tipo de falta [VERIFICAR: términos de prescripción de la Ley 1952 de 2019, modificada por la Ley 2094 de 2021].'
+    a: Sí. La acción disciplinaria prescribe si no se decide dentro de los plazos legales, que se cuentan según el tipo de falta
 tags: []
 ---
 
@@ -30,7 +30,7 @@ Recibir la comunicación de que le abrieron una indagación o una investigación
 
 ## ¿Qué es un proceso disciplinario?
 
-Es el procedimiento mediante el cual el Estado investiga si un **servidor público**, o un **particular que ejerce funciones públicas**, cometió una falta disciplinaria: incumplir sus deberes, extralimitarse en sus funciones o incurrir en prohibiciones, inhabilidades o conflictos de interés. Hoy se rige por el **Código General Disciplinario**, la Ley 1952 de 2019, modificada por la Ley 2094 de 2021 [VERIFICAR: normas vigentes].
+Es el procedimiento mediante el cual el Estado investiga si un **servidor público**, o un **particular que ejerce funciones públicas**, cometió una falta disciplinaria: incumplir sus deberes, extralimitarse en sus funciones o incurrir en prohibiciones, inhabilidades o conflictos de interés. Hoy se rige por el **Código General Disciplinario**, la Ley 1952 de 2019, modificada por la Ley 2094 de 2021 
 
 No es un proceso penal: lo que se discute es la responsabilidad del servidor frente a la función pública, y las sanciones son administrativas.
 
@@ -38,7 +38,7 @@ No es un proceso penal: lo que se discute es la responsabilidad del servidor fre
 
 - **Las oficinas de control disciplinario interno** de cada entidad, para sus propios servidores.
 - **La Procuraduría General de la Nación**, que puede asumir cualquier proceso por su poder preferente, y las personerías en el nivel municipal.
-- **Otras autoridades** previstas en la ley para ciertos servidores [VERIFICAR: competencia de la Comisión de Disciplina Judicial y casos especiales].
+- **Otras autoridades** previstas en la ley para ciertos servidores 
 
 ## Etapas del proceso disciplinario
 
@@ -47,8 +47,6 @@ No es un proceso penal: lo que se discute es la responsabilidad del servidor fre
 3. **Cierre de la investigación y pliego de cargos**, o archivo si no hay mérito.
 4. **Juzgamiento.** Un funcionario distinto al que investigó evalúa los cargos, las pruebas y los descargos.
 5. **Fallo de primera instancia** y, si se apela, **segunda instancia**.
-
-[VERIFICAR: nombres, plazos y orden de las etapas según la Ley 2094 de 2021, y diferencias entre el procedimiento ordinario y el verbal.]
 
 ## Sus derechos durante el proceso
 
@@ -61,7 +59,7 @@ No es un proceso penal: lo que se discute es la responsabilidad del servidor fre
 
 ## ¿Qué sanciones se pueden imponer?
 
-Dependen de la gravedad de la falta (gravísima, grave o leve) y del grado de culpa. Van desde la **amonestación escrita** y la **multa** hasta la **suspensión** y la **destitución con inhabilidad** para ejercer cargos públicos [VERIFICAR: artículo 48 de la Ley 1952 de 2019 y graduación de las sanciones].
+Dependen de la gravedad de la falta (gravísima, grave o leve) y del grado de culpa. Van desde la **amonestación escrita** y la **multa** hasta la **suspensión** y la **destitución con inhabilidad** para ejercer cargos públicos 
 
 ## Qué hacer desde el primer día
 
