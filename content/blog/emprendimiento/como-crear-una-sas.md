@@ -8,13 +8,13 @@ author: leidy
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/contratos-comerciales.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: Para crear una SAS en Colombia necesita verificar que el nombre esté disponible, redactar los estatutos, inscribir la sociedad en la Cámara de Comercio, obtener el RUT con su NIT ante la DIAN, abrir una cuenta bancaria y habilitar la facturación electrónica. Con los documentos listos, el registro puede tomar pocos días.
 excerpt: Del nombre de la empresa al RUT y la facturación electrónica, paso a paso.
 service: empresa
 faq_link: ¿Cuánto cuesta crear una SAS en Colombia?
 featured: false
-draft: true
+draft: false
 reviewed: true
 faqs:
   - q: ¿Puedo crear una SAS con un solo socio?
