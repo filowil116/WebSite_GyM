@@ -8,7 +8,7 @@ author: garcia
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/que-es-un-contrato-publico.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: 'Un contrato público o estatal es el acuerdo que celebra una entidad del Estado con una persona o empresa para obtener bienes, obras o servicios que necesita para cumplir sus funciones. En Colombia se rige principalmente por la Ley 80 de 1993 y la Ley 1150 de 2007, y pasa por etapas definidas: planeación, selección, ejecución y liquidación.'
 excerpt: Tipos de contrato, modalidades de selección y etapas, de la planeación a la liquidación.
 service: estatal
