@@ -1,29 +1,29 @@
 ---
-title: "Proceso disciplinario: qué hacer si le abren uno"
-meta_title: "Proceso Disciplinario: Qué Hacer si le Abren Uno | G&M"
-description: "Qué es un proceso disciplinario en Colombia, quién lo adelanta, cuáles son sus etapas y qué derechos tiene si le abren uno como servidor público."
+title: 'Proceso disciplinario: qué hacer si le abren uno'
+meta_title: 'Proceso Disciplinario: Qué Hacer si le Abren Uno | G&M'
+description: Qué es un proceso disciplinario en Colombia, quién lo adelanta, cuáles son sus etapas y qué derechos tiene si le abren uno como servidor público.
 category: publico
-tags: []
-keyword: "proceso disciplinario"
+keyword: proceso disciplinario
 author: rodriguez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/proceso-disciplinario.webp
-image_alt: "BORRADOR: imagen provisional, reemplazar por la portada definitiva"
-summary: "Un proceso disciplinario es la investigación que adelanta el Estado para determinar si un servidor público, o un particular que ejerce funciones públicas, incumplió sus deberes. Puede terminar en sanciones como amonestación, multa, suspensión o destitución. Desde la primera comunicación usted tiene derecho a conocer el expediente, defenderse y presentar pruebas."
-excerpt: "Quién lo adelanta, sus etapas y cómo ejercer su defensa desde el inicio."
+image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+summary: Un proceso disciplinario es la investigación que adelanta el Estado para determinar si un servidor público, o un particular que ejerce funciones públicas, incumplió sus deberes. Puede terminar en sanciones como amonestación, multa, suspensión o destitución. Desde la primera comunicación usted tiene derecho a conocer el expediente, defenderse y presentar pruebas.
+excerpt: Quién lo adelanta, sus etapas y cómo ejercer su defensa desde el inicio.
 service: publico
-faq_link: "¿Qué hacer si me abren un proceso disciplinario?"
+faq_link: ¿Qué hacer si me abren un proceso disciplinario?
 featured: false
 draft: true
-reviewed: false
+reviewed: true
 faqs:
-  - q: "¿Puedo seguir trabajando mientras dura el proceso?"
-    a: "Por regla general sí. Solo en casos excepcionales la autoridad puede ordenar la suspensión provisional del servidor mientras se investiga, por un tiempo limitado y con decisión motivada [VERIFICAR: artículo 217 de la Ley 1952 de 2019 y plazos]."
-  - q: "¿Necesito un abogado?"
-    a: "No es obligatorio, pero es muy recomendable. El proceso tiene etapas y plazos técnicos, y lo que usted declare o deje de probar al principio puede definir el resultado."
-  - q: "¿El proceso disciplinario tiene un límite de tiempo?"
-    a: "Sí. La acción disciplinaria prescribe si no se decide dentro de los plazos legales, que se cuentan según el tipo de falta [VERIFICAR: términos de prescripción de la Ley 1952 de 2019, modificada por la Ley 2094 de 2021]."
+  - q: ¿Puedo seguir trabajando mientras dura el proceso?
+    a: 'Por regla general sí. Solo en casos excepcionales la autoridad puede ordenar la suspensión provisional del servidor mientras se investiga, por un tiempo limitado y con decisión motivada [VERIFICAR: artículo 217 de la Ley 1952 de 2019 y plazos].'
+  - q: ¿Necesito un abogado?
+    a: No es obligatorio, pero es muy recomendable. El proceso tiene etapas y plazos técnicos, y lo que usted declare o deje de probar al principio puede definir el resultado.
+  - q: ¿El proceso disciplinario tiene un límite de tiempo?
+    a: 'Sí. La acción disciplinaria prescribe si no se decide dentro de los plazos legales, que se cuentan según el tipo de falta [VERIFICAR: términos de prescripción de la Ley 1952 de 2019, modificada por la Ley 2094 de 2021].'
+tags: []
 ---
 
 Recibir la comunicación de que le abrieron una indagación o una investigación disciplinaria es una situación seria, pero no significa que vaya a ser sancionado. Es el inicio de un proceso con reglas y garantías, en el que usted puede y debe defenderse desde el primer día. En esta guía le explicamos cómo funciona y qué hacer. Si ya recibió una notificación, nuestros [abogados en derecho público](/inicio/abogado-publico/) pueden revisar su caso.
