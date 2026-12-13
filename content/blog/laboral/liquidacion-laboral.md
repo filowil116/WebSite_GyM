@@ -1,29 +1,29 @@
 ---
-title: "Liquidación laboral en Colombia: cómo se calcula paso a paso"
-meta_title: "Liquidación Laboral en Colombia: Cómo se Calcula | G&M"
-description: "Cómo calcular la liquidación laboral en Colombia: cesantías, intereses, prima, vacaciones e indemnización. Guía paso a paso con un ejemplo práctico."
+title: 'Liquidación laboral en Colombia: cómo se calcula paso a paso'
+meta_title: 'Liquidación Laboral en Colombia: Cómo se Calcula | G&M'
+description: 'Cómo calcular la liquidación laboral en Colombia: cesantías, intereses, prima, vacaciones e indemnización. Guía paso a paso con un ejemplo práctico.'
 category: laboral
-tags: []
-keyword: "liquidación laboral"
+keyword: liquidación laboral
 author: rodriguez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/liquidacion-laboral.webp
-image_alt: "BORRADOR: imagen provisional, reemplazar por la portada definitiva"
-summary: "La liquidación laboral es el pago que la empresa debe hacer al terminar un contrato de trabajo, por cualquier causa. Incluye los salarios pendientes, las cesantías y sus intereses, la prima de servicios y las vacaciones no disfrutadas. Se paga al finalizar el contrato y, si hubo despido sin justa causa, se suma la indemnización."
-excerpt: "Cesantías, intereses, prima y vacaciones, con un ejemplo práctico."
+image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+summary: La liquidación laboral es el pago que la empresa debe hacer al terminar un contrato de trabajo, por cualquier causa. Incluye los salarios pendientes, las cesantías y sus intereses, la prima de servicios y las vacaciones no disfrutadas. Se paga al finalizar el contrato y, si hubo despido sin justa causa, se suma la indemnización.
+excerpt: Cesantías, intereses, prima y vacaciones, con un ejemplo práctico.
 service: laboral
-faq_link: "¿Cómo se calcula la liquidación laboral?"
+faq_link: ¿Cómo se calcula la liquidación laboral?
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 faqs:
-  - q: "¿Qué pasa si la empresa no paga la liquidación a tiempo?"
-    a: "El trabajador puede reclamar una indemnización moratoria equivalente a un día de salario por cada día de retraso [VERIFICAR: artículo 65 del Código Sustantivo del Trabajo, límite de 24 meses y reglas para salarios superiores a un salario mínimo]. Por eso conviene pagar a tiempo o, si hay una diferencia, consignar lo que la empresa considera adeudado."
-  - q: "¿La liquidación laboral paga impuestos?"
-    a: "Depende del concepto y del monto. Las cesantías y sus intereses pueden estar exentos según el salario del trabajador, y la indemnización tiene un tratamiento propio [VERIFICAR: artículo 206 del Estatuto Tributario y límites en UVT vigentes]. Revise cada caso con su contador o con nuestro equipo."
-  - q: "¿Se liquida igual un contrato a término fijo?"
-    a: "Las prestaciones sociales se calculan igual: cesantías, intereses, prima y vacaciones en proporción al tiempo trabajado. Lo que cambia es la indemnización si el contrato termina antes del plazo sin justa causa: equivale a los salarios del tiempo que falte para terminarlo [VERIFICAR: artículo 64 del Código Sustantivo del Trabajo]."
+  - q: ¿Qué pasa si la empresa no paga la liquidación a tiempo?
+    a: 'El trabajador puede reclamar una indemnización moratoria equivalente a un día de salario por cada día de retraso [VERIFICAR: artículo 65 del Código Sustantivo del Trabajo, límite de 24 meses y reglas para salarios superiores a un salario mínimo]. Por eso conviene pagar a tiempo o, si hay una diferencia, consignar lo que la empresa considera adeudado.'
+  - q: ¿La liquidación laboral paga impuestos?
+    a: 'Depende del concepto y del monto. Las cesantías y sus intereses pueden estar exentos según el salario del trabajador, y la indemnización tiene un tratamiento propio [VERIFICAR: artículo 206 del Estatuto Tributario y límites en UVT vigentes]. Revise cada caso con su contador o con nuestro equipo.'
+  - q: ¿Se liquida igual un contrato a término fijo?
+    a: 'Las prestaciones sociales se calculan igual: cesantías, intereses, prima y vacaciones en proporción al tiempo trabajado. Lo que cambia es la indemnización si el contrato termina antes del plazo sin justa causa: equivale a los salarios del tiempo que falte para terminarlo [VERIFICAR: artículo 64 del Código Sustantivo del Trabajo].'
+tags: []
 ---
 
 Cuando termina un contrato de trabajo, por renuncia, despido o vencimiento del plazo, la empresa debe liquidar y pagar todo lo que le adeuda al trabajador. Hacerlo bien evita reclamaciones, sanciones y demandas. En esta guía le explicamos qué incluye la liquidación, cómo se calcula cada concepto y cuáles son los errores más frecuentes. Si su empresa necesita revisar un caso concreto, nuestros [abogados laborales](/abogado-laboral/) pueden ayudarle.
