@@ -10,7 +10,7 @@ author: martinez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/requerimiento-dian.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: 'Un requerimiento de la DIAN es una comunicación oficial en la que la autoridad tributaria le pide información, le propone corregir una declaración o le anuncia una modificación de sus impuestos. No es una sanción, pero tiene plazos estrictos: responderlo a tiempo, con pruebas y argumentos, es la mejor forma de evitar mayores impuestos y multas.'
 excerpt: Tipos de requerimiento, plazos para responder y cómo preparar la respuesta.
 service: dian
