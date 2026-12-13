@@ -1,2 +1,5 @@
 # Original hero photos (heavy; the site uses the WebP versions in img/hero/)
 img/hero/originales/
+
+# Python cache
+__pycache__/

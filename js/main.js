@@ -251,4 +251,22 @@
       }
     });
   });
+
+  // ---- Blog: índice del artículo abierto en escritorio (cerrado en el móvil para no empujar el texto) ----
+  var toc = document.querySelector('.toc');
+  if (toc && window.matchMedia('(min-width: 768px)').matches) toc.open = true;
+
+  // ---- Blog: botón "Copiar enlace" ----
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = b.getAttribute('data-copy');
+      var done = function () {
+        var old = b.textContent;
+        b.textContent = 'Enlace copiado';
+        setTimeout(function () { b.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copie el enlace:', url); });
+      else window.prompt('Copie el enlace:', url);
+    });
+  });
 })();

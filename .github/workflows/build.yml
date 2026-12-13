@@ -1,0 +1,54 @@
+# Construye el sitio cada vez que algo cambia en main: un artículo guardado desde /admin/, un cambio de Wilson
+# desde VS Code, etc. ("GyM_website_blogs.md" §13.5)
+#
+# 1. Ejecuta tools/build_site.py. Si un artículo publicado no cumple las reglas, el paso falla, NO se publica
+#    nada y GitHub envía un correo a quien hizo el cambio con el motivo (ver el registro del paso "Construir").
+# 2. Guarda en main las páginas generadas. Ese commit lo hace GITHUB_TOKEN, así que no vuelve a iniciar este flujo.
+# 3. Mueve la rama "publicado" a esa versión. El servidor (VPS) revisa esa rama cada 2 minutos y se actualiza
+#    solo (admin/CONFIGURACION.md, paso 5): GitHub nunca se conecta al servidor y no hace falta abrir SSH.
+name: Construir y publicar el sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Construir (revisa los artículos)
+        run: python tools/build_site.py
+
+      - name: Guardar las páginas generadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Las páginas ya estaban al día."
+          else
+            git commit -m "Páginas generadas por el flujo de publicación"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Marcar la versión para el servidor (rama publicado)
+        run: git push --force origin HEAD:refs/heads/publicado

@@ -2,15 +2,25 @@
 """Generates every page of the G&M site, plus sitemap.xml, from the content in this file.
 
 Usage (from the repository root):
-    python tools/build_site.py
+    python tools/build_site.py                      # builds the site in the repository
+    python tools/build_site.py <folder> --drafts    # local preview that also shows draft articles
 
 The HTML it writes is plain static files that Nginx serves directly; there is no build step on the server.
 Edit content HERE, then run the script: hand edits to the generated index.html files are overwritten.
-Only the HTML pages and sitemap.xml are generated; css/, js/ and img/ are edited directly.
+Only the HTML pages, sitemap.xml and the blog/ folder are generated; css/, js/ and img/ are edited directly.
+Blog articles live in content/blog/<category>/<slug>.md (tools/blog.py reads and checks them). The blog/
+folder is deleted and rebuilt on every run: never put hand-made files in it.
+Needs: pip install -r requirements.txt
 """
-import json, os, sys, html
+import json, os, sys, html, shutil
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blog as B
+
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+DRAFTS = "--drafts" in sys.argv  # preview only: never use it for the real site
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = _args[0] if _args else REPO
 DOMAIN = "https://gymconsultoresjuridicos.com"
 GM = "G&amp;M"
 PHONE_TXT = "(+57) 323 309 7429"
@@ -134,6 +144,17 @@ SERVICES = {
     "publico": ("/inicio/abogado-publico/", "Derecho Público y Administrativo", "Derecho Público"),
     "empresa": ("/crear-empresa-colombia/", "Crear su empresa", "Crear su empresa"),
 }
+# ---------------------------------------------------------------- blog articles ("GyM_website_blogs.md" §10)
+ARTICLES, _errors, _warnings = B.load_articles(REPO, TEAM, SERVICES, include_drafts=DRAFTS)
+B.report(_errors, _warnings)  # stops the build if a published article breaks a rule
+BLOG_ON = bool(ARTICLES)      # no article: no menu item, no module, no blog pages (§11.3)
+CAT_ARTS = {c: [a for a in ARTICLES if a["category"] == c] for c in B.CATEGORIES}
+GUIDES = {}  # FAQ question on a service page -> article URL ("Lea la guía completa →", §7.3)
+for _a in ARTICLES:
+    if _a.get("faq_link"):
+        GUIDES[str(_a["faq_link"]).strip()] = _a["url"]
+GUIDES_USED = set()
+
 AREA_OPTIONS = ["Derecho Comercial y Societario", "Contratación Estatal", "Derecho Tributario",
                 "Deudas o procesos con la DIAN", "Derecho Laboral", "Derecho Público y Administrativo",
                 "Crear mi empresa", "Otro asunto"]
@@ -159,7 +180,8 @@ def menu(active):
           <li class="has-sub">{a(HUB, "Servicios")}
             <ul class="sub">{svc}</ul>
           </li>
-          <li>{a("/sectores/", "Sectores")}</li>
+          <li>{a("/sectores/", "Sectores")}</li>{f"""
+          <li>{a("/blog/", "Blog")}</li>""" if BLOG_ON else ""}
           <li>{a("/inicio/contacto/", "Contacto")}</li>
         </ul>
         <div class="header-cta">
@@ -205,7 +227,8 @@ def footer(wa_msg, agendar=CONTACT + "#formulario"):
           <li><a href="/nosotros/">Quiénes somos</a></li>
           <li><a href="/equipo/">Equipo</a></li>
           <li><a href="/nosotros/#metodo">Nuestro método</a></li>
-          <li><a href="/sectores/">Sectores</a></li>
+          <li><a href="/sectores/">Sectores</a></li>{"""
+          <li><a href="/blog/">Blog</a></li>""" if BLOG_ON else ""}
           <li><a href="/inicio/contacto/">Contacto</a></li>
         </ul>
       </div>
@@ -274,10 +297,13 @@ def faq_schema(faqs):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}}
         for q, a in faqs]}
 
-def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None, noindex=False):
+def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None, noindex=False,
+         og_type="website", og_image=None, head_extra=""):
+    """og_image: (absolute URL, width, height, alt) for articles; default is the firm's image."""
     url = DOMAIN + path
     graph = {"@context": "https://schema.org", "@graph": schema_items}
     robots = '\n  <meta name="robots" content="noindex">' if noindex else ""
+    oi = og_image or (f"{DOMAIN}/img/og-image.jpg", 1200, 630, "Logotipo de G&amp;M Consultores Jurídicos")
     doc = f'''<!DOCTYPE html>
 <html lang="es-CO">
 <head>
@@ -287,23 +313,23 @@ def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None,
   <meta name="description" content="{desc}">{robots}
   <link rel="canonical" href="{url}">
   <meta name="theme-color" content="#223042">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="G&amp;M Consultores Jurídicos">
   <meta property="og:title" content="{og_title or title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{DOMAIN}/img/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logotipo de G&amp;M Consultores Jurídicos">
+  <meta property="og:image" content="{oi[0]}">
+  <meta property="og:image:width" content="{oi[1]}">
+  <meta property="og:image:height" content="{oi[2]}">
+  <meta property="og:image:alt" content="{oi[3]}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css">{head_extra}
   <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
   <script>document.documentElement.classList.add('js');</script>
   <script src="/js/main.js" defer></script>
@@ -482,10 +508,17 @@ def reviews_section(alt=False):
       </div>
     </section>'''
 
+def guide_link(q):
+    """§7.3: an FAQ answer ends with a link to the article whose front matter names this question (faq_link)."""
+    if q in GUIDES:
+        GUIDES_USED.add(q)
+        return f' <a class="guide-link" href="{GUIDES[q]}">Lea la guía completa <span aria-hidden="true">→</span></a>'
+    return ""
+
 def faq_section(h2, faqs, alt=False, draft=False, ids=None):
     ids = ids or {}
     items = "".join(f'''
-          <details class="reveal"{f' id="{ids[q]}"' if q in ids else ""}><summary><h3>{q}</h3></summary><div class="answer"><p>{a}</p></div></details>''' for q, a in faqs)
+          <details class="reveal"{f' id="{ids[q]}"' if q in ids else ""}><summary><h3>{q}</h3></summary><div class="answer"><p>{a}{guide_link(q)}</p></div></details>''' for q, a in faqs)
     if draft:
         items = "\n          <!-- BORRADOR: respuestas pendientes de validación por un abogado de la firma antes de publicar -->" + items
     return f'''    <section class="section{" section-alt" if alt else ""}" id="preguntas">
@@ -495,6 +528,84 @@ def faq_section(h2, faqs, alt=False, draft=False, ids=None):
         </div>
       </div>
     </section>'''
+
+# ---------------------------------------------------------------- blog module (§7)
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+CAT_AREA = {"comercial": "derecho comercial", "contratacion-estatal": "contratación estatal", "tributario": "derecho tributario",
+            "laboral": "derecho laboral", "publico": "derecho público", "emprendimiento": "emprendimiento"}
+# §7.3: page -> (H2, categories in order of preference, tag shown first). None = latest from any category.
+BLOG_MODULES = {
+    "home": ("Guías legales para empresas: últimos artículos de nuestro blog", None, None),
+    "comercial": ("Qué es el derecho comercial: esta y otras respuestas en nuestro blog", ["comercial", "emprendimiento"], None),
+    "estatal": ("Liquidación del contrato estatal: esta y otras respuestas en nuestro blog", ["contratacion-estatal", "publico"], None),
+    "tributario": ("Calendario tributario 2027: esta y otras guías en nuestro blog", ["tributario"], None),
+    "dian": ("Cobro coactivo de la DIAN: esta y otras respuestas en nuestro blog", ["tributario"], "dian"),
+    "laboral": ("Qué es un contrato laboral: esta y otras respuestas en nuestro blog", ["laboral"], None),
+    "publico": ("Qué es un contrato público: esta y otras respuestas en nuestro blog", ["publico", "contratacion-estatal"], None),
+    "empresa": ("Cómo crear una SAS en Colombia: esta y otras respuestas en nuestro blog", ["emprendimiento", "comercial"], None),
+    "hub": ("Guías legales por área: últimos artículos", None, None),
+    "sectores": ("Artículos para su sector", None, None),
+    "404": ("Quizá le interese", None, None),
+}
+
+def pick_posts(cats, tag=None, n=3, exclude=()):
+    """Articles of the page's categories (tagged ones first), then the related categories (§7.4)."""
+    if not cats:
+        return [a for a in ARTICLES if a["url"] not in exclude][:n]
+    order = list(cats) + [r for r in B.CATEGORIES[cats[0]]["related"] if r not in cats]
+    out = []
+    for c in order:
+        arts = [a for a in CAT_ARTS[c] if a["url"] not in exclude]
+        if tag:
+            arts = [a for a in arts if tag in a["tags"]] + [a for a in arts if tag not in a["tags"]]
+        out += [a for a in arts if a not in out]
+    return out[:n]
+
+def post_card(a, hl="h3"):
+    """§7.1: the whole card is clickable (the title link is stretched over it); empty alt, the title says it."""
+    return f'''<article class="post-card">
+            <img src="/img/blog/{esc(a["image"])}" alt="" width="1200" height="675" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-tag">{B.CATEGORIES[a["category"]]["name"]}</p>
+              <{hl}><a href="{a["url"]}">{esc(a["title"])}</a></{hl}>
+              <p class="post-excerpt">{esc(a["excerpt"])}</p>
+              <p class="post-meta"><time datetime="{a["published"].isoformat()}">{B.date_short(a["published"])}</time> · {a["minutes"]} min</p>
+            </div>
+          </article>'''
+
+def blog_module(key, alt=False):
+    """Three article cards before the form or the final call to action. No articles: nothing (never placeholders)."""
+    if not BLOG_ON:
+        return ""
+    h2, cats, tag = BLOG_MODULES[key]
+    posts = pick_posts(cats, tag)
+    if not posts:
+        return ""
+    if cats and CAT_ARTS[cats[0]]:
+        more = f'<a href="/blog/{cats[0]}/">Ver todos los artículos de {CAT_AREA[cats[0]]} <span aria-hidden="true">→</span></a>'
+    else:
+        more = '<a href="/blog/">Ver todos los artículos del blog <span aria-hidden="true">→</span></a>'
+    cards_html = "\n          ".join(post_card(a) for a in posts)
+    return f'''
+    <section class="section{" section-alt" if alt else ""}" id="blog">
+      <div class="container">
+        {section_head("Blog", h2, "Artículos especializados escritos por nuestros abogados.")}
+        <div class="post-grid post-row">
+          {cards_html}
+        </div>
+        <p class="post-more">{more}</p>
+      </div>
+    </section>'''
+
+def topic_link(text, keyword, fallback=""):
+    """§7.3 (Laboral "Temas frecuentes"): link the topic to its article once it is published, else to the
+    fallback anchor, else plain text. Never a broken link."""
+    for a in ARTICLES:
+        if B.plain(a["keyword"]) == B.plain(keyword):
+            return f'<a href="{a["url"]}">{text}</a>'
+    return f'<a href="{fallback}">{text}</a>' if fallback else text
 
 def cta_band(h2, text, primary=("Agendar consulta", "/inicio/contacto/#formulario"), wa_msg=None):
     sec = ""
@@ -729,6 +840,7 @@ home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
       </div>
     </section>
 
+{blog_module("home", alt=True)}
 {cta_band("¿Tiene una decisión con impacto legal o fiscal?", "Hablemos antes de que se convierta en un conflicto.", wa_msg="Hola, quiero agendar una consulta con G&M Consultores Jurídicos.")}
 '''
 pages.append(page("/", "Firma de Abogados para Empresas en Bogotá | G&amp;M Consultores",
@@ -769,6 +881,7 @@ hub_body = f'''{hero("Servicios", "Servicios legales en Bogotá para empresas y 
       </div>
     </section>
 
+{blog_module("hub", alt=False)}
 {cta_band("¿No sabe qué servicio necesita?", "Cuéntenos su caso y le orientamos en una primera consulta sin costo.", wa_msg="Hola, quiero información sobre los servicios de G&M Consultores Jurídicos.")}
 '''
 pages.append(page(HUB, "Servicios Legales en Bogotá | Abogados G&amp;M Consultores",
@@ -925,9 +1038,10 @@ com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: espec
     ("Gestione sus conflictos", "Si surge una disputa, la manejamos con estrategia, por negociación, conciliación, arbitraje o vía judicial, para minimizar su impacto.", "scale"),
 ], "derecho comercial", METHOD_SERVICE, alt=True)}
 {faq_section("Preguntas frecuentes sobre derecho comercial", faq_com)}
+{(bm := blog_module("comercial", alt=True))}
 {form("Derecho Comercial y Societario", "Contacte a un abogado comercial en Bogotá o en todo el país",
     "¿Necesita un abogado comercial en Bogotá? Hablemos: le explicamos sus opciones en una primera asesoría sin costo. Llene el formulario y le contactaremos a la brevedad.",
-    "Solicitar información ahora", alt=True, preselect="Derecho Comercial y Societario", related_keys=["estatal", "tributario", "empresa", "laboral"])}
+    "Solicitar información ahora", alt=not bm, preselect="Derecho Comercial y Societario", related_keys=["estatal", "tributario", "empresa", "laboral"])}
 '''
 pages.append(page("/abogado-derecho-comercial/", "Abogado Comercial en Colombia | Derecho Comercial | G&amp;M",
     "Abogados especialistas en derecho comercial y societario en Bogotá y toda Colombia. Contratos, sociedades, marcas y litigios. Primera asesoría gratis.",
@@ -974,7 +1088,8 @@ est_body = f'''{hero("Contratación Estatal", "Abogados expertos en contratació
     ("Liquide su contrato sin perder saldos", "Revisamos el acta de liquidación y dejamos las salvedades necesarias para conservar sus reclamaciones.", "target"),
 ], "contratación estatal", METHOD_SERVICE, alt=True)}
 {faq_section("Preguntas frecuentes sobre contratación estatal", faq_est, draft=True)}
-{form("Contratación Estatal", "Hable con un abogado en contratación estatal", "Cuéntenos en qué etapa está su contrato o proceso y le contactaremos a la brevedad.", "Solicitar consulta", alt=True, preselect="Contratación Estatal", related_keys=["publico", "comercial", "tributario"])}
+{(bm := blog_module("estatal", alt=True))}
+{form("Contratación Estatal", "Hable con un abogado en contratación estatal", "Cuéntenos en qué etapa está su contrato o proceso y le contactaremos a la brevedad.", "Solicitar consulta", alt=not bm, preselect="Contratación Estatal", related_keys=["publico", "comercial", "tributario"])}
 '''
 pages.append(page("/abogado-contratacion-estatal/", "Abogado Contratación Estatal | Licitaciones y Reclamos",
     "Abogados en contratación estatal: licitaciones, ejecución, desequilibrio económico, liquidación y defensa ante multas. Primera consulta gratis.",
@@ -1022,7 +1137,8 @@ trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho t
     ("Decida con claridad fiscal", "Le mostramos el impacto tributario de cada decisión antes de tomarla.", "target"),
 ], "derecho tributario", [("Revisión", "Analizamos su situación tributaria y sus documentos."), ("Estrategia", "Definimos el plan de cumplimiento o de defensa."), ("Gestión ante la autoridad", "Actuamos ante la DIAN o la Secretaría de Hacienda."), ("Seguimiento", "Acompañamos el proceso hasta su cierre.")], alt=True)}
 {faq_section("Preguntas frecuentes tributarias", faq_trib)}
-{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", alt=True, preselect="Derecho Tributario", related_keys=["dian", "comercial", "empresa"])}
+{(bm := blog_module("tributario", alt=True))}
+{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", alt=not bm, preselect="Derecho Tributario", related_keys=["dian", "comercial", "empresa"])}
 '''
 pages.append(page("/inicio/derecho-tributario/", "Abogado Tributario en Bogotá | Planeación y Defensa | G&amp;M",
     "Abogados especialistas en derecho tributario: planeación fiscal, revisión de declaraciones y defensa ante la DIAN y Secretarías de Hacienda.",
@@ -1088,9 +1204,10 @@ dian_body = f'''{hero("Defensa tributaria · DIAN", "Abogado tributario en Colom
     </section>
 
 {faq_section("Preguntas frecuentes sobre deudas y procesos con la DIAN", faq_dian)}
+{(bm := blog_module("dian", alt=True))}
 {form("Deudas o procesos con la DIAN", "Cuéntenos su situación con la DIAN",
     "<strong>No deje que la DIAN lo presione: tiene opciones legales.</strong> Un abogado especialista en deudas tributarias puede lograr acuerdos favorables y evitar sanciones graves. Déjenos sus datos y le contactaremos a la brevedad. También puede escribirnos directamente por WhatsApp.",
-    "Enviar por WhatsApp", alt=True, short=True,
+    "Enviar por WhatsApp", alt=not bm, short=True,
     related_note='¿Busca planeación o asesoría tributaria preventiva? <a href="/inicio/derecho-tributario/"><strong>Conozca nuestro servicio de Derecho Tributario</strong></a>.')}
 '''
 pages.append(page("/abogado-tributario-dian/", "Abogado Tributario en Colombia | Acuerdos con la DIAN",
@@ -1138,10 +1255,12 @@ lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralist
     ("Evite sanciones y demandas laborales", "Verificamos que su empresa cumpla la legislación laboral colombiana y prevenimos sanciones del Ministerio del Trabajo y demandas costosas.", "shield"),
     ("Contratos laborales seguros", "Redactamos y revisamos contratos e instrumentos laborales que protegen los intereses de la empresa y respetan los derechos de los trabajadores.", "doc"),
     ("Gestione sus conflictos laborales", "Manejamos con estrategia los conflictos con trabajadores o sindicatos, buscando la solución más favorable y menos costosa.", "people"),
-    ("Asesoría en todos los temas laborales", '<a href="#liquidacion-laboral">Liquidación laboral</a>, <a href="#indemnizacion-despido">indemnización por despido</a>, <a href="#contratos-laborales">tipos de contratos</a>, jornada laboral y horas extra, <a href="#desconexion-laboral">desconexión laboral</a> y accidentes de trabajo.', "scale"),
+    # §7.3: each topic links to its blog article once published; until then to the FAQ answer or plain text
+    ("Asesoría en todos los temas laborales", f'{topic_link("Liquidación laboral", "liquidación laboral", "#liquidacion-laboral")}, {topic_link("indemnización por despido", "indemnización por despido", "#indemnizacion-despido")}, {topic_link("tipos de contratos", "qué es un contrato laboral", "#contratos-laborales")}, {topic_link("jornada laboral y horas extra", "jornada laboral")}, {topic_link("desconexión laboral", "ley de desconexión laboral", "#desconexion-laboral")} y {topic_link("accidentes de trabajo", "accidente laboral")}.', "scale"),
 ], "derecho laboral", METHOD_SERVICE, alt=True)}
 {faq_section("Preguntas frecuentes sobre derecho laboral", faq_lab, draft=True, ids=faq_lab_ids)}
-{form("Derecho Laboral", "Contacte a un abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones. Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=True, preselect="Derecho Laboral", related_keys=["publico", "comercial", "empresa"])}
+{(bm := blog_module("laboral", alt=True))}
+{form("Derecho Laboral", "Contacte a un abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones. Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=not bm, preselect="Derecho Laboral", related_keys=["publico", "comercial", "empresa"])}
 '''
 pages.append(page("/abogado-laboral/", "Abogados Laborales en Colombia | Consulta Gratis | G&amp;M",
     "Abogados laboralistas para empresas y trabajadores: contratos, despidos, liquidaciones, sindicatos y seguridad social. Asesoría laboral gratis.",
@@ -1195,7 +1314,8 @@ pub_body = f'''{hero("Derecho Público y Administrativo", "Abogado en derecho p�
     ("Decida con asesoría experta", "Le explicamos sus opciones, sus riesgos y el camino más conveniente antes de iniciar cualquier proceso.", "target"),
 ], "derecho público y administrativo", METHOD_SERVICE)}
 {faq_section("Preguntas frecuentes sobre derecho administrativo", faq_pub, alt=True, draft=True)}
-{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=False, preselect="Derecho Público y Administrativo", related_keys=["estatal", "laboral", "comercial"])}
+{(bm := blog_module("publico", alt=False))}
+{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=bool(bm), preselect="Derecho Público y Administrativo", related_keys=["estatal", "laboral", "comercial"])}
 '''
 pages.append(page("/inicio/abogado-publico/", "Abogado en Derecho Administrativo y Público | G&amp;M Bogotá",
     "Abogados en derecho público y administrativo: defensa disciplinaria, demandas contra el Estado, contratación pública y acciones constitucionales.",
@@ -1245,7 +1365,8 @@ emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia con respaldo 
       </div>
     </section>
 {faq_section("Preguntas frecuentes sobre crear empresa en Colombia", faq_emp, draft=True)}
-{form("Crear mi empresa", "Cuéntenos sobre su proyecto", "Contáctenos sin compromiso: haga de sus ideas una realidad.", "Quiero crear mi empresa", alt=True, preselect="Crear mi empresa", related_keys=["comercial", "tributario", "laboral"])}
+{(bm := blog_module("empresa", alt=True))}
+{form("Crear mi empresa", "Cuéntenos sobre su proyecto", "Contáctenos sin compromiso: haga de sus ideas una realidad.", "Quiero crear mi empresa", alt=not bm, preselect="Crear mi empresa", related_keys=["comercial", "tributario", "laboral"])}
 '''
 pages.append(page("/crear-empresa-colombia/", "Crear Empresa en Colombia | Constituya su SAS | G&amp;M",
     "Constituimos su empresa, la registramos ante la DIAN y la SIC, y preparamos sus contratos y políticas. Todo para que su emprendimiento arranque seguro.",
@@ -1276,6 +1397,7 @@ sec_body = f'''{hero("Sectores", "Experiencia legal por sector",
     btn("Agendar consulta", "/inicio/contacto/#formulario"), trail)}
 {sec_blocks}
 
+{blog_module("sectores", alt=True)}
 {cta_band("¿Su empresa está en uno de estos sectores?", "Hablemos de los riesgos legales de su industria y cómo anticiparlos.", wa_msg="Hola, quiero información sobre asesoría legal para mi sector.")}
 '''
 pages.append(page("/sectores/", "Abogados por Sector: Infraestructura y más | G&amp;M",
@@ -1415,13 +1537,288 @@ pages.append(page("/aviso-legal/", "Aviso Legal | G&amp;M Consultores Jurídicos
 nf_body = f'''{hero("Error 404", "No encontramos esta página",
     '<p class="lead">Es posible que la dirección haya cambiado. Estos enlaces pueden ayudarle:</p>' + related(["comercial", "estatal", "tributario", "laboral", "publico", "empresa"]),
     btn("Ir al inicio", "/") + btn("Contacto", "/inicio/contacto/", "secondary"))}
+{blog_module("404")}
 '''
 page("/404.html", "Página no encontrada | G&amp;M Consultores Jurídicos",
     "La página que busca no existe. Visite el inicio de G&amp;M Consultores Jurídicos.", "", nf_body, [legal_service_schema()],
     "Hola, quiero información sobre G&M Consultores Jurídicos.", noindex=True)
 
+# ================================================================ BLOG ("GyM_website_blogs.md" §4–§6)
+LASTMOD = {}  # sitemap date of the blog pages (the article's "updated")
+PER_PAGE = 12
+BLOG_WA = "Hola, leí un artículo del blog de G&M Consultores Jurídicos y quiero hacer una consulta."
+RSS_LINK = '\n  <link rel="alternate" type="application/rss+xml" title="Blog de G&amp;M Consultores Jurídicos" href="/blog/feed.xml">'
+SERVICE_ANCHOR = {"comercial": "abogados comerciales", "estatal": "abogados en contratación estatal", "tributario": "abogados tributarios",
+                  "dian": "abogados tributarios", "laboral": "abogados laborales", "publico": "abogados en derecho público",
+                  "empresa": "abogados para crear empresa"}
+
+shutil.rmtree(os.path.join(ROOT, "blog"), ignore_errors=True)  # generated folder: rebuilt from content/blog/
+
+def blog_hero(trail, h1, sub="", extra=""):
+    return f'''    <section class="hero hero-blog">
+      <div class="container narrow">
+        {breadcrumb_html(trail)}{extra}
+        <h1>{h1}</h1>
+        {sub}
+      </div>
+    </section>'''
+
+def chip_bar(active):
+    """§4.2: real links to the category pages (Google follows them); a category with no article has no chip."""
+    def chip(href, text, on):
+        return f'<a href="{href}"{" aria-current=\"page\"" if on else ""}>{text}</a>'
+    chips = [chip("/blog/", "Todos", active is None)]
+    chips += [chip(f"/blog/{c}/", B.CATEGORIES[c]["name"], active == c) for c in B.CATEGORIES if CAT_ARTS[c]]
+    return f'<nav class="chip-bar" aria-label="Categorías del blog">{"".join(chips)}</nav>'
+
+def pagination(base, n, cur):
+    if n < 2:
+        return ""
+    url = lambda i: base if i == 1 else f"{base}pagina/{i}/"
+    prev = f'<a href="{url(cur - 1)}" rel="prev">← Anteriores</a>' if cur > 1 else ""
+    nxt = f'<a href="{url(cur + 1)}" rel="next">Siguientes →</a>' if cur < n else ""
+    nums = "".join(f'<a href="{url(i)}"{" aria-current=\"page\"" if i == cur else ""}>{i}</a>' for i in range(1, n + 1))
+    return f'<nav class="pagination" aria-label="Páginas">{prev}{nums}{nxt}</nav>'
+
+def post_grid(arts):
+    return f'<div class="post-grid">{"".join(post_card(a) for a in arts)}</div>'
+
+def avatar(key, size):
+    m = TEAM[key]
+    if m["photo"]:
+        return f'<img class="avatar" src="/img/equipo/{m["photo"]}" alt="" width="{size}" height="{size}" loading="lazy">'
+    return f'<span class="avatar avatar-initials" aria-hidden="true">{m["initials"]}</span>'
+
+def chunk(lst, n):
+    return [lst[i:i + n] for i in range(0, len(lst), n)] or [[]]
+
+def newest(arts):
+    return max(a["updated"] for a in arts)
+
+if BLOG_ON:
+    # ---------------------------------------------------------------- /blog/ and /blog/pagina/N/
+    featured = next((a for a in ARTICLES if a["featured"]), ARTICLES[0])
+    rest = [a for a in ARTICLES if a is not featured]
+    groups = chunk(rest, PER_PAGE)
+    for i, grp in enumerate(groups, 1):
+        path = "/blog/" if i == 1 else f"/blog/pagina/{i}/"
+        trail = [("Inicio", "/"), ("Blog", "/blog/")] + ([(f"Página {i}", path)] if i > 1 else [])
+        feat = ""
+        if i == 1:
+            fa = featured
+            feat = f'''
+        <article class="post-featured">
+          <img src="/img/blog/{esc(fa["image"])}" alt="" width="1200" height="675" fetchpriority="high" decoding="async">
+          <div class="post-card-body">
+            <p class="post-tag">{B.CATEGORIES[fa["category"]]["name"]}</p>
+            <h2><a href="{fa["url"]}">{esc(fa["title"])}</a></h2>
+            <p class="post-excerpt">{esc(fa["summary"])}</p>
+            <p class="post-meta">Por {TEAM[fa["author"]]["name"]} · <time datetime="{fa["published"].isoformat()}">{B.date_short(fa["published"])}</time> · {fa["minutes"]} min de lectura</p>
+          </div>
+        </article>'''
+        recent = f'''
+        <h2 class="post-list-title">Artículos recientes</h2>
+        {post_grid(grp)}''' if grp else ""
+        body = f'''{blog_hero(trail, "Blog jurídico: guías de derecho para empresas en Colombia" + (f" (página {i})" if i > 1 else ""),
+            '<p class="lead">Respuestas claras a las preguntas legales y tributarias de su empresa, escritas y revisadas por nuestros abogados.</p>')}
+
+    <section class="section">
+      <div class="container">
+        {chip_bar(None)}{feat}{recent}
+        {pagination("/blog/", len(groups), i)}
+      </div>
+    </section>
+
+{cta_band("¿Su caso necesita más que una guía?", "Hable con un abogado: la primera asesoría es sin costo.", wa_msg=BLOG_WA)}
+'''
+        title = "Blog Jurídico para Empresas en Colombia | G&amp;M" if i == 1 else f"Blog Jurídico para Empresas – Página {i} | G&amp;M"
+        pages.append(page(path, title,
+            "Guías prácticas de derecho comercial, tributario, laboral y público para empresas en Colombia, escritas por los abogados de G&amp;M Consultores Jurídicos.",
+            "/blog/", body,
+            [legal_service_schema(), breadcrumb_schema(trail),
+             {"@type": "Blog", "@id": DOMAIN + "/blog/#blog", "name": "Blog de G&M Consultores Jurídicos", "url": DOMAIN + "/blog/",
+              "inLanguage": "es-CO", "publisher": {"@id": ORG_ID}}],
+            BLOG_WA, head_extra=RSS_LINK))
+        LASTMOD[path] = newest(ARTICLES)
+
+    # ---------------------------------------------------------------- /blog/<category>/ (§5)
+    for c, cat in B.CATEGORIES.items():
+        arts = CAT_ARTS[c]
+        if not arts:
+            continue  # no article: no page and no chip
+        thin = len(arts) < 3  # §5: noindex until the category has 3 articles
+        groups = chunk(arts, PER_PAGE)
+        pillar = SERVICES[cat["services"][0]][0]
+        for i, grp in enumerate(groups, 1):
+            base = f"/blog/{c}/"
+            path = base if i == 1 else f"{base}pagina/{i}/"
+            trail = [("Inicio", "/"), ("Blog", "/blog/"), (cat["name"], base)] + ([(f"Página {i}", path)] if i > 1 else [])
+            body = f'''{blog_hero(trail, cat["h1"] + (f" (página {i})" if i > 1 else ""), f'<p class="lead">{cat["intro"]}</p>')}
+
+    <section class="section">
+      <div class="container">
+        {chip_bar(c)}
+        {post_grid(grp)}
+        {pagination(base, len(groups), i)}
+        <aside class="category-cta">
+          <h2>{cat["cta"]}</h2>
+          <p>La primera asesoría es sin costo: le explicamos su situación y las acciones a seguir.</p>
+          <div class="actions">{btn("Ver el servicio", pillar, "secondary")}{btn("Agendar consulta", pillar + "#formulario")}</div>
+        </aside>
+      </div>
+    </section>
+'''
+            title = cat["title"] if i == 1 else cat["title"].replace(" | ", f" – Página {i} | ", 1)
+            pages_path = page(path, title, cat["desc"], "/blog/", body,
+                [legal_service_schema(), breadcrumb_schema(trail),
+                 {"@type": "CollectionPage", "@id": DOMAIN + path, "url": DOMAIN + path, "name": html.unescape(cat["h1"]),
+                  "inLanguage": "es-CO", "isPartOf": {"@id": DOMAIN + "/blog/#blog"}}],
+                BLOG_WA, noindex=thin, head_extra=RSS_LINK)
+            if not thin:
+                pages.append(pages_path)
+                LASTMOD[path] = newest(grp)
+
+    # ---------------------------------------------------------------- articles (§6)
+    def short(t, n=42):
+        return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+    for a in ARTICLES:
+        cat = B.CATEGORIES[a["category"]]
+        m = TEAM[a["author"]]
+        svc_url = SERVICES[a["service"]][0]
+        trail = [("Inicio", "/"), ("Blog", "/blog/"), (cat["name"], f"/blog/{a['category']}/"), (esc(short(a["title"])), a["url"])]
+        updated = f' · Actualizado <time datetime="{a["updated"].isoformat()}">{B.date_long(a["updated"])}</time>' if a["updated"] != a["published"] else ""
+        draft_note = '\n        <p class="draft-note">BORRADOR · vista previa local: este artículo no está publicado.</p>' if a["draft"] else ""
+        meta = f'''
+        <div class="article-meta">
+          {avatar(a["author"], 40)}
+          <p>Por <a href="/equipo/#{m["slug"]}"><strong>{m["name"]}</strong></a>, {m["title"]}<br>
+          Publicado <time datetime="{a["published"].isoformat()}">{B.date_long(a["published"])}</time>{updated} · {a["minutes"]} min de lectura</p>
+        </div>'''
+        # in-text call to action after the second H2 section (§6, block 8)
+        cta = f'''<aside class="article-cta">
+            <p><strong>¿Necesita ayuda con su caso?</strong> Nuestros <a href="{svc_url}">{SERVICE_ANCHOR[a["service"]]}</a> lo revisan sin costo en una primera asesoría.</p>
+            <a href="{svc_url}#formulario" class="btn btn-primary">Agendar consulta</a>
+          </aside>'''
+        parts = a["html"].split("<h2")
+        if len(parts) > 3:
+            body_html = "<h2".join(parts[:3]) + cta + "\n<h2" + "<h2".join(parts[3:])
+        else:
+            body_html = a["html"] + cta
+        toc_items = list(a["toc"]) + ([("preguntas-frecuentes", "Preguntas frecuentes")] if a["faqs"] else [])
+        toc = ""
+        if len(toc_items) >= 2:
+            lis = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc_items)
+            toc = f'''
+          <details class="toc"><summary>Contenido del artículo</summary><ol>{lis}</ol></details>'''
+        faq = ""
+        if a["faqs"]:
+            items = "".join(f'''
+            <details><summary><h3>{esc(q)}</h3></summary><div class="answer"><p>{esc(ans)}</p></div></details>''' for q, ans in a["faqs"])
+            faq = f'''
+          <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+          <div class="faq">{items}
+          </div>'''
+        from urllib.parse import quote
+        full = DOMAIN + a["url"]
+        share = f'''
+          <div class="share"><span>Compartir:</span>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(full, safe="")}" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://wa.me/?text={quote(a["title"] + " " + full, safe="")}" target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="copy-link" data-copy="{full}">Copiar enlace</button>
+          </div>'''
+        related_posts = pick_posts([a["category"]], exclude={a["url"]})
+        related_html = f'''
+    <section class="section section-alt">
+      <div class="container">
+        {section_head("Blog", "Artículos relacionados")}
+        <div class="post-grid post-row">{"".join(post_card(r) for r in related_posts)}</div>
+      </div>
+    </section>''' if related_posts else ""
+        body = f'''{blog_hero(trail, esc(a["title"]), meta + draft_note, f'\n        <p class="post-tag"><a href="/blog/{a["category"]}/">{cat["name"]}</a></p>')}
+
+    <section class="section article-section">
+      <div class="container article">
+        <div class="answer-box"><p class="answer-label">En resumen</p><p>{esc(a["summary"])}</p></div>
+        <figure class="article-figure"><img src="/img/blog/{esc(a["image"])}" alt="{esc(a["image_alt"])}" width="1200" height="675" fetchpriority="high" decoding="async"></figure>{toc}
+        <div class="article-body">
+          {body_html}{faq}
+        </div>
+        <aside class="author-box">
+          {avatar(a["author"], 72)}
+          <div>
+            <p class="author-label">Sobre el autor</p>
+            <p class="author-name"><a href="/equipo/#{m["slug"]}">{m["name"]}</a></p>
+            <p class="author-role">{m["title"]} · {m["cred"]}</p>
+          </div>
+        </aside>
+        <p class="article-notice">Este artículo es informativo y refleja la normativa vigente a la fecha de su actualización. No constituye asesoría legal para un caso particular.</p>{share}
+      </div>
+    </section>
+{related_html}
+{cta_band(f"Hable con un abogado {cat['area']}", "La primera asesoría es sin costo: le explicamos su situación y las acciones a seguir.", (f"Agendar consulta", svc_url + "#formulario"), wa_msg=BLOG_WA)}
+'''
+        schema = [legal_service_schema(), breadcrumb_schema(trail[:-1] + [(a["title"], a["url"])]),
+                  {"@type": "BlogPosting", "@id": full + "#articulo", "headline": a["title"], "description": a["description"],
+                   "image": f"{DOMAIN}/img/blog/{a['image']}", "datePublished": a["published"].isoformat(),
+                   "dateModified": a["updated"].isoformat(),
+                   "author": {"@type": "Person", "name": m["name"], "jobTitle": m["title"], "url": f"{DOMAIN}/equipo/#{m['slug']}"},
+                   "publisher": {"@id": ORG_ID}, "mainEntityOfPage": full, "articleSection": cat["name"],
+                   "keywords": a["keyword"], "inLanguage": "es-CO", "isPartOf": {"@id": DOMAIN + "/blog/#blog"}}]
+        if a["faqs"]:
+            schema.append(faq_schema(a["faqs"]))
+        head = RSS_LINK + f'''
+  <meta property="article:published_time" content="{a["published"].isoformat()}">
+  <meta property="article:modified_time" content="{a["updated"].isoformat()}">'''
+        p = page(a["url"], esc(a["meta_title"]), esc(a["description"]), "/blog/", body, schema, BLOG_WA,
+                 noindex=a["draft"], og_type="article", og_title=esc(a["title"]),
+                 og_image=(f"{DOMAIN}/img/blog/{esc(a['image'])}", 1200, 675, esc(a["image_alt"])), head_extra=head)
+        if not a["draft"]:
+            pages.append(p)
+            LASTMOD[p] = a["updated"]
+
+    # ---------------------------------------------------------------- /blog/feed.xml (RSS 2.0, latest 20)
+    from email.utils import format_datetime
+    import datetime as _dt
+    def rfc822(d):
+        return format_datetime(_dt.datetime(d.year, d.month, d.day, 8, 0, tzinfo=_dt.timezone(_dt.timedelta(hours=-5))))
+    items = "".join(f'''
+    <item>
+      <title>{esc(a["title"])}</title>
+      <link>{DOMAIN}{a["url"]}</link>
+      <guid isPermaLink="true">{DOMAIN}{a["url"]}</guid>
+      <description>{esc(a["description"])}</description>
+      <category>{B.CATEGORIES[a["category"]]["name"]}</category>
+      <pubDate>{rfc822(a["published"])}</pubDate>
+    </item>''' for a in ARTICLES[:20] if not a["draft"])
+    with open(os.path.join(ROOT, "blog", "feed.xml"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog de G&amp;M Consultores Jurídicos</title>
+    <link>{DOMAIN}/blog/</link>
+    <atom:link href="{DOMAIN}/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Guías prácticas de derecho para empresas en Colombia, escritas por los abogados de G&amp;M Consultores Jurídicos.</description>
+    <language>es-co</language>{items}
+  </channel>
+</rss>
+''')
+
+# An article names an FAQ question that does not exist on any service page (§7.3)
+_missing = [f"faq_link '{q}' (en {u}) no coincide con ninguna pregunta frecuente de una página de servicio. Copie la pregunta exacta"
+            for q, u in GUIDES.items() if q not in GUIDES_USED]
+B.report(_missing, [])
+
 # ================================================================ sitemap
-urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>2026-12-12</lastmod></url>\n" for p in pages)
+urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{LASTMOD.get(p, '2026-12-12')}</lastmod></url>\n" for p in pages)
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+# ================================================================ /admin/ panel (Sveltia CMS, §13)
+# CMS_AUTH_URL: address of the sign-in service on Cloudflare (admin/CONFIGURACION.md, step 1). Until it is set,
+# "Iniciar sesión con GitHub" cannot work.
+CMS_REPO = "filowil116/WebSite_GyM"
+CMS_AUTH_URL = "https://sveltia-cms-auth.crimson-recipe-401d.workers.dev/"
+os.makedirs(os.path.join(ROOT, "admin"), exist_ok=True)
+with open(os.path.join(ROOT, "admin", "config.yml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(B.cms_config(TEAM, TEAM_ORDER, SERVICES, CMS_REPO, CMS_AUTH_URL, DOMAIN))
 print("\n".join(pages))
