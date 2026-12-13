@@ -31,7 +31,7 @@ El panel `/admin/` necesita un pequeño servicio para el botón "Sign In with Gi
    - **Where can this GitHub App be installed?** `Only on this account`.
 3. Pulse **Create GitHub App**. Copie el **Client ID**, y en **Client secrets** pulse **Generate a new client secret** y cópielo.
 4. En el menú de la aplicación, **Install App** → su cuenta → **Only select repositories** → `WebSite_GyM` → **Install**.
-
+5. **Haga pública la aplicación**: **Advanced** → **Make public**. Si queda privada, solo usted (dueño) puede iniciar sesión y las demás personas ven una página 404 de GitHub. Hacerla pública no da acceso a nada: la aplicación sigue instalada solo en `WebSite_GyM` y, para guardar cambios, cada persona debe ser colaboradora del repositorio.
 ## Paso 3. Conectar los dos
 
 1. En Cloudflare: **Workers & Pages** → `sveltia-cms-auth` → **Settings** → **Variables and Secrets** → agregue:
@@ -45,7 +45,9 @@ El panel `/admin/` necesita un pequeño servicio para el botón "Sign In with Gi
 
 1. Cada persona crea una cuenta gratuita en https://github.com y activa la **verificación en dos pasos** (Settings → Password and authentication).
 2. En el repositorio: **Settings** → **Collaborators** → **Add people** → su usuario, con permiso **Write**.
-3. Cuando alguien deje el equipo, quítelo de **Collaborators**: pierde el acceso de inmediato.
+3. La persona debe **aceptar la invitación** (correo de GitHub o github.com/notifications). La primera vez que entre a `/admin/`, GitHub le pide **Authorize** para "Panel blog G&M".
+4. En una cuenta personal de GitHub todos los colaboradores tienen el mismo permiso (equivale a **Write**): pueden publicar y también cambiar cualquier archivo del repositorio. Para roles distintos (solo lectura, mantenimiento), el repositorio tendría que pasar a una organización gratuita de GitHub.
+5. Cuando alguien deje el equipo, quítelo de **Collaborators**: pierde el acceso de inmediato.
 
 ## Paso 5. Publicación automática en el VPS (el servidor se actualiza solo)
 

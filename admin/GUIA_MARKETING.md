@@ -14,10 +14,11 @@
 
 ## Publicar
 Solo cuando el abogado autor haya revisado el texto:
-1. Abra el artículo.
-2. Desactive **Borrador**.
-3. Marque **Revisado por el abogado autor**.
-4. Pulse **Save**.
+1. Abra el artículo. Confirme que no quede ninguna marca **[VERIFICAR…]** ni **BORRADOR**, incluido el texto alternativo de la imagen: el sitio no publica un artículo que las tenga.
+2. Ponga la fecha de hoy en **Fecha de publicación** y en **Fecha de actualización**.
+3. Desactive **Borrador**.
+4. Marque **Revisado por el abogado autor**.
+5. Pulse **Save**.
 
 El artículo aparece en el sitio en **2 a 5 minutos**: en el blog, en su categoría y en el módulo de su página de servicio.
 
@@ -41,6 +42,7 @@ Significa que el artículo **no se publicó** y el sitio quedó como estaba.
 - La palabra clave no se repite con otro artículo ni con una página de servicio.
 - No hay promesas de resultados ("garantizamos"), por la Ley 1123 de 2007.
 - La casilla **Revisado por el abogado autor** está marcada.
+- No quedan marcas **[VERIFICAR…]** ni **BORRADOR** en el texto.
 
 ## Reglas que dependen de usted
 Vea el detalle en "GyM_website_blogs.md" §9.

@@ -216,6 +216,13 @@ def load_articles(root, team, services, include_drafts=False):
             for w in ("garantizamos", "ganamos siempre", "100 % de éxito", "100% de éxito", "éxito garantizado"):
                 if w in (body + " " + str(a.get("summary") or "")).lower():
                     probs.append(f"el texto dice '{w}': la publicidad de abogados no puede prometer resultados (Ley 1123 de 2007)")
+            # Drafts written by Claude mark every figure and legal reference to check: they can never go live as is
+            alltext = " ".join([body, str(a.get("title") or ""), str(a.get("summary") or ""), str(a.get("excerpt") or ""),
+                                str(a.get("image_alt") or "")] + [f"{x[0]} {x[1]}" for x in a["faqs"]])
+            for mark in ("[VERIFICAR", "BORRADOR"):
+                n = alltext.count(mark)
+                if n and not a["draft"]:
+                    probs.append(f"el texto todavía contiene {n} marca(s) «{mark}»: el abogado autor debe verificar esos puntos y borrar las marcas")
             # §13.2: a lawyer must have reviewed it before it goes live
             if not a["draft"] and not a["reviewed"]:
                 probs.append("para publicar, marque 'Revisado por el abogado autor' (reviewed: true), o deje el artículo como borrador")
