@@ -8,7 +8,7 @@ author: rodriguez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/proceso-disciplinario.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: Un proceso disciplinario es la investigación que adelanta el Estado para determinar si un servidor público, o un particular que ejerce funciones públicas, incumplió sus deberes. Puede terminar en sanciones como amonestación, multa, suspensión o destitución. Desde la primera comunicación usted tiene derecho a conocer el expediente, defenderse y presentar pruebas.
 excerpt: Quién lo adelanta, sus etapas y cómo ejercer su defensa desde el inicio.
 service: publico
