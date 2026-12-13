@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog de G&amp;M Consultores Jurídicos</title>
+    <link>https://gymconsultoresjuridicos.com/blog/</link>
+    <atom:link href="https://gymconsultoresjuridicos.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Guías prácticas de derecho para empresas en Colombia, escritas por los abogados de G&amp;M Consultores Jurídicos.</description>
+    <language>es-co</language>
+    <item>
+      <title>Requerimiento de la DIAN: qué hacer si recibe uno</title>
+      <link>https://gymconsultoresjuridicos.com/blog/tributario/requerimiento-dian/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/tributario/requerimiento-dian/</guid>
+      <description>Qué es un requerimiento de la DIAN, qué tipos existen, qué plazos tiene para responder y cómo preparar una buena respuesta para evitar sanciones.</description>
+      <category>Tributario</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>¿Qué es un contrato público o estatal? Tipos y etapas</title>
+      <link>https://gymconsultoresjuridicos.com/blog/contratacion-estatal/que-es-un-contrato-publico/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/contratacion-estatal/que-es-un-contrato-publico/</guid>
+      <description>Qué es un contrato estatal en Colombia, qué tipos existen, cómo se elige al contratista y cuáles son sus etapas, de la planeación a la liquidación.</description>
+      <category>Contratación Estatal</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Proceso disciplinario: qué hacer si le abren uno</title>
+      <link>https://gymconsultoresjuridicos.com/blog/publico/proceso-disciplinario/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/publico/proceso-disciplinario/</guid>
+      <description>Qué es un proceso disciplinario en Colombia, quién lo adelanta, cuáles son sus etapas y qué derechos tiene si le abren uno como servidor público.</description>
+      <category>Público</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Liquidación laboral en Colombia: cómo se calcula paso a paso</title>
+      <link>https://gymconsultoresjuridicos.com/blog/laboral/liquidacion-laboral/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/laboral/liquidacion-laboral/</guid>
+      <description>Cómo calcular la liquidación laboral en Colombia: cesantías, intereses, prima, vacaciones e indemnización. Guía paso a paso con un ejemplo práctico.</description>
+      <category>Laboral</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Contratos comerciales en Colombia: tipos y cláusulas clave</title>
+      <link>https://gymconsultoresjuridicos.com/blog/comercial/contratos-comerciales/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/comercial/contratos-comerciales/</guid>
+      <description>Qué es un contrato comercial, los tipos más usados en Colombia y las cláusulas que toda empresa debe revisar antes de firmar para evitar conflictos.</description>
+      <category>Comercial</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Cómo crear una SAS en Colombia paso a paso</title>
+      <link>https://gymconsultoresjuridicos.com/blog/emprendimiento/como-crear-una-sas/</link>
+      <guid isPermaLink="true">https://gymconsultoresjuridicos.com/blog/emprendimiento/como-crear-una-sas/</guid>
+      <description>Cómo crear una SAS en Colombia: nombre, estatutos, registro en la Cámara de Comercio, RUT, cuenta bancaria y facturación electrónica, paso a paso.</description>
+      <category>Emprendimiento</category>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>
