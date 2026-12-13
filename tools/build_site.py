@@ -58,6 +58,8 @@ ICONS = {
     "scale": '<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7Zm10 0-3 7a3 3 0 0 0 6 0l-3-7ZM8 21h8"/>',
     "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "money": '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h0M18 12h0"/>',
+    "phone": '<path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
 }
 def icon(name):
     return f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
@@ -120,14 +122,8 @@ G_RATING = "5.0"
 G_COUNT = 89
 G_REVIEW_WRITE = "https://g.page/r/CRMy_UWk8UCREAE/review"
 G_REVIEWS_URL = "https://maps.app.goo.gl/NQSsiNi3HCQr26oF7"  # Google Business Profile (doc §7.4)
-REVIEWS = [  # verbatim; order 1 → 3 → 2 → 4 → 5 → 6 (doc §7.3)
-    ("Julian C.", "Se mostraron dispuestos a ayudar desde el primer instante, se involucran de forma atenta y profesional con el caso, escuchando y atendiendo las preocupaciones del cliente, recomendados"),
-    ("Jefferson Camilo T.", "Excelente servicio, profesionalismo y atención personalizada. Me explicaron todo con claridad y lograron resolver mi caso de manera favorable. Altamente recomendados."),
-    ("Luz Elena T.", "Me acompañaron en todo mi proceso. Me asesoraron bastante, viendo todas las posibilidades, escuchándome, aconsejándome. Favoreciendo mis intereses y tomándose el tiempo que fuera necesario. Los recomiendo ampliamente."),
-    ("Mariana", "Desde el primer momento me brindaron una excelente atención profesional y de alta calidad. Su equipo de abogados es atento y comprometido, me proporcionaron soluciones eficientes en el caso. Lo recomiendo, muy buen trabajo."),
-    ("Viviana B.", "Excelente servicio, todo el tiempo nos sentimos acompañados con nuestro caso. Siempre estuvieron atentos. Muchísimas gracias!"),
-    ("Luna M.", "Han sido los mejores, asesorías muy buenas y entendibles la atención del doctor me facilitó la comprensión de muchas cosas"),
-]
+# Wave 2 §2.7: the review cards are now the SociableKIT widget (it updates from Google by itself)
+SK_EMBED_ID = "25735370"
 G_SVG = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
 STARS = '<span class="stars" aria-hidden="true">★★★★★</span>'
 
@@ -188,7 +184,7 @@ def header(active):
     </div>
   </header>'''
 
-def footer(wa_msg):
+def footer(wa_msg, agendar=CONTACT + "#formulario"):
     svc = "".join(f'<li><a href="{SERVICES[k][0]}">{SERVICES[k][1]}</a></li>'
                   for k in ["comercial", "estatal", "tributario", "laboral", "publico", "empresa"])
     return f'''<footer class="site-footer on-dark">
@@ -238,7 +234,12 @@ def footer(wa_msg):
     </div>
   </footer>
 
-  <a class="wa-float" href="{wa_link(wa_msg)}" target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp">{WA_SVG}</a>'''
+  <a class="wa-float" href="{wa_link(wa_msg)}" target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp">{WA_SVG}</a>
+  <nav class="action-bar" aria-label="Contacto rápido">
+    <a href="tel:{PHONE_TEL}">{icon("phone")}<span>Llamar</span></a>
+    <a href="{wa_link(wa_msg)}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>
+    <a href="{agendar}" class="action-main">{icon("calendar")}<span>Agendar</span></a>
+  </nav>'''
 
 ORG_ID = DOMAIN + "/#organizacion"
 def legal_service_schema():
@@ -316,7 +317,7 @@ def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None,
 {body}
   </main>
 
-  {footer(wa_msg)}
+  {footer(wa_msg, "#formulario" if 'id="formulario"' in body else CONTACT + "#formulario")}
 </body>
 </html>
 '''
@@ -333,17 +334,38 @@ def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None,
 def reviews_strip():
     return f'''<p class="rating-strip">{STARS} <strong>{G_RATING}</strong> · {G_COUNT} reseñas en Google · <a href="{G_REVIEWS_URL}" target="_blank" rel="noopener">Ver reseñas</a></p>'''
 
-def trust_bar(reviews=False):
+def sector_carousel(label="Experiencia en sectores clave"):
+    """§2.1: the four sectors rotate (autoplay, 4 s) next to the fixed figures. All four stay in the HTML."""
+    n = len(SECTORS)
+    slides = "".join(f'''
+              <div class="slide sector" role="group" aria-roledescription="diapositiva" aria-label="Sector {i + 1} de {n}">{icon(k)}<div><h3>{h}</h3><p>{SECTOR_LINES[k]}</p></div></div>'''
+        for i, (k, h, _) in enumerate(SECTORS))
+    return f'''<div class="trust-sectors">
+          <h2 class="mini-h2">{label}</h2>
+          <div class="carousel sector-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Sectores en los que tenemos experiencia">
+            <div class="carousel-track" tabindex="0">{slides}
+            </div>
+          </div>
+          <a class="trust-more" href="/sectores/">Ver sectores <span aria-hidden="true">→</span></a>
+        </div>'''
+
+def trust_bar(reviews=False, sectors=False, title="", area="", sector_label="Experiencia en sectores clave"):
+    """Thin band: 4 fixed figures; optionally the sector carousel (§2.1), a small heading and the page's area line (§2.6.3)."""
     # TODO [CONFIRM]: "+25 años" pendiente de decisión (ver documento, sección 1.5)
     strip = f"\n        {reviews_strip()}" if reviews else ""
-    return f'''    <section class="trust" aria-label="G&amp;M en cifras">
-      <div class="container">
-        <ul>
+    figures = '''<ul class="trust-figures">
           <li><strong>+25</strong><span>años de experiencia de nuestro equipo</span></li>
           <li><strong>+450</strong><span>casos de éxito en causas legales</span></li>
           <li><strong>+80</strong><span>proyectos públicos y privados</span></li>
           <li><strong>2</strong><span>países: Colombia y Estados Unidos</span></li>
-        </ul>{strip}
+        </ul>'''
+    head = f'<h2 class="trust-title">{title}</h2>' if title else ""
+    line = f'<p class="trust-area">{area}</p>' if area else ""
+    main = f'<div class="trust-main">{head}{figures}{line}</div>'
+    inner = f'<div class="trust-grid">{main}\n        {sector_carousel(sector_label)}</div>' if sectors else main
+    return f'''    <section class="trust{" has-sectors" if sectors else ""}" aria-label="G&amp;M en cifras">
+      <div class="container">
+        {inner}{strip}
       </div>
     </section>'''
 
@@ -352,22 +374,27 @@ def section_head(eyebrow, h2, intro="", left=False):
     eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
     return f'<header class="section-head{" left" if left else ""} reveal">{eb}<h2>{h2}</h2>{p}</header>'
 
-def cards(items, cols=3, icon_name=None):
+def cards(items, cols=3, icon_name=None, cls=""):
     out = []
     for it in items:
         h3, text = it[0], it[1]
         ic = icon(it[2]) if len(it) > 2 and it[2] else (icon(icon_name) if icon_name else "")
         out.append(f'<article class="card reveal">{ic}<h3>{h3}</h3><p>{text}</p></article>')
-    return f'<div class="grid grid-{cols}">{"".join(out)}</div>'
+    return f'<div class="grid grid-{cols}{" " + cls if cls else ""}">{"".join(out)}</div>'
 
-def steps(items):
+def features(items, cols=4, hl="h3"):
+    """Compact icon list with no boxes (§2.2, §2.6.1): icon, title and one line each."""
+    lis = "".join(f'<li class="reveal">{icon(ic)}<{hl}>{t}</{hl}><p>{p}</p></li>' for t, p, ic in items)
+    return f'<ul class="features features-{cols}">{lis}</ul>'
+
+def steps(items, hl="h3"):
     """Timeline (doc §6): an ordered list; CSS draws the line and the numbered circles."""
-    lis = "".join(f'<li style="--i:{i}"><span class="step-num" aria-hidden="true">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>'
+    lis = "".join(f'<li style="--i:{i}"><span class="step-num" aria-hidden="true">{i + 1}</span><{hl}>{h}</{hl}><p>{p}</p></li>'
                   for i, (h, p) in enumerate(items))
     return f'<ol class="timeline reveal" style="--n:{len(items)}">{lis}</ol>'
 
-def why_block(area_phrase, alt=False):
-    items = [
+def why_items(area_phrase):
+    return [
         ("Primera consulta sin costo", "Le escuchamos, analizamos su situación y le explicamos las acciones a seguir, nos contrate o no.", "chat"),
         ("Honorarios claros y a la medida", "Le presentamos una propuesta de honorarios clara desde el inicio, ajustada a la complejidad de su caso. Sin costos sorpresa.", "money"),
         ("Comunicación directa y constante", "Usted habla directamente con el abogado a cargo y recibe actualizaciones periódicas sobre el avance de su caso.", "people"),
@@ -375,10 +402,17 @@ def why_block(area_phrase, alt=False):
         ("Su empresa siempre al día", "Le informamos sobre los cambios normativos que afectan su negocio, antes de que se conviertan en un problema.", "doc"),
         ("Ágiles y adaptables", "Trabajamos con empresas de todos los tamaños, con una metodología organizada y tiempos de respuesta definidos.", "clock"),
     ]
-    return f'''    <section class="section{" section-alt" if alt else ""}">
+
+def service_why(h2, benefits, area_phrase, method, alt=False, eyebrow="Prevención", after_benefits=""):
+    """Merged section (§2.6.1, row 6): a) 4 benefits, b) H3 why G&M (6 reasons), c) H3 how we work (timeline)."""
+    return f'''    <section class="section{" section-alt" if alt else ""}" id="por-que">
       <div class="container">
-        {section_head("Por qué elegirnos", "¿Por qué contratar a G&amp;M?")}
-        {cards(items, 3)}
+        {section_head(eyebrow, h2)}
+        {features(benefits, 4)}{after_benefits}
+        <h3 class="sub-head reveal">¿Por qué contratar a G&amp;M?</h3>
+        {features(why_items(area_phrase), 3, "h4")}
+        <h3 class="sub-head reveal">Cómo trabajamos</h3>
+        {steps(method, "h4")}
       </div>
     </section>'''
 
@@ -418,33 +452,28 @@ def carousel_card(key, i, n):
             </div>
           </article>'''
 
-def team_section(keys, h2, alt=False, intro=""):
+def team_carousel(keys):
     """Lawyer carousel (doc §5): the area's lawyers first, then the rest of the team."""
     order = list(keys) + [k for k in TEAM_ORDER if k not in keys]
     n = len(order)
     cards_html = "\n          ".join(carousel_card(k, i + 1, n) for i, k in enumerate(order))
-    return f'''    <section class="section{" section-alt" if alt else ""}">
-      <div class="container">
-        {section_head("Equipo", h2, intro)}
-        <div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Equipo de abogados">
+    return f'''<div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Equipo de abogados">
           <div class="carousel-track" tabindex="0">
           {cards_html}
           </div>
         </div>
-        <p class="center" style="margin-top:2rem"><a href="/equipo/" class="btn btn-secondary">Conozca a todo el equipo</a></p>
+        <p class="center" style="margin-top:2rem"><a href="/equipo/" class="btn btn-secondary">Conozca a todo el equipo</a></p>'''
+
+def team_section(keys, h2, alt=False, intro=""):
+    return f'''    <section class="section{" section-alt" if alt else ""}">
+      <div class="container">
+        {section_head("Equipo", h2, intro)}
+        {team_carousel(keys)}
       </div>
     </section>'''
 
 def reviews_section():
-    n = len(REVIEWS)
-    cards_html = "\n            ".join(f'''<article class="slide review" role="group" aria-roledescription="diapositiva" aria-label="Reseña {i + 1} de {n}">
-              <span class="quote-mark" aria-hidden="true">“</span>
-              {STARS}<span class="sr-only">5 de 5 estrellas</span>
-              <blockquote><p>{text}</p></blockquote>
-              <a class="more read-more" href="{G_REVIEWS_URL}" target="_blank" rel="noopener">Leer más en Google <span aria-hidden="true">→</span></a>
-              <p class="reviewer">{name}</p>
-              <p class="verified">{G_SVG} Reseña verificada en Google</p>
-            </article>''' for i, (name, text) in enumerate(REVIEWS))
+    """§2.7: the summary card is page HTML (always shows); the SociableKIT widget loads near the section (js/main.js)."""
     return f'''    <section class="section" id="resenas">
       <div class="container">
         {section_head("Testimonios", "Lo que dicen nuestros clientes")}
@@ -459,18 +488,19 @@ def reviews_section():
               <a class="btn btn-secondary" href="{G_REVIEWS_URL}" target="_blank" rel="noopener">Ver todas en Google</a>
             </div>
           </aside>
-          <div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Reseñas de clientes en Google">
-            <div class="carousel-track" tabindex="0">
-            {cards_html}
-            </div>
+          <div class="reviews-widget">
+            <div class="sk-ww-google-reviews" data-embed-id="{SK_EMBED_ID}"></div>
           </div>
         </div>
       </div>
     </section>'''
 
-def faq_section(h2, faqs, alt=False):
+def faq_section(h2, faqs, alt=False, draft=False, ids=None):
+    ids = ids or {}
     items = "".join(f'''
-          <details class="reveal"><summary><h3>{q}</h3></summary><div class="answer"><p>{a}</p></div></details>''' for q, a in faqs)
+          <details class="reveal"{f' id="{ids[q]}"' if q in ids else ""}><summary><h3>{q}</h3></summary><div class="answer"><p>{a}</p></div></details>''' for q, a in faqs)
+    if draft:
+        items = "\n          <!-- BORRADOR: respuestas pendientes de validación por un abogado de la firma antes de publicar -->" + items
     return f'''    <section class="section{" section-alt" if alt else ""}" id="preguntas">
       <div class="container">
         {section_head("Preguntas frecuentes", h2)}
@@ -492,7 +522,7 @@ def cta_band(h2, text, primary=("Agendar consulta", "/inicio/contacto/#formulari
     </section>'''
 
 FORM_N = [0]
-def form(area_label, h2, intro, button, alt=True, short=False, preselect=None, section_id="formulario"):
+def form(area_label, h2, intro, button, alt=True, short=False, preselect=None, section_id="formulario", related_keys=None, related_note=""):
     FORM_N[0] += 1
     n = FORM_N[0]
     if short:
@@ -527,6 +557,13 @@ def form(area_label, h2, intro, button, alt=True, short=False, preselect=None, s
           <select id="f{n}-area" name="area">{opts}</select>
           <label for="f{n}-msg">Mensaje <span class="req">*</span></label>
           <textarea id="f{n}-msg" name="mensaje" rows="4" required></textarea>'''
+    rel = ""
+    if related_note:
+        rel = f'''
+        <div class="form-related reveal"><p>{related_note}</p></div>'''
+    elif related_keys:
+        rel = f'''
+        <div class="form-related reveal"><h3>Servicios relacionados</h3>{related(related_keys)}</div>'''
     return f'''    <section class="section{" section-alt" if alt else ""}" id="{section_id}">
       <div class="container narrow">
         {section_head("Contacto", h2, intro)}
@@ -538,7 +575,7 @@ def form(area_label, h2, intro, button, alt=True, short=False, preselect=None, s
             <button type="submit" class="btn btn-secondary" data-channel="email">Enviar por correo</button>
           </div>
           <p class="form-note">Al enviar, se abrirá WhatsApp o su correo con el mensaje listo. También puede llamarnos al <a href="tel:{PHONE_TEL}">{PHONE_TXT}</a>.</p>
-        </form>
+        </form>{rel}
       </div>
     </section>'''
 
@@ -560,8 +597,14 @@ def hero_img(key):
            f'alt="" fetchpriority="high" decoding="async" style="object-position:{pos}">')
     return f" hero-image overlay-{overlay} on-dark", img
 
-def hero(eyebrow, h1, sub_html, ctas_html, trail=None, aside="", cls="hero", image=None):
+def hero_rating(href):
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return f'<p class="hero-rating"><a href="{href}"{ext}>{STARS} <strong>{G_RATING}</strong> · {G_COUNT} reseñas en Google</a></p>'
+
+def hero(eyebrow, h1, sub_html, ctas_html, trail=None, aside="", cls="hero", image=None, rating=None):
+    """rating: "#resenas" on Home; on service pages the Google profile (no reviews section there)."""
     bc = breadcrumb_html(trail) if trail else ""
+    rt = ("\n          " + hero_rating(rating)) if rating else ""
     img = ""
     if image:
         extra, img = hero_img(image)
@@ -575,7 +618,7 @@ def hero(eyebrow, h1, sub_html, ctas_html, trail=None, aside="", cls="hero", ima
           <p class="eyebrow">{eyebrow}</p>
           <h1>{h1}</h1>
           {sub_html}
-          <div class="actions">{ctas_html}</div>
+          <div class="actions">{ctas_html}</div>{rt}
         </div>
         {aside}
       </div>
@@ -588,7 +631,7 @@ def hero(eyebrow, h1, sub_html, ctas_html, trail=None, aside="", cls="hero", ima
         <p class="eyebrow">{eyebrow}</p>
         <h1>{h1}</h1>
         {sub_html}
-        <div class="actions">{ctas_html}</div>
+        <div class="actions">{ctas_html}</div>{rt}
       {close}
     </section>'''
 
@@ -604,9 +647,9 @@ def free_consult_card(points):
           <a href="/inicio/contacto/#formulario" class="btn btn-primary" style="width:100%">Agendar consulta</a>
         </aside>'''
 
-def case_block(title, figures, text):
+def case_block(title, figures, text, alt=True):
     figs = "".join(f"<div><strong>{n}</strong><span>{l}</span></div>" for n, l in figures)
-    return f'''    <section class="section section-alt">
+    return f'''    <section class="section{" section-alt" if alt else ""}">
       <div class="container">
         <article class="case reveal">
           <div class="case-figures">{figs}</div>
@@ -629,32 +672,19 @@ def svc_trail(key, name=None):
 pages = []
 
 # ================================================================ 4.1 INICIO
-skyline = '''<svg class="hero-art reveal" viewBox="0 0 440 400" role="img" aria-label="Ilustración de edificios corporativos de vidrio">
-          <rect x="0" y="0" width="440" height="400" rx="12" fill="#fff"/>
-          <g fill="none" stroke="#223042" stroke-width="2">
-            <path d="M60 360V150l70-30v240"/><path d="M130 360V90l80-40v310"/><path d="M210 360V130l90 30v200"/><path d="M300 360V200l70-20v180"/>
-          </g>
-          <g stroke="#4296f5" stroke-width="1.5" opacity=".9">
-            <path d="M75 180h40M75 210h40M75 240h40M75 270h40M75 300h40M75 330h40"/>
-            <path d="M148 110h44M148 140h44M148 170h44M148 200h44M148 230h44M148 260h44M148 290h44M148 320h44"/>
-            <path d="M228 170h54M228 200h54M228 230h54M228 260h54M228 290h54M228 320h54"/>
-            <path d="M315 225h40M315 255h40M315 285h40M315 315h40"/>
-          </g>
-          <path d="M30 360h380" stroke="#223042" stroke-width="3"/>
-          <path d="M170 50v300" stroke="#e8eff6" stroke-width="2"/>
-        </svg>'''
-
+# Home practice areas: (key, title, full text, short line). On phones (<600 px) the card turns into a
+# compact row that shows the short line; the full text stays in the HTML (wave 2 §2.4).
 areas_home = [
-    ("comercial", "Derecho Comercial y Societario", "Contratos, sociedades, propiedad intelectual y litigios comerciales. Protegemos sus negocios desde su estructuración hasta su defensa."),
-    ("estatal", "Contratación Estatal", "Acompañamos a contratistas del Estado en licitaciones, ejecución, reclamaciones por desequilibrio económico y liquidación de contratos."),
-    ("tributario", "Derecho Tributario", "Planeación tributaria, defensa ante la DIAN y Secretarías de Hacienda, acuerdos de pago y cobro coactivo."),
-    ("laboral", "Derecho Laboral", "Contratos, despidos, negociación sindical, seguridad social y litigio laboral para empresas."),
-    ("publico", "Derecho Público y Administrativo", "Defensa en procesos disciplinarios y sancionatorios, demandas contra el Estado y acciones constitucionales."),
-    ("empresa", "Crear su Empresa", "Constituimos su sociedad, la registramos ante la DIAN y la SIC, y preparamos sus contratos y políticas básicas."),
+    ("comercial", "Derecho Comercial y Societario", "Contratos, sociedades, propiedad intelectual y litigios comerciales. Protegemos sus negocios desde su estructuración hasta su defensa.", "Contratos, sociedades y litigios comerciales."),
+    ("estatal", "Contratación Estatal", "Acompañamos a contratistas del Estado en licitaciones, ejecución, reclamaciones por desequilibrio económico y liquidación de contratos.", "Licitaciones, ejecución y liquidación de contratos."),
+    ("tributario", "Derecho Tributario", "Planeación tributaria, defensa ante la DIAN y Secretarías de Hacienda, acuerdos de pago y cobro coactivo.", "Planeación tributaria y defensa ante la DIAN."),
+    ("laboral", "Derecho Laboral", "Contratos, despidos, negociación sindical, seguridad social y litigio laboral para empresas.", "Contratos, despidos y litigio laboral."),
+    ("publico", "Derecho Público y Administrativo", "Defensa en procesos disciplinarios y sancionatorios, demandas contra el Estado y acciones constitucionales.", "Procesos disciplinarios y demandas contra el Estado."),
+    ("empresa", "Crear su Empresa", "Constituimos su sociedad, la registramos ante la DIAN y la SIC, y preparamos sus contratos y políticas básicas.", "Constitución, registros y contratos básicos."),
 ]
 area_cards = "".join(
-    f'<a class="card reveal" href="{SERVICES[k][0]}">{icon(k)}<h3>{h}</h3><p>{t}</p><span class="more">Ver servicio →</span></a>'
-    for k, h, t in areas_home)
+    f'<a class="card reveal" href="{SERVICES[k][0]}">{icon(k)}<h3>{h}</h3><p><span class="long">{t}</span><span class="short">{sh}</span></p><span class="more">Ver servicio →</span></a>'
+    for k, h, t, sh in areas_home)
 
 SECTORS = [
     ("infra", "Infraestructura", "Contratos de obra, suministro e interventoría; controversias con entidades públicas y contratistas."),
@@ -662,6 +692,13 @@ SECTORS = [
     ("tecnologia", "Tecnología", "Contratos de desarrollo, licenciamiento y servicios tecnológicos; protección de intangibles."),
     ("manufactura", "Manufactura", "Suministro, distribución y colaboración empresarial; riesgos en la cadena productiva."),
 ]
+# One line per sector for the carousel in the trust band (wave 2 §2.1); the full text is on /sectores/
+SECTOR_LINES = {
+    "infra": "Contratos de obra, suministro e interventoría.",
+    "licores": "Producción, distribución y comercialización.",
+    "tecnologia": "Desarrollo, licenciamiento y protección de intangibles.",
+    "manufactura": "Suministro, distribución y cadena productiva.",
+}
 METHOD_SHORT = [
     ("Diagnóstico", "Evaluamos la situación legal de su empresa."),
     ("Inmersión en su negocio", "Entendemos su modelo, su mercado y su contexto."),
@@ -669,51 +706,41 @@ METHOD_SHORT = [
     ("Implementación", "Ejecutamos cada acción con tiempos y responsables definidos."),
     ("Seguimiento y optimización", "Evaluamos resultados y ajustamos la estrategia."),
 ]
+# Same 4 steps on Comercial, Laboral and Público (wave 2 §2.6.4)
+METHOD_SERVICE = [("Diagnóstico", "Revisamos su situación y sus documentos."), ("Estrategia", "Le proponemos el camino y los instrumentos adecuados."), ("Ejecución", "Redactamos, negociamos, tramitamos o litigamos."), ("Seguimiento", "Le mantenemos informado y ajustamos cuando es necesario.")]
 
+# Wave 2 §2.2 order: hero + rating, trust band + sectors, areas, reviews, team, why + method, call to action
 home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
     "Abogados para empresas: comercial, tributario, laboral y público",
     '<p class="tagline">Anticipar el riesgo cuesta menos que resolver el conflicto.</p><p class="lead">Acompañamos a empresas y empresarios desde la estructuración de su negocio hasta su defensa judicial, en Colombia y Estados Unidos.</p>',
     btn("Agende su primera consulta sin costo", "/inicio/contacto/#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero información sobre los servicios de G&M Consultores Jurídicos."), "secondary", True),
-    image="inicio")}
-{trust_bar()}
+    image="inicio", rating="#resenas")}
+{trust_bar(sectors=True)}
 
     <section class="section section-alt" id="servicios">
       <div class="container">
         {section_head("Servicios", "Áreas de práctica", "Asesoría preventiva, acompañamiento y defensa en los asuntos legales que más impactan a su empresa.")}
-        <div class="grid grid-3">{area_cards}</div>
+        <div class="grid grid-3 area-list">{area_cards}</div>
         <p class="note center">¿Tiene una deuda, un embargo o un proceso con la DIAN? <a href="/abogado-tributario-dian/">Vea cómo le ayudamos</a>.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        {section_head("Sectores", "Experiencia en sectores clave")}
-        {cards(SECTORS and [(h, t, k) for k, h, t in SECTORS], 4)}
-        <p class="center" style="margin-top:2rem"><a href="/sectores/" class="btn btn-secondary">Ver experiencia por sector</a></p>
-      </div>
-    </section>
+{reviews_section()}
+{team_section(TEAM_ORDER, "Nuestro equipo", alt=True, intro="Abogados magísteres y especialistas. Cada caso cuenta con un abogado responsable y el respaldo de todo el equipo.")}
 
-    <section class="section section-alt">
+    <section class="section" id="metodo">
       <div class="container">
-        {section_head("Cómo trabajamos", "Nuestro método")}
-        {steps(METHOD_SHORT)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Por qué elegirnos", "Por qué G&amp;M")}
-        {cards([
+        {section_head("Cómo trabajamos", "Por qué G&amp;M")}
+        {features([
             ("Enfoque preventivo", "Anticipamos los riesgos legales y fiscales de su negocio antes de que se conviertan en conflictos.", "shield"),
             ("Especialistas y magísteres", "Abogados con especializaciones y maestrías en derecho público, tributario, laboral, penal y comercial.", "scale"),
             ("Experiencia litigando contra el Estado", "Litigios con el sector público, contratación estatal y defensa frente a entidades y autoridades.", "estatal"),
             ("Presencia en Colombia y EE. UU.", "Sede en Bogotá, cobertura en todo el país y presencia en Hollywood, Florida.", "globe"),
         ], 4)}
+        <h3 class="sub-head reveal">Nuestro método</h3>
+        {steps(METHOD_SHORT, "h4")}
       </div>
     </section>
-
-{team_section(TEAM_ORDER, "Nuestro equipo", alt=True, intro="Abogados magísteres y especialistas. Cada caso cuenta con un abogado responsable y el respaldo de todo el equipo.")}
-{reviews_section()}
 
 {cta_band("¿Tiene una decisión con impacto legal o fiscal?", "Hablemos antes de que se convierta en un conflicto.", wa_msg="Hola, quiero agendar una consulta con G&M Consultores Jurídicos.")}
 '''
@@ -877,30 +904,15 @@ faq_com = [
     ("¿Cuánto tarda registrar una marca en Colombia?", "El trámite ante la SIC suele tardar varios meses si no hay oposiciones. Le orientamos desde la búsqueda de antecedentes hasta el certificado."),
     ("¿Atienden empresas fuera de Bogotá?", "Sí. Atendemos empresas en todo el país de forma remota y presencial cuando el caso lo requiere."),
 ]
+# Wave 2 §2.6: hero + rating, trust band + sectors, services, case, team, why (merged), FAQ, form + related
 com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: especialistas en derecho comercial en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su necesidad y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Contratos y sociedades", "Marcas y propiedad intelectual", "Litigios comerciales y arbitraje", "Bogotá y todo el país"]), image="comercial")}
-{trust_bar(reviews=True)}
-{case_block("Caso de éxito: expansión nacional de una empresa familiar de café",
-    [("6", "trámites contractuales"), ("6 meses", "para su formalización legal completa")],
-    "Una empresa familiar colombiana de café artesanal contrató a G&amp;M para su expansión nacional. Realizamos el análisis normativo regional, registramos su marca a nivel nacional, redactamos los contratos con nuevos distribuidores y minoristas, y ajustamos su estructura societaria para crecer con seguridad jurídica.")}
+    aside=free_consult_card(["Contratos y sociedades", "Marcas y propiedad intelectual", "Litigios comerciales y arbitraje", "Bogotá y todo el país"]), image="comercial", rating=G_REVIEWS_URL)}
+{trust_bar(sectors=True, title="G&amp;M en cifras: derecho comercial colombiano",
+    area="Especialistas y magísteres en derecho comercial y societario · Oficina en Bogotá y cobertura en todo el país")}
 
-    <section class="section">
-      <div class="container">
-        {section_head("Prevención", "¿Por qué necesita un abogado en derecho comercial?")}
-        {cards([
-            ("Evite sanciones y litigios", "Verificamos que su empresa cumpla las normas comerciales aplicables en Colombia y así prevenimos sanciones y litigios costosos.", "shield"),
-            ("Tome decisiones informadas", "Le damos asesoría estratégica antes de firmar, invertir o reorganizarse, para que decida con claridad sobre los riesgos.", "target"),
-            ("Haga negocios seguros", "Protegemos los intereses de su empresa en cada transacción, contrato y negociación, cuidando sus derechos y sus activos.", "doc"),
-            ("Gestione sus conflictos", "Si surge una disputa, la manejamos con estrategia, por negociación, conciliación, arbitraje o vía judicial, para minimizar su impacto.", "scale"),
-        ], 4)}
-      </div>
-    </section>
-
-{cta_band("¿Necesita un abogado comercial en Bogotá? Hablemos.", "Le explicamos sus opciones en una primera asesoría sin costo.", ("Contáctenos", "#formulario"), "Hola, quiero información sobre Derecho Comercial.")}
-
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué asuntos de derecho comercial podemos apoyarle?")}
         {cards([
@@ -910,39 +922,24 @@ com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: espec
             ("Litigios comerciales", "Lo representamos en conflictos con clientes, proveedores, socios u otras empresas: incumplimientos contractuales, conflictos societarios, arbitraje y procesos judiciales."),
             ("Cumplimiento normativo", "Diseñamos políticas internas y programas de cumplimiento en consumidor, competencia y protección de datos."),
             ("Reorganización societaria", "Acompañamos fusiones, escisiones, adquisiciones, disolución y liquidación de sociedades."),
-        ], 3, "comercial")}
+        ], 3, "comercial", "compact-list")}
         <p class="note center">¿Contrata con el Estado? Conozca nuestro servicio de <a href="/abogado-contratacion-estatal/">Contratación Estatal</a>.</p>
       </div>
     </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        {section_head("Datos", "G&amp;M en cifras: derecho comercial colombiano")}
-        {cards([
-            ("+25 años", "de experiencia de nuestro equipo.", "clock"),
-            ("Especialistas y magísteres", "en derecho comercial y societario.", "scale"),
-            ("Bogotá y todo el país", "Oficina en Bogotá y cobertura en todo el país.", "globe"),
-        ], 3)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Proceso", "Cómo trabajamos")}
-        {steps([("Diagnóstico", "Revisamos su situación y sus documentos."), ("Estrategia", "Le proponemos el camino y los instrumentos adecuados."), ("Ejecución", "Redactamos, negociamos, tramitamos o litigamos."), ("Seguimiento", "Le mantenemos informado y ajustamos cuando es necesario.")])}
-      </div>
-    </section>
-
-{why_block("derecho comercial", alt=True)}
-{team_section(["garcia", "leidy", "gloria"], "Sus abogados comerciales")}
+{case_block("Caso de éxito: expansión nacional de una empresa familiar de café",
+    [("6", "trámites contractuales"), ("6 meses", "para su formalización legal completa")],
+    "Una empresa familiar colombiana de café artesanal contrató a G&amp;M para su expansión nacional. Realizamos el análisis normativo regional, registramos su marca a nivel nacional, redactamos los contratos con nuevos distribuidores y minoristas, y ajustamos su estructura societaria para crecer con seguridad jurídica.", alt=False)}
+{team_section(["garcia", "leidy", "gloria"], "Sus abogados comerciales", alt=True)}
+{service_why("¿Por qué necesita un abogado en derecho comercial?", [
+    ("Evite sanciones y litigios", "Verificamos que su empresa cumpla las normas comerciales aplicables en Colombia y así prevenimos sanciones y litigios costosos.", "shield"),
+    ("Tome decisiones informadas", "Le damos asesoría estratégica antes de firmar, invertir o reorganizarse, para que decida con claridad sobre los riesgos.", "target"),
+    ("Haga negocios seguros", "Protegemos los intereses de su empresa en cada transacción, contrato y negociación, cuidando sus derechos y sus activos.", "doc"),
+    ("Gestione sus conflictos", "Si surge una disputa, la manejamos con estrategia, por negociación, conciliación, arbitraje o vía judicial, para minimizar su impacto.", "scale"),
+], "derecho comercial", METHOD_SERVICE)}
 {faq_section("Preguntas frecuentes sobre derecho comercial", faq_com, alt=True)}
-    <section class="section">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["estatal", "tributario", "empresa", "laboral"])}
-      </div>
-    </section>
-{form("Derecho Comercial y Societario", "Contacte a un abogado comercial en Bogotá o en todo el país", "Llene el formulario y le contactaremos a la brevedad.", "Solicitar información ahora", preselect="Derecho Comercial y Societario")}
+{form("Derecho Comercial y Societario", "Contacte a un abogado comercial en Bogotá o en todo el país",
+    "¿Necesita un abogado comercial en Bogotá? Hablemos: le explicamos sus opciones en una primera asesoría sin costo. Llene el formulario y le contactaremos a la brevedad.",
+    "Solicitar información ahora", alt=False, preselect="Derecho Comercial y Societario", related_keys=["estatal", "tributario", "empresa", "laboral"])}
 '''
 pages.append(page("/abogado-derecho-comercial/", "Abogado Comercial en Colombia | Derecho Comercial | G&amp;M",
     "Abogados especialistas en derecho comercial y societario en Bogotá y toda Colombia. Contratos, sociedades, marcas y litigios. Primera asesoría gratis.",
@@ -952,22 +949,25 @@ pages.append(page("/abogado-derecho-comercial/", "Abogado Comercial en Colombia 
 
 # ================================================================ 4.5 CONTRATACIÓN ESTATAL
 trail = svc_trail("estatal")
+# BORRADOR (wave 2 §2.6.6): the 4 benefits and the FAQ answers are new text written by Claude Code.
+# A lawyer of the firm must validate them (deadlines and legal references) before publishing.
+faq_est = [
+    ("¿Qué es un contrato público o estatal?", "Es el acuerdo que celebra una entidad pública con un particular para cumplir los fines del Estado, regido principalmente por el Estatuto General de Contratación de la Administración Pública (Ley 80 de 1993, modificada, entre otras, por la Ley 1150 de 2007). Incluye, por ejemplo, contratos de obra, consultoría, prestación de servicios, suministro y concesión. Algunas entidades tienen un régimen especial y contratan con reglas propias."),
+    ("¿Qué es el desequilibrio económico y cuándo se puede reclamar?", "Ocurre cuando, por causas que no le son imputables al contratista, se rompe la igualdad entre las prestaciones pactadas al celebrar el contrato: por ejemplo, por actos de la entidad, por decisiones del Estado o por hechos imprevisibles que hacen más costosa la ejecución. La Ley 80 de 1993 obliga a restablecer esa ecuación. Conviene reclamarlo durante la ejecución y dejar las salvedades en las modificaciones y en el acta de liquidación, porque si no se hace puede perderse la posibilidad de reclamarlo después."),
+    ("¿Qué hacer si la entidad me impone una multa?", "Antes de imponerla, la entidad debe citarle a una audiencia en la que usted puede presentar descargos y pruebas (artículo 86 de la Ley 1474 de 2011). Asista con su defensa preparada, controvierta los hechos y el cálculo de la multa, e interponga el recurso de reposición contra la decisión. Si la multa se mantiene, puede demandarla ante la jurisdicción de lo contencioso administrativo."),
+    ("¿Cuánto tiempo hay para liquidar un contrato estatal?", "La liquidación de mutuo acuerdo se hace en el plazo fijado en los pliegos o en el contrato y, si no se fijó, dentro de los cuatro meses siguientes a su terminación. Si no hay acuerdo, la entidad puede liquidarlo de forma unilateral en los dos meses siguientes. Si tampoco lo hace, todavía puede liquidarse, de mutuo acuerdo o de forma unilateral, dentro de los dos años siguientes (artículo 11 de la Ley 1150 de 2007)."),
+    ("¿Puedo demandar a la entidad si no me paga?", "Sí. Puede presentar una demanda de controversias contractuales ante la jurisdicción de lo contencioso administrativo, o acudir a un tribunal de arbitramento si el contrato tiene cláusula compromisoria. Si cuenta con un documento que preste mérito ejecutivo, como un acta de liquidación con saldo a su favor, puede iniciar un proceso ejecutivo. Tenga en cuenta los plazos de caducidad y que, en muchos casos, antes de demandar debe intentarse la conciliación extrajudicial ante la Procuraduría."),
+]
 est_body = f'''{hero("Contratación Estatal", "Abogados expertos en contratación estatal",
     '<p class="lead">Acompañamos a contratistas y empresas en cada etapa de su relación con el Estado: desde la licitación hasta la liquidación del contrato y la defensa de sus derechos.</p>',
     btn("Agende su consulta sin costo", "#formulario"), trail,
-    aside=free_consult_card(["Licitaciones y procesos de selección", "Desequilibrio económico", "Multas, sanciones y liquidación", "Controversias contractuales"]), image="estatal")}
-{trust_bar(reviews=True)}
-
-    <section class="section">
-      <div class="container">
-        {section_head("Sectores", "Experiencia en sectores estratégicos", "Contratos de obra, suministro e interventoría, y acompañamiento a empresas que contratan con entidades públicas.")}
-        {cards([(h, t, k) for k, h, t in SECTORS], 4)}
-      </div>
-    </section>
+    aside=free_consult_card(["Licitaciones y procesos de selección", "Desequilibrio económico", "Multas, sanciones y liquidación", "Controversias contractuales"]), image="estatal", rating=G_REVIEWS_URL)}
+{trust_bar(sectors=True, sector_label="Experiencia en sectores estratégicos", title="Respaldo y experiencia",
+    area="Magísteres en Derecho del Estado, con experiencia en litigios con el sector público y en contratación pública y comercial · Defensa de contratistas ante entidades del Estado, en sede administrativa, judicial y arbitral")}
 
     <section class="section section-alt">
       <div class="container">
-        {section_head("Servicios", "¿En qué podemos apoyarle en contratación pública?")}
+        {section_head("Servicios", "¿En qué podemos apoyarle en contratación pública?", "Contratos de obra, suministro e interventoría, y acompañamiento a empresas que contratan con entidades públicas.")}
         {cards([
             ("Procesos de selección y licitaciones", "Estructuramos y revisamos su participación en licitaciones, concursos y procesos de selección, y presentamos observaciones a los pliegos."),
             ("Ejecución y gestión del contrato", "Le asesoramos durante la ejecución: modificaciones, adiciones, prórrogas y relación con la interventoría."),
@@ -975,35 +975,23 @@ est_body = f'''{hero("Contratación Estatal", "Abogados expertos en contratació
             ("Multas, sanciones e incumplimientos", "Lo defendemos frente a multas, cláusulas penales y declaratorias de incumplimiento o caducidad."),
             ("Liquidación de contratos", "Acompañamos la liquidación bilateral, unilateral o judicial, protegiendo los saldos a su favor."),
             ("Controversias contractuales", "Lo representamos en demandas contractuales ante la jurisdicción contencioso administrativa y en tribunales de arbitramento."),
-        ], 3, "estatal")}
+        ], 3, "estatal", "compact-list")}
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Respaldo", "Respaldo y experiencia")}
-        {cards([
-            ("Magísteres en Derecho del Estado", "Experiencia en litigios con el sector público y en contratación pública y comercial.", "scale"),
-            ("+80 proyectos", "públicos y privados acompañados por nuestro equipo.", "infra"),
-            ("Defensa de contratistas", "ante entidades del Estado, en sede administrativa, judicial y arbitral.", "shield"),
-        ], 3)}
-      </div>
-    </section>
-
-{why_block("contratación estatal", alt=True)}
 {team_section(["garcia", "leidy"], "Sus abogados en contratación estatal")}
-    <section class="section section-alt">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["publico", "comercial", "tributario"])}
-      </div>
-    </section>
-{form("Contratación Estatal", "Hable con un abogado en contratación estatal", "Cuéntenos en qué etapa está su contrato o proceso y le contactaremos a la brevedad.", "Solicitar consulta", alt=False, preselect="Contratación Estatal")}
+{service_why("¿Por qué necesita un abogado en contratación estatal?", [
+    ("Participe en licitaciones sin errores", "Revisamos pliegos, requisitos y documentos para que su oferta cumpla y no sea rechazada por un detalle formal.", "doc"),
+    ("Proteja el equilibrio económico de su contrato", "Documentamos los hechos imprevistos y reclamamos a tiempo el restablecimiento de la ecuación económica del contrato.", "money"),
+    ("Defiéndase de multas y sanciones", "Le acompañamos desde la citación de la entidad para controvertir multas, cláusulas penales e incumplimientos.", "shield"),
+    ("Liquide su contrato sin perder saldos", "Revisamos el acta de liquidación y dejamos las salvedades necesarias para conservar sus reclamaciones.", "target"),
+], "contratación estatal", METHOD_SERVICE, alt=True)}
+{faq_section("Preguntas frecuentes sobre contratación estatal", faq_est, draft=True)}
+{form("Contratación Estatal", "Hable con un abogado en contratación estatal", "Cuéntenos en qué etapa está su contrato o proceso y le contactaremos a la brevedad.", "Solicitar consulta", alt=True, preselect="Contratación Estatal", related_keys=["publico", "comercial", "tributario"])}
 '''
 pages.append(page("/abogado-contratacion-estatal/", "Abogado Contratación Estatal | Licitaciones y Reclamos",
     "Abogados en contratación estatal: licitaciones, ejecución, desequilibrio económico, liquidación y defensa ante multas. Primera consulta gratis.",
     "/abogado-contratacion-estatal/", est_body,
-    [legal_service_schema(), breadcrumb_schema(trail)],
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_est)],
     "Hola, quiero información sobre Contratación Estatal."))
 
 # ================================================================ 4.6 TRIBUTARIO
@@ -1011,24 +999,17 @@ trail = svc_trail("tributario")
 faq_trib = [
     ("¿El abogado tributario reemplaza al contador?", "No, se complementan. El contador lleva la contabilidad y presenta las declaraciones; el abogado tributario planea, interpreta la norma y le defiende ante las autoridades."),
 ]
+# Wave 2 §2.6: the DIAN banner moves below the services ("and if your problem is urgent…")
 trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho tributario",
     '<p class="lead">Optimizamos la carga fiscal de su empresa y la defendemos ante la DIAN y las Secretarías de Hacienda. Abogados con especializaciones y maestrías en tributación.</p>',
     btn("Agende su consulta", "#formulario"), trail,
-    aside=free_consult_card(["Planeación y cumplimiento", "Defensa ante la DIAN y Hacienda", "Acuerdos de pago y cobro coactivo", "Defensa penal tributaria"]), image="tributario")}
-    <section class="section section-alt" style="padding:2rem 0">
-      <div class="container">
-        <div class="accent-banner reveal">
-          <p><strong>¿Tiene una deuda o un cobro de la DIAN?</strong> Le ayudamos con acuerdos de pago, embargos y cobro coactivo.</p>
-          <a href="/abogado-tributario-dian/" class="btn btn-primary btn-sm">Vea cómo le ayudamos</a>
-        </div>
-      </div>
-    </section>
-{trust_bar(reviews=True)}
+    aside=free_consult_card(["Planeación y cumplimiento", "Defensa ante la DIAN y Hacienda", "Acuerdos de pago y cobro coactivo", "Defensa penal tributaria"]), image="tributario", rating=G_REVIEWS_URL)}
+{trust_bar(area="Especialistas en derecho tributario y aduanero · Defensa ante la DIAN y Secretarías de Hacienda")}
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué podemos apoyarle en materia tributaria?")}
-        <div class="grid grid-3">
+        <div class="grid grid-3 compact-list">
           <article class="card reveal">{icon("target")}<h3>Planeación y cumplimiento</h3><ul><li>Consultoría tributaria preventiva y estratégica</li><li>Optimización de obligaciones fiscales</li><li>Revisión de declaraciones y liquidaciones</li><li>Escenarios para decisiones con impacto fiscal</li></ul></article>
           <article class="card reveal">{icon("shield")}<h3>Defensa ante las autoridades</h3><ul><li>Respuesta a requerimientos y emplazamientos de la DIAN y Secretarías de Hacienda</li><li>Fiscalización y procesos sancionatorios</li><li>Recursos y litigio contencioso administrativo</li></ul></article>
           <article class="card reveal">{icon("money")}<h3>Normalización de obligaciones</h3><ul><li>Saneamiento de deudas y acuerdos de pago</li><li>Gestión frente a embargos y cobro coactivo</li><li>Prevención de contingencias tributarias</li></ul></article>
@@ -1036,35 +1017,23 @@ trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho t
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-banner">
       <div class="container">
-        {section_head("Prevención", "¿Por qué necesita un abogado tributario?")}
-        {cards([
-            ("Pague lo justo", "Planeamos sus obligaciones para que su empresa pague lo que corresponde según la ley, ni más ni menos.", "money"),
-            ("Responda a tiempo a la DIAN", "Atendemos requerimientos y emplazamientos dentro de los plazos legales y con la estrategia adecuada.", "clock"),
-            ("Evite sanciones e intereses", "Detectamos contingencias antes de que generen sanciones, intereses o procesos de cobro.", "shield"),
-            ("Decida con claridad fiscal", "Le mostramos el impacto tributario de cada decisión antes de tomarla.", "target"),
-        ], 4)}
+        <div class="accent-banner reveal">
+          <p><strong>¿Tiene una deuda o un cobro de la DIAN?</strong> Le ayudamos con acuerdos de pago, embargos y cobro coactivo.</p>
+          <a href="/abogado-tributario-dian/" class="btn btn-primary btn-sm">Vea cómo le ayudamos</a>
+        </div>
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Proceso", "Cómo trabajamos")}
-        {steps([("Revisión", "Analizamos su situación tributaria y sus documentos."), ("Estrategia", "Definimos el plan de cumplimiento o de defensa."), ("Gestión ante la autoridad", "Actuamos ante la DIAN o la Secretaría de Hacienda."), ("Seguimiento", "Acompañamos el proceso hasta su cierre.")])}
-      </div>
-    </section>
-
-{why_block("derecho tributario", alt=True)}
-{team_section(["martinez", "jaramillo"], "Sus abogados tributarios")}
+{team_section(["martinez", "jaramillo"], "Sus abogados tributarios", alt=True)}
+{service_why("¿Por qué necesita un abogado tributario?", [
+    ("Pague lo justo", "Planeamos sus obligaciones para que su empresa pague lo que corresponde según la ley, ni más ni menos.", "money"),
+    ("Responda a tiempo a la DIAN", "Atendemos requerimientos y emplazamientos dentro de los plazos legales y con la estrategia adecuada.", "clock"),
+    ("Evite sanciones e intereses", "Detectamos contingencias antes de que generen sanciones, intereses o procesos de cobro.", "shield"),
+    ("Decida con claridad fiscal", "Le mostramos el impacto tributario de cada decisión antes de tomarla.", "target"),
+], "derecho tributario", [("Revisión", "Analizamos su situación tributaria y sus documentos."), ("Estrategia", "Definimos el plan de cumplimiento o de defensa."), ("Gestión ante la autoridad", "Actuamos ante la DIAN o la Secretaría de Hacienda."), ("Seguimiento", "Acompañamos el proceso hasta su cierre.")])}
 {faq_section("Preguntas frecuentes tributarias", faq_trib, alt=True)}
-    <section class="section">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["dian", "comercial", "empresa"])}
-      </div>
-    </section>
-{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", preselect="Derecho Tributario")}
+{form("Derecho Tributario", "Hable con un abogado tributario", "Cuéntenos su situación y le contactaremos a la brevedad.", "Solicitar consulta", alt=False, preselect="Derecho Tributario", related_keys=["dian", "comercial", "empresa"])}
 '''
 pages.append(page("/inicio/derecho-tributario/", "Abogado Tributario en Bogotá | Planeación y Defensa | G&amp;M",
     "Abogados especialistas en derecho tributario: planeación fiscal, revisión de declaraciones y defensa ante la DIAN y Secretarías de Hacienda.",
@@ -1086,9 +1055,10 @@ dian_wa = "Hola, necesito ayuda con una deuda o un proceso con la DIAN."
 dian_body = f'''{hero("Defensa tributaria · DIAN", "Abogado tributario en Colombia: defensa y acuerdos con la DIAN",
     '<p class="lead">¿La DIAN lo está presionando por deudas de impuestos o procesos legales? Le asesoramos para lograr acuerdos de pago, lo defendemos en procesos de cobro coactivo y le acompañamos en situaciones penales relacionadas con sus obligaciones tributarias.</p>',
     btn("Hable con un abogado ahora", wa_link(dian_wa), "primary", True) + btn("Llamar " + PHONE_TXT, "tel:" + PHONE_TEL, "secondary"),
-    trail, image="dian")}
+    trail, image="dian", rating=G_REVIEWS_URL)}
+{trust_bar()}
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container split">
         <div class="reveal">
           <span class="badge">Atención</span>
@@ -1114,38 +1084,25 @@ dian_body = f'''{hero("Defensa tributaria · DIAN", "Abogado tributario en Colom
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         {section_head("Proceso", "¿Cómo funciona nuestra asesoría tributaria?", "En una sola consulta conocerá sus derechos y las opciones legales disponibles.")}
         {steps([("Revisión de su caso", "Revisamos su caso y el estado de sus deudas con la DIAN."), ("Estrategia legal", "Le presentamos alternativas de negociación y defensa."), ("Gestión directa con la DIAN", "Gestionamos el acuerdo de pago y buscamos evitar consecuencias mayores.")])}
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         {section_head("Experiencia", "Experiencia en derecho tributario y defensa empresarial", "Hemos representado a empresarios y profesionales frente a la DIAN en procesos tributarios, acuerdos de pago y defensa penal. Nuestro equipo combina abogados especialistas en derecho tributario y aduanero con abogados penalistas con más de 20 años de experiencia litigando.")}
-        <div class="team-grid" style="max-width:620px;margin-inline:auto">
-          {member_card("martinez")}
-          {member_card("jaramillo")}
-        </div>
+        {team_carousel(["martinez", "jaramillo"])}
       </div>
     </section>
 
-{faq_section("Preguntas frecuentes sobre deudas y procesos con la DIAN", faq_dian, alt=True)}
-
-    <section class="cta-band cta-wine on-dark">
-      <div class="container">
-        <h2>No deje que la DIAN lo presione: tiene opciones legales</h2>
-        <p>Un abogado especialista en deudas tributarias puede lograr acuerdos favorables y evitar sanciones graves.</p>
-        <div class="actions"><a href="{wa_link(dian_wa)}" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Solicite asesoría inmediata</a></div>
-      </div>
-    </section>
-{form("Deudas o procesos con la DIAN", "Cuéntenos su situación con la DIAN", "Déjenos sus datos y le contactaremos a la brevedad. También puede escribirnos directamente por WhatsApp.", "Enviar por WhatsApp", alt=False, short=True)}
-    <section class="section section-alt" style="padding:2.5rem 0">
-      <div class="container center">
-        <p style="margin:0">¿Busca planeación o asesoría tributaria preventiva? <a href="/inicio/derecho-tributario/"><strong>Conozca nuestro servicio de Derecho Tributario</strong></a>.</p>
-      </div>
-    </section>
+{faq_section("Preguntas frecuentes sobre deudas y procesos con la DIAN", faq_dian)}
+{form("Deudas o procesos con la DIAN", "Cuéntenos su situación con la DIAN",
+    "<strong>No deje que la DIAN lo presione: tiene opciones legales.</strong> Un abogado especialista en deudas tributarias puede lograr acuerdos favorables y evitar sanciones graves. Déjenos sus datos y le contactaremos a la brevedad. También puede escribirnos directamente por WhatsApp.",
+    "Enviar por WhatsApp", alt=True, short=True,
+    related_note='¿Busca planeación o asesoría tributaria preventiva? <a href="/inicio/derecho-tributario/"><strong>Conozca nuestro servicio de Derecho Tributario</strong></a>.')}
 '''
 pages.append(page("/abogado-tributario-dian/", "Abogado Tributario en Colombia | Acuerdos con la DIAN",
     "Defienda su empresa frente a la DIAN. Abogado tributario en Colombia para acuerdos de pago, cobro coactivo y defensa legal en impuestos atrasados.",
@@ -1154,28 +1111,22 @@ pages.append(page("/abogado-tributario-dian/", "Abogado Tributario en Colombia |
 
 # ================================================================ 4.8 LABORAL
 trail = svc_trail("laboral")
+# BORRADOR (wave 2 §2.6.4): new FAQ answers written by Claude Code. A lawyer of the firm must validate them
+# (deadlines, figures and legal references) before publishing. The page carries an HTML comment saying so.
+faq_lab = [
+    ("¿Qué es un contrato laboral y qué tipos existen en Colombia?", "Es el acuerdo por el cual una persona se obliga a prestar un servicio personal a otra, natural o jurídica, bajo su subordinación y a cambio de un salario (artículos 22 y 23 del Código Sustantivo del Trabajo). Según su duración, puede ser a término indefinido, a término fijo, por la duración de la obra o labor contratada, u ocasional o transitorio. La reforma laboral de 2025 (Ley 2466) estableció el contrato a término indefinido como regla general y ajustó las condiciones de los demás. Le ayudamos a elegir el adecuado para cada cargo."),
+    ("¿Cómo se calcula la liquidación laboral?", "Al terminar el contrato, el empleador debe pagar los salarios pendientes y las prestaciones sociales causadas: cesantías (un mes de salario por cada año trabajado, o la proporción), intereses sobre las cesantías (12 % anual), prima de servicios (un mes de salario por año, pagado por semestres) y las vacaciones no disfrutadas (15 días hábiles de salario por año). Para quienes ganan hasta dos salarios mínimos, el auxilio de transporte se incluye en la base de las cesantías y de la prima. Si el despido fue sin justa causa, se suma la indemnización."),
+    ("¿Cuándo hay lugar a indemnización por despido sin justa causa?", "Cuando el empleador termina el contrato sin una de las justas causas del artículo 62 del Código Sustantivo del Trabajo, o cuando el trabajador renuncia por una justa causa atribuible al empleador. En el contrato a término indefinido equivale a 30 días de salario por el primer año y 20 días por cada año adicional, si el salario es inferior a diez salarios mínimos (20 y 15 días si es igual o superior). En el contrato a término fijo, equivale a los salarios del tiempo que falte para terminar el plazo. En los casos de estabilidad laboral reforzada (por ejemplo, embarazo, fuero sindical o condiciones de salud) puede proceder además el reintegro."),
+    ("¿Qué dice la ley de desconexión laboral?", "La Ley 2191 de 2022 reconoce el derecho de los trabajadores a no ser contactados por asuntos de trabajo, por ningún medio, fuera de su jornada, en vacaciones o en sus descansos. Las empresas deben adoptar una política interna de desconexión laboral. La ley exceptúa a los trabajadores de dirección, confianza y manejo, a quienes por la naturaleza de su cargo deben estar disponibles, y las situaciones de fuerza mayor o caso fortuito. Le ayudamos a redactar e implementar esa política."),
+    ("¿Qué hacer ante una visita del Ministerio del Trabajo o una fiscalización de la UGPP?", "Atienda la diligencia y no deje vencer los plazos. Tenga a mano los contratos, la nómina, las planillas de pago de seguridad social (PILA), el reglamento interno y la documentación del Sistema de Gestión de Seguridad y Salud en el Trabajo. Ante la UGPP, responda el requerimiento de información o el requerimiento para declarar o corregir dentro del término que este indique, porque las sanciones aumentan con el tiempo. Le recomendamos contar con un abogado desde el primer requerimiento."),
+]
+faq_lab_ids = dict(zip([q for q, _ in faq_lab], ["contratos-laborales", "liquidacion-laboral", "indemnizacion-despido", "desconexion-laboral", "visita-ministerio-ugpp"]))
 lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralistas en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su caso y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Contratos y despidos", "Negociación sindical", "Seguridad social y UGPP", "Litigio laboral"]), image="laboral")}
-{trust_bar(reviews=True)}
-{case_block("Caso de éxito: reestructuración laboral en la industria textil",
-    [("16", "negociaciones laborales y contractuales"), ("7", "proyectos de cumplimiento legal implementados")],
-    "Asesoramos a una empresa textil colombiana en su reestructuración laboral: negociación con sindicatos, cumplimiento normativo y gestión de retiros. Con auditorías de contratos y programas de reubicación, la empresa redujo costos laborales, preservó empleos y mantuvo relaciones laborales estables, mejorando su competitividad.")}
-
-    <section class="section">
-      <div class="container">
-        {section_head("Prevención", "¿Por qué necesita un abogado en derecho laboral?")}
-        {cards([
-            ("Evite sanciones y demandas laborales", "Verificamos que su empresa cumpla la legislación laboral colombiana y prevenimos sanciones del Ministerio del Trabajo y demandas costosas.", "shield"),
-            ("Contratos laborales seguros", "Redactamos y revisamos contratos e instrumentos laborales que protegen los intereses de la empresa y respetan los derechos de los trabajadores.", "doc"),
-            ("Gestione sus conflictos laborales", "Manejamos con estrategia los conflictos con trabajadores o sindicatos, buscando la solución más favorable y menos costosa.", "people"),
-            ("Asesoría en todos los temas laborales", "Liquidación laboral, indemnización por despido, tipos de contratos, jornada laboral y horas extra, desconexión laboral y accidentes de trabajo.", "scale"),
-        ], 4)}
-      </div>
-    </section>
-
-{cta_band("Abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones.", ("Agendar", "#formulario"), "Hola, quiero información sobre Derecho Laboral.")}
+    aside=free_consult_card(["Contratos y despidos", "Negociación sindical", "Seguridad social y UGPP", "Litigio laboral"]), image="laboral", rating=G_REVIEWS_URL)}
+{trust_bar(title="Datos de G&amp;M en derecho laboral colombiano",
+    area="Especialistas en derecho laboral individual y colectivo · Acompañamos a pymes y grandes empresas en sus relaciones laborales · Oficina en Bogotá y atención remota en Medellín, Cali y todo el país")}
 
     <section class="section section-alt">
       <div class="container">
@@ -1186,106 +1137,97 @@ lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralist
             ("Litigio laboral", "Representación en procesos laborales ordinarios y especiales ante los jueces del trabajo."),
             ("Inspección y cumplimiento", "Acompañamiento en visitas e investigaciones del Ministerio del Trabajo y auditorías de cumplimiento laboral."),
             ("Seguridad social", "Pensiones, salud, riesgos laborales (ARL), fiscalizaciones de la UGPP y aportes al sistema."),
-        ], 3, "laboral")}
+        ], 3, "laboral", "compact-list")}
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Datos", "Datos de G&amp;M en derecho laboral colombiano")}
-        {cards([
-            ("Especialistas", "en derecho laboral individual y colectivo.", "scale"),
-            ("Empresas de todos los tamaños", "Acompañamos a pymes y grandes empresas en sus relaciones laborales.", "comercial"),
-            ("Bogotá y todo el país", "Oficina en Bogotá y atención remota en Medellín, Cali y todo el país.", "globe"),
-        ], 3)}
-      </div>
-    </section>
-
-{why_block("derecho laboral", alt=True)}
-{team_section(["rodriguez", "moncayo", "leidy"], "Sus abogados laborales")}
-    <section class="section section-alt">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["publico", "comercial", "empresa"])}
-      </div>
-    </section>
-{form("Derecho Laboral", "Contacte a un abogado laboral gratis", "Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=False, preselect="Derecho Laboral")}
+{case_block("Caso de éxito: reestructuración laboral en la industria textil",
+    [("16", "negociaciones laborales y contractuales"), ("7", "proyectos de cumplimiento legal implementados")],
+    "Asesoramos a una empresa textil colombiana en su reestructuración laboral: negociación con sindicatos, cumplimiento normativo y gestión de retiros. Con auditorías de contratos y programas de reubicación, la empresa redujo costos laborales, preservó empleos y mantuvo relaciones laborales estables, mejorando su competitividad.", alt=False)}
+{team_section(["rodriguez", "moncayo", "leidy"], "Sus abogados laborales", alt=True)}
+{service_why("¿Por qué necesita un abogado en derecho laboral?", [
+    ("Evite sanciones y demandas laborales", "Verificamos que su empresa cumpla la legislación laboral colombiana y prevenimos sanciones del Ministerio del Trabajo y demandas costosas.", "shield"),
+    ("Contratos laborales seguros", "Redactamos y revisamos contratos e instrumentos laborales que protegen los intereses de la empresa y respetan los derechos de los trabajadores.", "doc"),
+    ("Gestione sus conflictos laborales", "Manejamos con estrategia los conflictos con trabajadores o sindicatos, buscando la solución más favorable y menos costosa.", "people"),
+    ("Asesoría en todos los temas laborales", '<a href="#liquidacion-laboral">Liquidación laboral</a>, <a href="#indemnizacion-despido">indemnización por despido</a>, <a href="#contratos-laborales">tipos de contratos</a>, jornada laboral y horas extra, <a href="#desconexion-laboral">desconexión laboral</a> y accidentes de trabajo.', "scale"),
+], "derecho laboral", METHOD_SERVICE)}
+{faq_section("Preguntas frecuentes sobre derecho laboral", faq_lab, alt=True, draft=True, ids=faq_lab_ids)}
+{form("Derecho Laboral", "Contacte a un abogado laboral: consulta gratis", "Cuéntenos su caso y le explicamos sus opciones. Llene el formulario y le contactaremos a la brevedad.", "Asesoría laboral gratis ahora", alt=False, preselect="Derecho Laboral", related_keys=["publico", "comercial", "empresa"])}
 '''
 pages.append(page("/abogado-laboral/", "Abogados Laborales en Colombia | Consulta Gratis | G&amp;M",
     "Abogados laboralistas para empresas y trabajadores: contratos, despidos, liquidaciones, sindicatos y seguridad social. Asesoría laboral gratis.",
     "/abogado-laboral/", lab_body,
-    [legal_service_schema(), breadcrumb_schema(trail)],
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_lab)],
     "Hola, quiero información sobre Derecho Laboral."))
 
 # ================================================================ 4.9 PÚBLICO
 trail = svc_trail("publico")
+# BORRADOR (wave 2 §2.6.4): the FAQ answers and the 4 benefits are new text written by Claude Code.
+# A lawyer of the firm must validate them (deadlines and legal references) before publishing.
+faq_pub = [
+    ("¿Qué es el derecho administrativo?", "Es la rama del derecho público que regula la organización y el funcionamiento de las entidades del Estado y sus relaciones con las personas y las empresas: actos administrativos, procedimientos, contratos estatales y responsabilidad del Estado. En Colombia se rige principalmente por el Código de Procedimiento Administrativo y de lo Contencioso Administrativo (Ley 1437 de 2011), y sus controversias las resuelve la jurisdicción de lo contencioso administrativo."),
+    ("¿Cuánto tiempo tengo para demandar al Estado?", "Depende de la acción. Como regla general, la demanda de nulidad y restablecimiento del derecho debe presentarse dentro de los cuatro meses siguientes a la notificación, comunicación o publicación del acto; la de reparación directa, dentro de los dos años siguientes al hecho que causó el daño o a la fecha en que usted lo conoció; y las controversias contractuales, por lo general, dentro de los dos años siguientes a los hechos que les dan origen. Son plazos de caducidad: si se vencen, se pierde la posibilidad de demandar. Consulte a tiempo."),
+    ("¿Qué hacer si me abren un proceso disciplinario?", "No lo ignore. Revise la notificación, pida copia del expediente y anote los plazos. Usted tiene derecho a ser oído, a presentar descargos, a pedir y controvertir pruebas, a interponer recursos y a contar con un abogado defensor desde el inicio. El proceso se rige por el Código General Disciplinario (Ley 1952 de 2019, modificada por la Ley 2094 de 2021). Una defensa temprana puede evitar sanciones como la suspensión, la inhabilidad o la destitución."),
+    ("¿Qué diferencia hay entre una tutela y una acción popular?", "La tutela (artículo 86 de la Constitución) protege los derechos fundamentales de una persona determinada, como la salud, el debido proceso o el derecho de petición, cuando una autoridad o un particular los vulnera o amenaza; el juez debe decidirla en diez días. La acción popular (artículo 88 de la Constitución y Ley 472 de 1998) protege derechos e intereses colectivos, como el ambiente sano, el espacio público o la moralidad administrativa, y cualquier persona puede presentarla."),
+]
 pub_body = f'''{hero("Derecho Público y Administrativo", "Abogado en derecho público y derecho administrativo",
     '<p class="lead">Expertos en derecho público y administrativo que le acompañan en cada etapa: asesoría, representación y defensa frente a las entidades del Estado.</p>',
     btn("Obtener primera consulta gratis", "#formulario"), trail,
-    aside=free_consult_card(["Defensa disciplinaria", "Demandas contra el Estado", "Acciones constitucionales", "Contratación pública"]), image="publico")}
-{trust_bar(reviews=True)}
-
-    <section class="section">
-      <div class="container">
-        {section_head("Servicios", "Nuestros servicios")}
-        {cards([
-            ("Asesoría legal integral", "Orientación en todos los aspectos del derecho público y administrativo.", "scale"),
-            ("Representación en actuaciones administrativas", "Defensa en procesos disciplinarios, sancionatorios y contencioso administrativos.", "shield"),
-            ("Elaboración de documentos legales", "Demandas, contestaciones, recursos, derechos de petición y demás escritos.", "doc"),
-            ("Negociación y conciliación", "Resolución de conflictos con entidades mediante conciliación extrajudicial y negociación.", "chat"),
-            ("Asesoría en políticas públicas", "Consultoría para la formulación e implementación de políticas públicas.", "target"),
-        ], 3)}
-      </div>
-    </section>
+    aside=free_consult_card(["Defensa disciplinaria", "Demandas contra el Estado", "Acciones constitucionales", "Contratación pública"]), image="publico", rating=G_REVIEWS_URL)}
+{trust_bar(title="Algunos datos de G&amp;M en derecho público y administrativo",
+    area="Magísteres en Derecho del Estado y en Derechos Humanos · Más de 15 años de experiencia en litigios y acciones colectivas · Oficina en Bogotá y cobertura remota en todo el país")}
 
     <section class="section section-alt">
       <div class="container">
-        {section_head("Casos", "¿En qué conflictos de derecho público y administrativo podemos apoyarle?")}
-        <div class="grid grid-3">
+        {section_head("Servicios", "¿En qué conflictos de derecho público y administrativo podemos apoyarle?")}
+        <div class="grid grid-3 compact-list">
           <article class="card reveal">{icon("people")}<h3>Defensa de servidores públicos</h3><p>Defensa en procesos disciplinarios ante la Procuraduría y las oficinas de control interno, y en casos de retiro injustificado.</p></article>
           <a class="card reveal" href="/abogado-contratacion-estatal/">{icon("estatal")}<h3>Contratación pública</h3><p>Licitaciones, incumplimientos y controversias contractuales.</p><span class="more">Ver Contratación Estatal →</span></a>
           <article class="card reveal">{icon("publico")}<h3>Controversias con entidades del Estado</h3><p>Reclamaciones administrativas, nulidad y restablecimiento del derecho.</p></article>
           <article class="card reveal">{icon("shield")}<h3>Responsabilidad del Estado</h3><p>Reparación directa por daños causados por entidades públicas.</p></article>
           <article class="card reveal">{icon("doc")}<h3>Acciones constitucionales</h3><p>Acciones de tutela, populares, de grupo y de inconstitucionalidad.</p></article>
         </div>
+        <h3 class="sub-head reveal">Nuestros servicios</h3>
+        {features([
+            ("Asesoría legal integral", "Orientación en todos los aspectos del derecho público y administrativo.", "scale"),
+            ("Representación en actuaciones administrativas", "Defensa en procesos disciplinarios, sancionatorios y contencioso administrativos.", "shield"),
+            ("Elaboración de documentos legales", "Demandas, contestaciones, recursos, derechos de petición y demás escritos.", "doc"),
+            ("Negociación y conciliación", "Resolución de conflictos con entidades mediante conciliación extrajudicial y negociación.", "chat"),
+            ("Asesoría en políticas públicas", "Consultoría para la formulación e implementación de políticas públicas.", "target"),
+        ], 5, "h4")}
       </div>
     </section>
-
-    <section class="section">
-      <div class="container">
-        {section_head("Datos", "Algunos datos de G&amp;M en derecho público y administrativo")}
-        {cards([
-            ("Magísteres", "en Derecho del Estado y en Derechos Humanos.", "scale"),
-            ("+15 años", "de experiencia en litigios y acciones colectivas.", "clock"),
-            ("+80 proyectos", "públicos y privados.", "infra"),
-            ("Bogotá y todo el país", "Oficina en Bogotá y cobertura remota en todo el país.", "globe"),
-        ], 4)}
-      </div>
-    </section>
-
-{why_block("derecho público y administrativo", alt=True)}
 {team_section(["garcia", "gloria", "rodriguez", "moncayo", "leidy"], "Sus abogados en derecho público")}
-    <section class="section section-alt">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["estatal", "laboral", "comercial"])}
-      </div>
-    </section>
-{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=False, preselect="Derecho Público y Administrativo")}
+{service_why("¿Por qué necesita un abogado en derecho administrativo?", [
+    ("Defienda sus derechos frente al Estado", "Le representamos ante las entidades públicas para que sus derechos se respeten en cada actuación administrativa.", "shield"),
+    ("Cumpla los términos legales", "Las acciones contra el Estado tienen plazos cortos: actuamos a tiempo para que no pierda la oportunidad de reclamar.", "clock"),
+    ("Reclame lo que le corresponde", "Buscamos el restablecimiento de sus derechos y la reparación de los daños causados por entidades públicas.", "money"),
+    ("Decida con asesoría experta", "Le explicamos sus opciones, sus riesgos y el camino más conveniente antes de iniciar cualquier proceso.", "target"),
+], "derecho público y administrativo", METHOD_SERVICE, alt=True)}
+{faq_section("Preguntas frecuentes sobre derecho administrativo", faq_pub, draft=True)}
+{form("Derecho Público y Administrativo", "Asesoría con abogado de derecho público y administrativo", "G&amp;M Consultores Jurídicos: defendemos sus derechos frente al Estado con profesionalismo y dedicación.", "Solicitar consulta", alt=True, preselect="Derecho Público y Administrativo", related_keys=["estatal", "laboral", "comercial"])}
 '''
 pages.append(page("/inicio/abogado-publico/", "Abogado en Derecho Administrativo y Público | G&amp;M Bogotá",
     "Abogados en derecho público y administrativo: defensa disciplinaria, demandas contra el Estado, contratación pública y acciones constitucionales.",
     "/inicio/abogado-publico/", pub_body,
-    [legal_service_schema(), breadcrumb_schema(trail)],
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_pub)],
     "Hola, quiero información sobre Derecho Público y Administrativo."))
 
 # ================================================================ 4.10 EMPRESA
 trail = svc_trail("empresa", "Crear su empresa")
+# BORRADOR (wave 2 §2.6.6): the FAQ answers are new text written by Claude Code and must be validated by a
+# lawyer of the firm. The cost answer gives no prices on purpose: it explains what the cost depends on.
+faq_emp = [
+    ("¿Cuánto cuesta crear una SAS en Colombia?", "Depende del capital de la sociedad, del número de socios y de los trámites que necesite. Los costos principales son los derechos e impuesto de registro que se pagan al inscribir la sociedad en la Cámara de Comercio, que se calculan sobre el capital, la matrícula mercantil y nuestros honorarios por el acompañamiento. Cuéntenos su proyecto y le enviamos una cotización clara, sin costos sorpresa."),
+    ("¿Cuánto tiempo tarda?", "Con los documentos completos, la inscripción de una SAS en la Cámara de Comercio suele tomar pocos días hábiles, y a continuación se tramita el RUT. El plazo total depende sobre todo de que los socios definan a tiempo la estructura, el capital y los estatutos. Desde la primera reunión le indicamos un cronograma."),
+    ("¿Qué es un contrato de vesting y por qué lo necesito?", "Es un acuerdo por el cual un socio o colaborador clave adquiere su participación en la empresa de forma gradual, a medida que permanece y cumple metas. Protege a la sociedad y a los demás socios si alguien se retira al poco tiempo, porque evita que se lleve una parte de la empresa que todavía no ha ganado. Es especialmente útil en emprendimientos con varios fundadores o que buscan inversión."),
+    ("¿Necesito registrar mi marca desde el inicio?", "Es muy recomendable. Inscribir la sociedad en la Cámara de Comercio no le da derechos sobre su marca: en Colombia, esos derechos se adquieren con el registro ante la Superintendencia de Industria y Comercio (SIC). Registrarla temprano evita que otro lo haga primero y le obligue a cambiar de nombre cuando su negocio ya es conocido."),
+]
 emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia con respaldo legal",
     '<p class="lead">¿Tiene un proyecto o una idea? Nos encargamos de todo lo legal para que arranque ya: constitución, registros, contratos y presencia digital.</p>',
-    btn("Quiero crear mi empresa", "#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero crear mi empresa."), "secondary", True), trail)}
+    btn("Quiero crear mi empresa", "#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero crear mi empresa."), "secondary", True), trail, rating=G_REVIEWS_URL)}
+{trust_bar()}
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container narrow">
         {section_head("Todo incluido", "Todo lo que necesita para arrancar")}
         <ul class="checklist two reveal">
@@ -1301,27 +1243,23 @@ emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia con respaldo 
         </ul>
       </div>
     </section>
+{team_section(["garcia", "leidy", "martinez"], "Sus abogados para crear su empresa")}
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="por-que">
       <div class="container">
-        {section_head("Proceso", "Cómo funciona")}
-        {steps([("Conversamos sobre su idea", "Entendemos su proyecto, sus socios y sus planes."), ("Definimos la estructura", "Elegimos el tipo de sociedad y los documentos que necesita."), ("Tramitamos y redactamos", "Registros, contratos y políticas, sin que usted pierda tiempo."), ("Su empresa lista para operar", "Arranca con sus papeles en regla y respaldo legal.")])}
+        {section_head("Por qué elegirnos", "¿Por qué contratar a G&amp;M?")}
+        {features(why_items("derecho comercial y societario"), 3)}
+        <h3 class="sub-head reveal">Cómo funciona</h3>
+        {steps([("Conversamos sobre su idea", "Entendemos su proyecto, sus socios y sus planes."), ("Definimos la estructura", "Elegimos el tipo de sociedad y los documentos que necesita."), ("Tramitamos y redactamos", "Registros, contratos y políticas, sin que usted pierda tiempo."), ("Su empresa lista para operar", "Arranca con sus papeles en regla y respaldo legal.")], "h4")}
       </div>
     </section>
-
-{why_block("derecho comercial y societario")}
-    <section class="section section-alt">
-      <div class="container center">
-        <h2 class="reveal">Servicios relacionados</h2>
-        {related(["comercial", "tributario", "laboral"])}
-      </div>
-    </section>
-{form("Crear mi empresa", "Cuéntenos sobre su proyecto", "Contáctenos sin compromiso: haga de sus ideas una realidad.", "Quiero crear mi empresa", alt=False, preselect="Crear mi empresa")}
+{faq_section("Preguntas frecuentes sobre crear empresa en Colombia", faq_emp, draft=True)}
+{form("Crear mi empresa", "Cuéntenos sobre su proyecto", "Contáctenos sin compromiso: haga de sus ideas una realidad.", "Quiero crear mi empresa", alt=True, preselect="Crear mi empresa", related_keys=["comercial", "tributario", "laboral"])}
 '''
 pages.append(page("/crear-empresa-colombia/", "Crear Empresa en Colombia | Constituya su SAS | G&amp;M",
     "Constituimos su empresa, la registramos ante la DIAN y la SIC, y preparamos sus contratos y políticas. Todo para que su emprendimiento arranque seguro.",
     "/crear-empresa-colombia/", emp_body,
-    [legal_service_schema(), breadcrumb_schema(trail)], "Hola, quiero crear mi empresa."))
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_emp)], "Hola, quiero crear mi empresa."))
 
 # ================================================================ 4.11 SECTORES
 trail = [("Inicio", "/"), ("Sectores", "/sectores/")]
@@ -1440,7 +1378,10 @@ priv_body = f'''{hero("Legal", "Política de Tratamiento de Datos Personales",
         <h2>7. Transferencia y transmisión</h2>
         <p>No vendemos ni cedemos sus datos. Solo podrán ser transmitidos a proveedores que nos prestan servicios (por ejemplo, de correo o almacenamiento) bajo deber de confidencialidad, o cuando lo exija una autoridad competente.</p>
 
-        <h2>8. Vigencia</h2>
+        <h2>8. Servicios de terceros en este sitio web</h2>
+        <p>Para mostrar algunos contenidos, este sitio utiliza servicios de terceros: SociableKIT, para mostrar las reseñas que nuestros clientes publican en Google; Google Maps, para el mapa de nuestra oficina (solo se carga si usted lo solicita); Google Fonts, para las tipografías; y WhatsApp, cuando usted decide escribirnos por ese medio. Al cargarse, estos servicios pueden recibir datos técnicos de su navegador, como su dirección IP, y usar sus propias cookies, conforme a sus respectivas políticas de privacidad. G&amp;M Consultores Jurídicos no recibe esa información ni la usa para otras finalidades.</p>
+
+        <h2>9. Vigencia</h2>
         <p>Esta política rige desde su publicación. Los datos se conservarán durante el tiempo necesario para cumplir las finalidades descritas y las obligaciones legales aplicables.</p>
       </div>
     </section>

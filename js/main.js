@@ -39,7 +39,9 @@
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // ---- Carruseles (abogados y reseñas): scroll-snap nativo + flechas, puntos y teclado. Sin reproducción automática ----
+  // ---- Carruseles: scroll-snap nativo + flechas, puntos y teclado ----
+  // Abogados: sin reproducción automática. Sectores (data-autoplay): avanza solo, sin flechas, con botón de pausa;
+  // se detiene con el cursor encima, con el foco dentro y con la pestaña oculta; con movimiento reducido queda como lista.
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function arrowBtn(dir) {
     var b = document.createElement('button');
@@ -49,15 +51,19 @@
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
     return b;
   }
+  var PAUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   document.querySelectorAll('.carousel').forEach(function (car) {
     var track = car.querySelector('.carousel-track');
     var slides = track.querySelectorAll('.slide');
+    var auto = parseInt(car.getAttribute('data-autoplay'), 10) || 0;
+    if (auto && reduceMotion.matches) { car.classList.add('as-list'); return; }
     var nav = document.createElement('div');
     var prev = arrowBtn(-1), next = arrowBtn(1);
     var dots = document.createElement('div');
     nav.className = 'carousel-nav';
     dots.className = 'carousel-dots';
-    nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+    if (auto) { nav.appendChild(dots); } else { nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next); }
     car.appendChild(nav);
     var perView = 1, pages = 1;
 
@@ -91,11 +97,6 @@
         d.addEventListener('click', goTo.bind(null, i));
         dots.appendChild(d);
       }
-      // Reseñas: "Leer más en Google" solo si el texto se recorta a 5 líneas
-      car.querySelectorAll('.review').forEach(function (r) {
-        var p = r.querySelector('blockquote p');
-        r.classList.toggle('clamped', p.scrollHeight > p.clientHeight + 1);
-      });
       update();
     }
     prev.addEventListener('click', function () { goTo(current() - 1); });
@@ -114,7 +115,88 @@
     var resizeTimer;
     window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 150); });
     layout();
+
+    if (auto) {
+      var userPaused = false, hover = false, focused = false, timer = null;
+      var pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'carousel-pause';
+      var paint = function () {
+        pause.setAttribute('aria-label', userPaused ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+        pause.innerHTML = userPaused ? PLAY_SVG : PAUSE_SVG;
+      };
+      var sync = function () {
+        clearInterval(timer);
+        timer = null;
+        if (userPaused || hover || focused || document.hidden) return;
+        timer = setInterval(function () { var c = current(); goTo(c >= pages - 1 ? 0 : c + 1); }, auto);
+      };
+      pause.addEventListener('click', function () { userPaused = !userPaused; paint(); sync(); });
+      car.addEventListener('mouseenter', function () { hover = true; sync(); });
+      car.addEventListener('mouseleave', function () { hover = false; sync(); });
+      track.addEventListener('focusin', function () { focused = true; sync(); });
+      track.addEventListener('focusout', function () { focused = false; sync(); });
+      track.addEventListener('touchstart', sync, { passive: true });   // a swipe restarts the 4 s count
+      dots.addEventListener('click', sync);
+      document.addEventListener('visibilitychange', sync);
+      nav.appendChild(pause);
+      paint();
+      sync();
+    }
   });
+
+  // ---- Barra de acciones en móvil: aparece cuando el héroe sale de la pantalla ----
+  var bar = document.querySelector('.action-bar');
+  var heroEl = document.querySelector('main .hero');
+  if (bar) {
+    if (heroEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle('show', !entries[0].isIntersecting);
+      }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroEl);
+    } else {
+      bar.classList.add('show');
+    }
+  }
+
+  // ---- Reseñas de Google (SociableKIT): el script externo se carga solo al acercarse a la sección ----
+  var sk = document.querySelector('.sk-ww-google-reviews');
+  if (sk) {
+    var skLoaded = false;
+    var loadSk = function () {
+      if (skLoaded) return;
+      skLoaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://widgets.sociablekit.com/google-reviews/widget.js';
+      s.defer = true;
+      document.body.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) {
+      var skObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { loadSk(); skObserver.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      skObserver.observe(sk);
+    } else {
+      loadSk();
+    }
+    // Quita el fondo de espera cuando el widget dibuja su contenido
+    if ('MutationObserver' in window) {
+      var skMo = new MutationObserver(function () {
+        if (sk.children.length) { sk.parentNode.classList.add('loaded'); skMo.disconnect(); }
+      });
+      skMo.observe(sk, { childList: true });
+    }
+  }
+
+  // ---- Preguntas frecuentes: un enlace a una pregunta (#id) la abre ----
+  function openFaq(id) {
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFaq(decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  openFaq(decodeURIComponent(location.hash.slice(1)));
 
   // ---- Año del pie ----
   var year = document.getElementById('year');
