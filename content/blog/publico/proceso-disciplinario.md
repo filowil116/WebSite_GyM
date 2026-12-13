@@ -14,7 +14,7 @@ excerpt: Quién lo adelanta, sus etapas y cómo ejercer su defensa desde el inic
 service: publico
 faq_link: ¿Qué hacer si me abren un proceso disciplinario?
 featured: false
-draft: true
+draft: false
 reviewed: true
 faqs:
   - q: ¿Puedo seguir trabajando mientras dura el proceso?
