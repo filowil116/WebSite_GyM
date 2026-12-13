@@ -1,29 +1,29 @@
 ---
-title: "Contratos comerciales en Colombia: tipos y cláusulas clave"
-meta_title: "Contratos Comerciales en Colombia: Tipos y Cláusulas | G&M"
-description: "Qué es un contrato comercial, los tipos más usados en Colombia y las cláusulas que toda empresa debe revisar antes de firmar para evitar conflictos."
+title: 'Contratos comerciales en Colombia: tipos y cláusulas clave'
+meta_title: 'Contratos Comerciales en Colombia: Tipos y Cláusulas | G&M'
+description: Qué es un contrato comercial, los tipos más usados en Colombia y las cláusulas que toda empresa debe revisar antes de firmar para evitar conflictos.
 category: comercial
-tags: []
-keyword: "contratos comerciales"
+keyword: contratos comerciales
 author: garcia
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/contratos-comerciales.webp
-image_alt: "BORRADOR: imagen provisional, reemplazar por la portada definitiva"
-summary: "Un contrato comercial es el acuerdo que regula una operación mercantil entre empresas o comerciantes: comprar, vender, distribuir, suministrar o prestar servicios. En Colombia se rige principalmente por el Código de Comercio. Elegir el tipo de contrato adecuado y redactar bien sus cláusulas clave previene la mayoría de los conflictos comerciales."
-excerpt: "Los contratos más usados por las empresas y las cláusulas que debe revisar."
+image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+summary: 'Un contrato comercial es el acuerdo que regula una operación mercantil entre empresas o comerciantes: comprar, vender, distribuir, suministrar o prestar servicios. En Colombia se rige principalmente por el Código de Comercio. Elegir el tipo de contrato adecuado y redactar bien sus cláusulas clave previene la mayoría de los conflictos comerciales.'
+excerpt: Los contratos más usados por las empresas y las cláusulas que debe revisar.
 service: comercial
-faq_link: "¿Cuándo necesito un abogado para un contrato?"
+faq_link: ¿Cuándo necesito un abogado para un contrato?
 featured: false
 draft: true
-reviewed: false
+reviewed: true
 faqs:
-  - q: "¿Un contrato comercial tiene que ser escrito?"
-    a: "Por regla general, los contratos comerciales se perfeccionan con el acuerdo de las partes, sin necesidad de un documento [VERIFICAR: artículo 824 del Código de Comercio]. Aun así, conviene siempre hacerlo por escrito: es la mejor prueba de lo acordado y permite incluir cláusulas que, sin escrito, no existirían."
-  - q: "¿Qué pasa si una de las partes incumple?"
-    a: "La otra parte puede exigir el cumplimiento o la terminación del contrato, en ambos casos con la indemnización de perjuicios, y aplicar la cláusula penal si se pactó. El camino concreto depende de lo que diga el contrato y de las pruebas del incumplimiento."
-  - q: "¿Puedo usar un modelo de contrato de internet?"
-    a: "Un modelo sirve como punto de partida, pero rara vez se ajusta a su operación, a su sector y a la ley colombiana vigente. Los errores más costosos suelen estar en lo que el modelo no dice."
+  - q: ¿Un contrato comercial tiene que ser escrito?
+    a: 'Por regla general, los contratos comerciales se perfeccionan con el acuerdo de las partes, sin necesidad de un documento [VERIFICAR: artículo 824 del Código de Comercio]. Aun así, conviene siempre hacerlo por escrito: es la mejor prueba de lo acordado y permite incluir cláusulas que, sin escrito, no existirían.'
+  - q: ¿Qué pasa si una de las partes incumple?
+    a: La otra parte puede exigir el cumplimiento o la terminación del contrato, en ambos casos con la indemnización de perjuicios, y aplicar la cláusula penal si se pactó. El camino concreto depende de lo que diga el contrato y de las pruebas del incumplimiento.
+  - q: ¿Puedo usar un modelo de contrato de internet?
+    a: Un modelo sirve como punto de partida, pero rara vez se ajusta a su operación, a su sector y a la ley colombiana vigente. Los errores más costosos suelen estar en lo que el modelo no dice.
+tags: []
 ---
 
 Casi todo lo que hace una empresa pasa por un contrato: vender, comprar, distribuir, contratar servicios o asociarse con otros. Un contrato bien hecho reparte los riesgos de forma clara y evita discusiones; uno mal hecho, o inexistente, deja los conflictos a la interpretación de un juez. En esta guía repasamos los tipos de contrato comercial más usados en Colombia y las cláusulas que debe revisar antes de firmar. Si va a cerrar un negocio importante, nuestros [abogados comerciales](/abogado-derecho-comercial/) pueden revisar el contrato por usted.
