@@ -14,7 +14,7 @@ excerpt: Los contratos más usados por las empresas y las cláusulas que debe re
 service: comercial
 faq_link: ¿Cuándo necesito un abogado para un contrato?
 featured: false
-draft: true
+draft: false
 reviewed: true
 faqs:
   - q: ¿Un contrato comercial tiene que ser escrito?
