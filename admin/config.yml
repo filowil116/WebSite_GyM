@@ -5,7 +5,7 @@ backend:
   name: github
   repo: filowil116/WebSite_GyM
   branch: main
-  base_url: https://sveltia-cms-auth.crimson-recipe-401d.workers.dev/
+  base_url: https://sveltia-cms-auth.crimson-recipe-401d.workers.dev
 site_url: https://gymconsultoresjuridicos.com
 display_url: https://gymconsultoresjuridicos.com
 media_folder: img/blog

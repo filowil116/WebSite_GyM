@@ -1817,7 +1817,7 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n"
 # CMS_AUTH_URL: address of the sign-in service on Cloudflare (admin/CONFIGURACION.md, step 1). Until it is set,
 # "Iniciar sesión con GitHub" cannot work.
 CMS_REPO = "filowil116/WebSite_GyM"
-CMS_AUTH_URL = "https://sveltia-cms-auth.crimson-recipe-401d.workers.dev/"
+CMS_AUTH_URL = "https://sveltia-cms-auth.crimson-recipe-401d.workers.dev"
 os.makedirs(os.path.join(ROOT, "admin"), exist_ok=True)
 with open(os.path.join(ROOT, "admin", "config.yml"), "w", encoding="utf-8", newline="\n") as f:
     f.write(B.cms_config(TEAM, TEAM_ORDER, SERVICES, CMS_REPO, CMS_AUTH_URL, DOMAIN))
