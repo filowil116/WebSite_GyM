@@ -8,7 +8,7 @@ author: garcia
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/contratos-comerciales.webp
-image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: 'Un contrato comercial es el acuerdo que regula una operación mercantil entre empresas o comerciantes: comprar, vender, distribuir, suministrar o prestar servicios. En Colombia se rige principalmente por el Código de Comercio. Elegir el tipo de contrato adecuado y redactar bien sus cláusulas clave previene la mayoría de los conflictos comerciales.'
 excerpt: Los contratos más usados por las empresas y las cláusulas que debe revisar.
 service: comercial
