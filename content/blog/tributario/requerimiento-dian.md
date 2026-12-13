@@ -16,7 +16,7 @@ excerpt: Tipos de requerimiento, plazos para responder y cómo preparar la respu
 service: dian
 faq_link: ''
 featured: false
-draft: true
+draft: false
 reviewed: true
 faqs:
   - q: ¿Qué pasa si no respondo un requerimiento de la DIAN?
