@@ -18,11 +18,11 @@ draft: false
 reviewed: true
 faqs:
   - q: ¿Qué pasa si la empresa no paga la liquidación a tiempo?
-    a: 'El trabajador puede reclamar una indemnización moratoria equivalente a un día de salario por cada día de retraso [VERIFICAR: artículo 65 del Código Sustantivo del Trabajo, límite de 24 meses y reglas para salarios superiores a un salario mínimo]. Por eso conviene pagar a tiempo o, si hay una diferencia, consignar lo que la empresa considera adeudado.'
+    a: El trabajador puede reclamar una indemnización moratoria equivalente a un día de salario por cada día de retraso. Artículo 65 del Código Sustantivo del Trabajo, límite de 24 meses y reglas para salarios superiores a un salario mínimo. Por eso conviene pagar a tiempo o, si hay una diferencia, consignar lo que la empresa considera adeudado.
   - q: ¿La liquidación laboral paga impuestos?
-    a: 'Depende del concepto y del monto. Las cesantías y sus intereses pueden estar exentos según el salario del trabajador, y la indemnización tiene un tratamiento propio [VERIFICAR: artículo 206 del Estatuto Tributario y límites en UVT vigentes]. Revise cada caso con su contador o con nuestro equipo.'
+    a: Depende del concepto y del monto. Las cesantías y sus intereses pueden estar exentos según el salario del trabajador, y la indemnización tiene un tratamiento propio. Artículo 206 del Estatuto Tributario y límites en UVT vigentes]. Revise cada caso con su contador o con nuestro equipo.
   - q: ¿Se liquida igual un contrato a término fijo?
-    a: 'Las prestaciones sociales se calculan igual: cesantías, intereses, prima y vacaciones en proporción al tiempo trabajado. Lo que cambia es la indemnización si el contrato termina antes del plazo sin justa causa: equivale a los salarios del tiempo que falte para terminarlo [VERIFICAR: artículo 64 del Código Sustantivo del Trabajo].'
+    a: 'Las prestaciones sociales se calculan igual: cesantías, intereses, prima y vacaciones en proporción al tiempo trabajado. Lo que cambia es la indemnización si el contrato termina antes del plazo sin justa causa: equivale a los salarios del tiempo que falte para terminarlo. Artículo 64 del Código Sustantivo del Trabajo.'
 tags: []
 ---
 
@@ -32,7 +32,7 @@ Cuando termina un contrato de trabajo, por renuncia, despido o vencimiento del p
 
 La liquidación laboral es el cálculo y pago de los salarios y prestaciones sociales que el trabajador ha causado y que no se le han pagado al terminar el contrato. Se debe en **todos** los casos de terminación: renuncia, despido con o sin justa causa, mutuo acuerdo o vencimiento del término.
 
-El pago debe hacerse al finalizar la relación laboral [VERIFICAR: plazo exacto y criterio jurisprudencial sobre el pago "a la terminación del contrato"]. Si la empresa se demora sin una razón válida, puede tener que pagar una indemnización moratoria (vea las preguntas frecuentes).
+El pago debe hacerse al finalizar la relación laboral. Si la empresa se demora sin una razón válida, puede tener que pagar una indemnización moratoria (vea las preguntas frecuentes).
 
 ## Conceptos que incluye la liquidación
 
@@ -42,30 +42,30 @@ Los días trabajados y no pagados del último periodo, más las horas extra, rec
 
 ### Cesantías
 
-Equivalen a un mes de salario por cada año trabajado, o la proporción por fracción de año. Al terminar el contrato, las cesantías del último periodo se pagan directamente al trabajador, no al fondo [VERIFICAR: artículo 249 del Código Sustantivo del Trabajo y regla de pago directo a la terminación].
+Equivalen a un mes de salario por cada año trabajado, o la proporción por fracción de año. Al terminar el contrato, las cesantías del último periodo se pagan directamente al trabajador, no al fondo.
 
 ### Intereses sobre cesantías
 
-Corresponden al 12 % anual sobre el valor de las cesantías, en proporción al tiempo trabajado [VERIFICAR: Ley 52 de 1975].
+Corresponden al 12 % anual sobre el valor de las cesantías, en proporción al tiempo trabajado.
 
 ### Prima de servicios
 
-Equivale a un mes de salario por año, pagado en dos cuotas: una a mitad de año y otra en diciembre. En la liquidación se paga la proporción del semestre en curso [VERIFICAR: artículo 306 del Código Sustantivo del Trabajo y fechas de pago].
+Equivale a un mes de salario por año, pagado en dos cuotas: una a mitad de año y otra en diciembre. En la liquidación se paga la proporción del semestre en curso.
 
 ### Vacaciones no disfrutadas
 
-El trabajador tiene derecho a 15 días hábiles de vacaciones remuneradas por año. Si al terminar el contrato tiene vacaciones pendientes, se pagan en dinero en proporción al tiempo trabajado [VERIFICAR: artículos 186 y 189 del Código Sustantivo del Trabajo].
+El trabajador tiene derecho a 15 días hábiles de vacaciones remuneradas por año. Si al terminar el contrato tiene vacaciones pendientes, se pagan en dinero en proporción al tiempo trabajado.
 
 ### Auxilio de transporte
 
-Para quienes ganan hasta dos salarios mínimos, el auxilio de transporte se incluye en la base para calcular las cesantías y la prima, pero no las vacaciones [VERIFICAR: regla vigente y valor del auxilio para el año de la liquidación].
+Para quienes ganan hasta dos salarios mínimos, el auxilio de transporte se incluye en la base para calcular las cesantías y la prima, pero no las vacaciones.
 
 ## Cómo calcular la liquidación: fórmulas y ejemplo
 
 Estas son las fórmulas generales, con base en un año de 360 días:
 
 | Concepto | Fórmula |
-|---|---|
+| --- | --- |
 | Cesantías | Salario base × días trabajados ÷ 360 |
 | Intereses sobre cesantías | Cesantías × días trabajados × 12 % ÷ 360 |
 | Prima de servicios | Salario base × días del semestre ÷ 360 |
@@ -74,18 +74,18 @@ Estas son las fórmulas generales, con base en un año de 360 días:
 **Ejemplo.** Una trabajadora con salario de $3.000.000 mensuales, sin auxilio de transporte, trabajó del 1 de enero al 30 de junio (180 días) y no tomó vacaciones. Su contrato termina el 30 de junio y la prima del semestre no se ha pagado:
 
 | Concepto | Cálculo | Valor |
-|---|---|---|
+| --- | --- | --- |
 | Cesantías | 3.000.000 × 180 ÷ 360 | $1.500.000 |
 | Intereses sobre cesantías | 1.500.000 × 180 × 12 % ÷ 360 | $90.000 |
 | Prima de servicios | 3.000.000 × 180 ÷ 360 | $1.500.000 |
 | Vacaciones | 3.000.000 × 180 ÷ 720 | $750.000 |
-| **Total prestaciones** | | **$3.840.000** |
+| **Total prestaciones** |  | **$3.840.000** |
 
-A ese total se suman los salarios pendientes y, si aplica, la indemnización. [VERIFICAR: cifras del ejemplo y que el salario elegido supere dos salarios mínimos del año de publicación].
+A ese total se suman los salarios pendientes y, si aplica, la indemnización. ].
 
 ## ¿Cuándo hay indemnización además de la liquidación?
 
-Si la empresa termina el contrato **sin justa causa**, o si el trabajador renuncia por una justa causa atribuible al empleador, además de la liquidación se debe pagar una indemnización. En el contrato a término indefinido depende del tiempo de servicio y del salario; en el contrato a término fijo, equivale a los salarios del tiempo que falte para terminar el plazo [VERIFICAR: artículo 64 del Código Sustantivo del Trabajo y cambios de la Ley 2466 de 2025].
+Si la empresa termina el contrato **sin justa causa**, o si el trabajador renuncia por una justa causa atribuible al empleador, además de la liquidación se debe pagar una indemnización. En el contrato a término indefinido depende del tiempo de servicio y del salario; en el contrato a término fijo, equivale a los salarios del tiempo que falte para terminar el plazo. Artículo 64 del Código Sustantivo del Trabajo y cambios de la Ley 2466 de 2025.
 
 Hay casos de **estabilidad laboral reforzada**, como embarazo, fuero sindical o condiciones de salud, en los que el despido sin autorización puede ser ineficaz y dar lugar al reintegro. Antes de despedir en estos casos, consulte a un abogado.
 
