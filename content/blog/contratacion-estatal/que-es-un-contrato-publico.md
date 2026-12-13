@@ -14,7 +14,7 @@ excerpt: Tipos de contrato, modalidades de selección y etapas, de la planeació
 service: estatal
 faq_link: ¿Qué es un contrato público o estatal?
 featured: false
-draft: true
+draft: false
 reviewed: true
 faqs:
   - q: ¿Dónde se publican los procesos de contratación pública?
