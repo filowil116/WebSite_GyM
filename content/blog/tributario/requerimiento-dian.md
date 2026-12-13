@@ -1,28 +1,30 @@
 ---
-title: "Requerimiento de la DIAN: qué hacer si recibe uno"
-meta_title: "Requerimiento de la DIAN: Qué Hacer si Recibe Uno | G&M"
-description: "Qué es un requerimiento de la DIAN, qué tipos existen, qué plazos tiene para responder y cómo preparar una buena respuesta para evitar sanciones."
+title: 'Requerimiento de la DIAN: qué hacer si recibe uno'
+meta_title: 'Requerimiento de la DIAN: Qué Hacer si Recibe Uno | G&M'
+description: Qué es un requerimiento de la DIAN, qué tipos existen, qué plazos tiene para responder y cómo preparar una buena respuesta para evitar sanciones.
 category: tributario
-tags: [dian]
-keyword: "requerimiento DIAN"
+tags:
+  - dian
+keyword: requerimiento DIAN
 author: martinez
 published: 2026-12-13
 updated: 2026-12-13
 image: /img/blog/requerimiento-dian.webp
-image_alt: "BORRADOR: imagen provisional, reemplazar por la portada definitiva"
-summary: "Un requerimiento de la DIAN es una comunicación oficial en la que la autoridad tributaria le pide información, le propone corregir una declaración o le anuncia una modificación de sus impuestos. No es una sanción, pero tiene plazos estrictos: responderlo a tiempo, con pruebas y argumentos, es la mejor forma de evitar mayores impuestos y multas."
-excerpt: "Tipos de requerimiento, plazos para responder y cómo preparar la respuesta."
+image_alt: 'BORRADOR: imagen provisional, reemplazar por la portada definitiva'
+summary: 'Un requerimiento de la DIAN es una comunicación oficial en la que la autoridad tributaria le pide información, le propone corregir una declaración o le anuncia una modificación de sus impuestos. No es una sanción, pero tiene plazos estrictos: responderlo a tiempo, con pruebas y argumentos, es la mejor forma de evitar mayores impuestos y multas.'
+excerpt: Tipos de requerimiento, plazos para responder y cómo preparar la respuesta.
 service: dian
+faq_link: ''
 featured: false
 draft: true
-reviewed: false
+reviewed: true
 faqs:
-  - q: "¿Qué pasa si no respondo un requerimiento de la DIAN?"
-    a: "La DIAN puede continuar el proceso con la información que tenga: imponer sanciones, proponer o expedir una liquidación oficial con un mayor impuesto y, en algunos casos, perder usted la oportunidad de reducir las sanciones [VERIFICAR: consecuencias según el tipo de requerimiento]."
-  - q: "¿Cómo sé si el requerimiento es auténtico?"
-    a: "Verifique el número del acto, la dependencia que lo expide y el funcionario que lo firma, y consúltelo en los canales oficiales de la DIAN. La DIAN no pide pagos ni claves por correo, mensajes o llamadas. Ante cualquier duda, no responda al remitente: comuníquese directamente con la DIAN o con su asesor."
-  - q: "¿Necesito un abogado para responder un requerimiento?"
-    a: "No siempre es obligatorio, pero sí recomendable en un requerimiento especial o cuando el valor en discusión es importante: la respuesta fija los argumentos y las pruebas de todo el proceso posterior."
+  - q: ¿Qué pasa si no respondo un requerimiento de la DIAN?
+    a: 'La DIAN puede continuar el proceso con la información que tenga: imponer sanciones, proponer o expedir una liquidación oficial con un mayor impuesto y, en algunos casos, perder usted la oportunidad de reducir las sanciones [VERIFICAR: consecuencias según el tipo de requerimiento].'
+  - q: ¿Cómo sé si el requerimiento es auténtico?
+    a: 'Verifique el número del acto, la dependencia que lo expide y el funcionario que lo firma, y consúltelo en los canales oficiales de la DIAN. La DIAN no pide pagos ni claves por correo, mensajes o llamadas. Ante cualquier duda, no responda al remitente: comuníquese directamente con la DIAN o con su asesor.'
+  - q: ¿Necesito un abogado para responder un requerimiento?
+    a: 'No siempre es obligatorio, pero sí recomendable en un requerimiento especial o cuando el valor en discusión es importante: la respuesta fija los argumentos y las pruebas de todo el proceso posterior.'
 ---
 
 Recibir una comunicación de la DIAN suele generar preocupación, pero un requerimiento no es una condena: es una etapa del proceso en la que usted tiene derecho a explicar y probar su situación. Lo importante es identificar qué tipo de requerimiento recibió, cuánto tiempo tiene para responder y qué le conviene contestar. Si el monto es importante o el plazo está corriendo, nuestros [abogados tributarios](/abogado-tributario-dian/) pueden revisarlo con usted.
