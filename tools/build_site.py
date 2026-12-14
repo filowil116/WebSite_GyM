@@ -413,32 +413,59 @@ def features(items, cols=4, hl="h3"):
     lis = "".join(f'<li class="reveal">{icon(ic)}<{hl}>{t}</{hl}><p>{p}</p></li>' for t, p, ic in items)
     return f'<ul class="features features-{cols}">{lis}</ul>'
 
-def steps(items, hl="h3"):
-    """Timeline (doc §6): an ordered list; CSS draws the line and the numbered circles."""
+def steps(items, hl="h3", vertical=False):
+    """Timeline (doc §6): an ordered list; CSS draws the line and the numbered circles. vertical: wave 3 layout."""
     lis = "".join(f'<li style="--i:{i}"><span class="step-num" aria-hidden="true">{i + 1}</span><{hl}>{h}</{hl}><p>{p}</p></li>'
                   for i, (h, p) in enumerate(items))
-    return f'<ol class="timeline reveal" style="--n:{len(items)}">{lis}</ol>'
+    return f'<ol class="timeline{" vertical" if vertical else ""} reveal" style="--n:{len(items)}">{lis}</ol>'
 
 def why_items(area_phrase):
+    """Wave 3 §3.3: short lines (about 12 words) so each reason can be read while the carousel shows it."""
     return [
-        ("Primera consulta sin costo", "Le escuchamos, analizamos su situación y le explicamos las acciones a seguir, nos contrate o no.", "chat"),
-        ("Honorarios claros y a la medida", "Le presentamos una propuesta de honorarios clara desde el inicio, ajustada a la complejidad de su caso. Sin costos sorpresa.", "money"),
-        ("Comunicación directa y constante", "Usted habla directamente con el abogado a cargo y recibe actualizaciones periódicas sobre el avance de su caso.", "people"),
-        ("Especialistas y magísteres", f"Nuestro equipo de {area_phrase} cuenta con abogados especialistas y con maestría, con años de experiencia en casos reales.", "scale"),
-        ("Su empresa siempre al día", "Le informamos sobre los cambios normativos que afectan su negocio, antes de que se conviertan en un problema.", "doc"),
-        ("Ágiles y adaptables", "Trabajamos con empresas de todos los tamaños, con una metodología organizada y tiempos de respuesta definidos.", "clock"),
+        ("Primera consulta sin costo", "Le explicamos su caso y sus opciones, nos contrate o no.", "chat"),
+        ("Honorarios claros y a la medida", "Propuesta por escrito desde el inicio. Sin costos sorpresa.", "money"),
+        ("Comunicación directa y constante", "Usted habla con su abogado y recibe avances periódicos.", "people"),
+        ("Especialistas y magísteres", f"Abogados especialistas y con maestría en {area_phrase}.", "scale"),
+        ("Su empresa siempre al día", "Le avisamos de los cambios normativos que le afectan.", "doc"),
+        ("Ágiles y adaptables", "Tiempos de respuesta definidos, para empresas de todo tamaño.", "clock"),
     ]
 
+WHY_HOME = [
+    ("Enfoque preventivo", "Anticipamos los riesgos legales y fiscales antes de que sean conflictos.", "shield"),
+    ("Especialistas y magísteres", "Maestrías en derecho público, tributario, laboral, penal y comercial.", "scale"),
+    ("Experiencia litigando contra el Estado", "Contratación estatal y defensa frente a entidades públicas.", "estatal"),
+    ("Presencia en Colombia y EE. UU.", "Sede en Bogotá, cobertura nacional y presencia en Florida.", "globe"),
+]
+
+def why_method(reasons, method, why_label, method_title="", why_hl="h4", label_tag="h3"):
+    """Wave 3 §3.2: the "Por qué G&M" carousel (left, autoplay 4 s, same behavior as the sectors)
+    next to the method as a vertical timeline (right). One column under 900 px: carousel, then method.
+    Every reason stays in the HTML."""
+    n = len(reasons)
+    slides = "".join(f'''
+              <div class="slide sector why-slide" role="group" aria-roledescription="diapositiva" aria-label="Razón {i + 1} de {n}">{icon(ic)}<div><{why_hl}>{t}</{why_hl}><p>{txt}</p></div></div>'''
+        for i, (t, txt, ic) in enumerate(reasons))
+    mtitle = f'<h3 class="sub-head">{method_title}</h3>' if method_title else ""
+    return f'''<div class="why-split">
+          <div class="why-col reveal">
+            <{label_tag} class="mini-h2">{why_label}</{label_tag}>
+            <div class="carousel why-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Por qué elegir a G&amp;M">
+              <div class="carousel-track" tabindex="0">{slides}
+              </div>
+            </div>
+          </div>
+          <div class="method-col">{mtitle}
+            {steps(method, "h4", vertical=True)}
+          </div>
+        </div>'''
+
 def service_why(h2, benefits, area_phrase, method, alt=False, eyebrow="Prevención", after_benefits=""):
-    """Merged section (§2.6.1, row 6): a) 4 benefits, b) H3 why G&M (6 reasons), c) H3 how we work (timeline)."""
+    """Merged section (§2.6.1, row 6; wave 3): a) 4 benefits, b) why-G&M carousel next to the method."""
     return f'''    <section class="section{" section-alt" if alt else ""}" id="por-que">
       <div class="container">
         {section_head(eyebrow, h2)}
         {features(benefits, 4)}{after_benefits}
-        <h3 class="sub-head reveal">¿Por qué contratar a G&amp;M?</h3>
-        {features(why_items(area_phrase), 3, "h4")}
-        <h3 class="sub-head reveal">Cómo trabajamos</h3>
-        {steps(method, "h4")}
+        {why_method(why_items(area_phrase), method, "¿Por qué contratar a G&amp;M?", "Cómo trabajamos")}
       </div>
     </section>'''
 
@@ -831,14 +858,7 @@ home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
     <section class="section" id="metodo">
       <div class="container">
         {section_head("Cómo trabajamos", "Por qué G&amp;M")}
-        {features([
-            ("Enfoque preventivo", "Anticipamos los riesgos legales y fiscales de su negocio antes de que se conviertan en conflictos.", "shield"),
-            ("Especialistas y magísteres", "Abogados con especializaciones y maestrías en derecho público, tributario, laboral, penal y comercial.", "scale"),
-            ("Experiencia litigando contra el Estado", "Litigios con el sector público, contratación estatal y defensa frente a entidades y autoridades.", "estatal"),
-            ("Presencia en Colombia y EE. UU.", "Sede en Bogotá, cobertura en todo el país y presencia en Hollywood, Florida.", "globe"),
-        ], 4)}
-        <h3 class="sub-head reveal">Nuestro método</h3>
-        {steps(METHOD_SHORT, "h4")}
+        {why_method(WHY_HOME, METHOD_SHORT, "Razones para elegirnos", "Nuestro método", why_hl="h3", label_tag="p")}
       </div>
     </section>
 
@@ -1191,10 +1211,10 @@ dian_body = f'''{hero("Defensa tributaria · DIAN", "Abogado tributario en Colom
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="por-que">
       <div class="container">
         {section_head("Proceso", "¿Cómo funciona nuestra asesoría tributaria?", "En una sola consulta conocerá sus derechos y las opciones legales disponibles.")}
-        {steps([("Revisión de su caso", "Revisamos su caso y el estado de sus deudas con la DIAN."), ("Estrategia legal", "Le presentamos alternativas de negociación y defensa."), ("Gestión directa con la DIAN", "Gestionamos el acuerdo de pago y buscamos evitar consecuencias mayores.")])}
+        {why_method(why_items("derecho tributario"), [("Revisión de su caso", "Revisamos su caso y el estado de sus deudas con la DIAN."), ("Estrategia legal", "Le presentamos alternativas de negociación y defensa."), ("Gestión directa con la DIAN", "Gestionamos el acuerdo de pago y buscamos evitar consecuencias mayores.")], "¿Por qué contratar a G&amp;M?", "Paso a paso")}
       </div>
     </section>
 
@@ -1361,9 +1381,7 @@ emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia",
     <section class="section section-alt" id="por-que">
       <div class="container">
         {section_head("Por qué elegirnos", "¿Por qué contratar a G&amp;M?")}
-        {features(why_items("derecho comercial y societario"), 3)}
-        <h3 class="sub-head reveal">Cómo funciona</h3>
-        {steps([("Conversamos sobre su idea", "Entendemos su proyecto, sus socios y sus planes."), ("Definimos la estructura", "Elegimos el tipo de sociedad y los documentos que necesita."), ("Tramitamos y redactamos", "Registros, contratos y políticas, sin que usted pierda tiempo."), ("Su empresa lista para operar", "Arranca con sus papeles en regla y respaldo legal.")], "h4")}
+        {why_method(why_items("derecho comercial y societario"), [("Conversamos sobre su idea", "Entendemos su proyecto, sus socios y sus planes."), ("Definimos la estructura", "Elegimos el tipo de sociedad y los documentos que necesita."), ("Tramitamos y redactamos", "Registros, contratos y políticas, sin que usted pierda tiempo."), ("Su empresa lista para operar", "Arranca con sus papeles en regla y respaldo legal.")], "Razones para elegirnos", "Cómo funciona", why_hl="h3", label_tag="p")}
       </div>
     </section>
 {faq_section("Preguntas frecuentes sobre crear empresa en Colombia", faq_emp, draft=True)}

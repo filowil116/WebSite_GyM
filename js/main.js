@@ -40,7 +40,7 @@
   }
 
   // ---- Carruseles: scroll-snap nativo + flechas, puntos y teclado ----
-  // Abogados: sin reproducción automática. Sectores (data-autoplay): avanza solo, sin flechas, puntos ni botón de pausa;
+  // Abogados: sin reproducción automática. Sectores y "Por qué G&M" (data-autoplay): avanza solo, sin flechas, puntos ni botón de pausa;
   // se detiene con el cursor encima, con el foco dentro y con la pestaña oculta; con movimiento reducido queda como lista.
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function arrowBtn(dir) {
@@ -118,17 +118,26 @@
 
     if (auto) {
       var hover = false, focused = false, timer = null;
+      // Ola 3: línea fina que se llena durante el tiempo de cada diapositiva; vuelve a cero en pausa
+      var bar = document.createElement('span');
+      bar.className = 'carousel-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      car.appendChild(bar);
+      car.style.setProperty('--auto', auto + 'ms');
+      var restartBar = function () { car.classList.remove('running'); void bar.offsetWidth; car.classList.add('running'); };
       var sync = function () {
         clearInterval(timer);
         timer = null;
+        car.classList.remove('running');
         if (hover || focused || document.hidden) return;
-        timer = setInterval(function () { var c = current(); goTo(c >= pages - 1 ? 0 : c + 1); }, auto);
+        restartBar();
+        timer = setInterval(function () { var c = current(); goTo(c >= pages - 1 ? 0 : c + 1); restartBar(); }, auto);
       };
       car.addEventListener('mouseenter', function () { hover = true; sync(); });
       car.addEventListener('mouseleave', function () { hover = false; sync(); });
       track.addEventListener('focusin', function () { focused = true; sync(); });
       track.addEventListener('focusout', function () { focused = false; sync(); });
-      track.addEventListener('touchstart', sync, { passive: true });   // a swipe restarts the 4 s count
+      track.addEventListener('touchstart', sync, { passive: true });   // a swipe restarts the count
       document.addEventListener('visibilitychange', sync);
       sync();
     }
