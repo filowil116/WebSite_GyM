@@ -16,13 +16,8 @@ faq_link: ''
 featured: false
 draft: false
 reviewed: true
-reviewed_by: ''
+reviewed_by: garcia
 generated_by: claude-agente
-review_notes: |-
-  - Textos de los artículos 6, 22, 23, 24, 37, 38, 39, 45, 77 y 78 del CST tomados del Gestor Normativo de Función Pública (Decreto 2663 de 1950). secretariasenado.gov.co no respondió (error 503).
-  - Artículos 5, 6 y 21 de la Ley 2466 de 2025 (modifican los artículos 47, 46 y 81 del CST) leídos en el Gestor Normativo de Función Pública. Revisar en especial las reglas de prórroga del contrato a término fijo y el límite de 4 años contado desde la vigencia de la ley para contratos ya existentes.
-  - Porcentajes del apoyo de sostenimiento del aprendiz (75 % y 100 % del salario mínimo según la fase) tomados del artículo 21 de la Ley 2466 de 2025.
-  - No se mencionan las reglas de plataformas digitales de reparto ni reglamentaciones posteriores a la ley: confirmar si hay decretos o conceptos del Ministerio del Trabajo de 2026 que convenga añadir.
 faqs:
   - q: ¿Puede la empresa cambiar un contrato a término fijo por uno indefinido?
     a: Sí. Las partes pueden acordar por escrito que el contrato pase a término indefinido en cualquier momento. Además, si el contrato a término fijo llega al límite de cuatro años, ya no puede prorrogarse como fijo.
@@ -32,6 +27,11 @@ faqs:
     a: El artículo 47 del Código, modificado por la Ley 2466 de 2025, prevé un preaviso de 30 días calendario para que el empleador busque reemplazo. La ley prohíbe pactar multas o sanciones por no darlo.
   - q: ¿El aprendiz del SENA tiene contrato laboral?
     a: Sí. Desde la Ley 2466 de 2025 el contrato de aprendizaje es un contrato laboral especial a término fijo, con una duración máxima de tres años y un apoyo de sostenimiento mensual.
+review_notes: |-
+  - Textos de los artículos 6, 22, 23, 24, 37, 38, 39, 45, 77 y 78 del CST tomados del Gestor Normativo de Función Pública (Decreto 2663 de 1950). secretariasenado.gov.co no respondió (error 503).
+  - Artículos 5, 6 y 21 de la Ley 2466 de 2025 (modifican los artículos 47, 46 y 81 del CST) leídos en el Gestor Normativo de Función Pública. Revisar en especial las reglas de prórroga del contrato a término fijo y el límite de 4 años contado desde la vigencia de la ley para contratos ya existentes.
+  - Porcentajes del apoyo de sostenimiento del aprendiz (75 % y 100 % del salario mínimo según la fase) tomados del artículo 21 de la Ley 2466 de 2025.
+  - No se mencionan las reglas de plataformas digitales de reparto ni reglamentaciones posteriores a la ley: confirmar si hay decretos o conceptos del Ministerio del Trabajo de 2026 que convenga añadir.
 tags: []
 ---
 
