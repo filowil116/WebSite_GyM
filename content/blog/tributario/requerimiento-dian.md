@@ -1,6 +1,6 @@
 ---
-title: 'Requerimiento de la DIAN: qué hacer si recibe uno'
-meta_title: 'Requerimiento de la DIAN: Qué Hacer si Recibe Uno | G&M'
+title: 'Requerimiento de la DIAN: cómo responder y evitar sanciones'
+meta_title: 'Requerimiento de la DIAN: Guía para responder | G&M'
 description: Qué es un requerimiento de la DIAN, qué tipos existen, qué plazos tiene para responder y cómo preparar una buena respuesta para evitar sanciones.
 category: tributario
 tags:
