@@ -811,7 +811,7 @@ METHOD_SERVICE = [("Diagnóstico", "Revisamos su situación y sus documentos."),
 
 # Wave 2 §2.2 order: hero + rating, trust band + sectors, areas, reviews, team, why + method, call to action
 home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
-    "Abogados para empresas: comercial, tributario, laboral y público",
+    "Abogados: comercial, tributario, laboral y público",
     '<p class="tagline">Anticipar el riesgo cuesta menos que resolver el conflicto.</p><p class="lead">Acompañamos a empresas y empresarios desde la estructuración de su negocio hasta su defensa judicial, en Colombia y Estados Unidos.</p>',
     btn("Agende su primera consulta sin costo", "/inicio/contacto/#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero información sobre los servicios de G&M Consultores Jurídicos."), "secondary", True),
     image="inicio", rating="#resenas")}
@@ -866,7 +866,7 @@ hub_items = [
 hub_cards = "".join(
     f'<a class="card reveal" href="{SERVICES[k][0]}">{icon("shield" if k == "dian" else k)}<h3>{h}</h3><p>{t}</p><span class="more">Ver servicio →</span></a>'
     for k, h, t in hub_items)
-hub_body = f'''{hero("Servicios", "Servicios legales en Bogotá para empresas y empresarios",
+hub_body = f'''{hero("Servicios", "Servicios legales en Bogotá para empresas y comercios",
     '<p class="lead">Somos una firma de abogados con sede en Bogotá que asesora, acompaña y defiende a empresas y empresarios en Colombia y Estados Unidos. Conozca nuestras áreas de práctica y agende una primera consulta sin costo.</p>',
     btn("Agende su primera consulta sin costo", CONTACT + "#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero información sobre los servicios de G&M Consultores Jurídicos."), "secondary", True), trail)}
 
@@ -1007,7 +1007,7 @@ faq_com = [
     ("¿Atienden empresas fuera de Bogotá?", "Sí. Atendemos empresas en todo el país de forma remota y presencial cuando el caso lo requiere."),
 ]
 # Wave 2 §2.6: hero + rating, trust band + sectors, services, case, team, why (merged), FAQ, form + related
-com_body = f'''{hero("Derecho Comercial y Societario", "Abogado comercial: especialistas en derecho comercial en Colombia",
+com_body = f'''{hero("Derecho Comercial y Societario", "Abogados especialistas en derecho comercial en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su necesidad y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
     aside=free_consult_card(["Contratos y sociedades", "Marcas y propiedad intelectual", "Litigios comerciales y arbitraje", "Bogotá y todo el país"]), image="comercial", rating="#resenas")}
@@ -1229,7 +1229,7 @@ faq_lab = [
     ("¿Qué hacer ante una visita del Ministerio del Trabajo o una fiscalización de la UGPP?", "Atienda la diligencia y no deje vencer los plazos. Tenga a mano los contratos, la nómina, las planillas de pago de seguridad social (PILA), el reglamento interno y la documentación del Sistema de Gestión de Seguridad y Salud en el Trabajo. Ante la UGPP, responda el requerimiento de información o el requerimiento para declarar o corregir dentro del término que este indique, porque las sanciones aumentan con el tiempo. Le recomendamos contar con un abogado desde el primer requerimiento."),
 ]
 faq_lab_ids = dict(zip([q for q, _ in faq_lab], ["contratos-laborales", "liquidacion-laboral", "indemnizacion-despido", "desconexion-laboral", "visita-ministerio-ugpp"]))
-lab_body = f'''{hero("Derecho Laboral", "Abogados laborales: expertos laboralistas en Colombia",
+lab_body = f'''{hero("Derecho Laboral", "Abogados laborales expertos en Colombia",
     '<p class="lead">Agende <strong>gratis</strong> una primera asesoría para entender su caso y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
     aside=free_consult_card(["Contratos y despidos", "Negociación sindical", "Seguridad social y UGPP", "Litigio laboral"]), image="laboral", rating="#resenas")}
@@ -1335,7 +1335,7 @@ faq_emp = [
     ("¿Qué es un contrato de vesting y por qué lo necesito?", "Es un acuerdo por el cual un socio o colaborador clave adquiere su participación en la empresa de forma gradual, a medida que permanece y cumple metas. Protege a la sociedad y a los demás socios si alguien se retira al poco tiempo, porque evita que se lleve una parte de la empresa que todavía no ha ganado. Es especialmente útil en emprendimientos con varios fundadores o que buscan inversión."),
     ("¿Necesito registrar mi marca desde el inicio?", "Es muy recomendable. Inscribir la sociedad en la Cámara de Comercio no le da derechos sobre su marca: en Colombia, esos derechos se adquieren con el registro ante la Superintendencia de Industria y Comercio (SIC). Registrarla temprano evita que otro lo haga primero y le obligue a cambiar de nombre cuando su negocio ya es conocido."),
 ]
-emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia con respaldo legal",
+emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia",
     '<p class="lead">¿Tiene un proyecto o una idea? Nos encargamos de todo lo legal para que arranque ya: constitución, registros, contratos y presencia digital.</p>',
     btn("Quiero crear mi empresa", "#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero crear mi empresa."), "secondary", True), trail, rating=G_REVIEWS_URL)}
 {trust_bar()}
