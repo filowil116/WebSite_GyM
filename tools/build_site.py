@@ -420,11 +420,11 @@ def features(items, cols=4, hl="h3"):
     lis = "".join(f'<li class="reveal">{icon(ic)}<{hl}>{t}</{hl}><p>{p}</p></li>' for t, p, ic in items)
     return f'<ul class="features features-{cols}">{lis}</ul>'
 
-def steps(items, hl="h3", vertical=False):
-    """Timeline (doc §6): an ordered list; CSS draws the line and the numbered circles. vertical: wave 3 layout."""
+def steps(items, hl="h3"):
+    """Timeline (doc §6): an ordered list; CSS draws the line and the numbered circles."""
     lis = "".join(f'<li style="--i:{i}"><span class="step-num" aria-hidden="true">{i + 1}</span><{hl}>{h}</{hl}><p>{p}</p></li>'
                   for i, (h, p) in enumerate(items))
-    return f'<ol class="timeline{" vertical" if vertical else ""} reveal" style="--n:{len(items)}">{lis}</ol>'
+    return f'<ol class="timeline reveal" style="--n:{len(items)}">{lis}</ol>'
 
 def why_items(area_phrase):
     """Wave 3 §3.3: short lines (about 12 words) so each reason can be read while the carousel shows it."""
@@ -445,29 +445,25 @@ WHY_HOME = [
 ]
 
 def why_method(reasons, method, why_label, method_title="", why_hl="h4", label_tag="h3"):
-    """Wave 3 §3.2: the "Por qué G&M" carousel (left, autoplay 4 s, same behavior as the sectors)
-    next to the method as a vertical timeline (right). One column under 900 px: carousel, then method.
-    Every reason stays in the HTML."""
+    """Wave 3: the "Por qué G&M" carousel (autoplay 4 s, same behavior as the sectors), centered,
+    with the method below as the usual horizontal timeline (vertical under 900 px). Every reason stays in the HTML."""
     n = len(reasons)
     slides = "".join(f'''
               <div class="slide sector why-slide" role="group" aria-roledescription="diapositiva" aria-label="Razón {i + 1} de {n}">{icon(ic)}<div><{why_hl}>{t}</{why_hl}><p>{txt}</p></div></div>'''
         for i, (t, txt, ic) in enumerate(reasons))
-    mtitle = f'<h3 class="sub-head">{method_title}</h3>' if method_title else ""
-    return f'''<div class="why-split">
-          <div class="why-col reveal">
-            <{label_tag} class="mini-h2">{why_label}</{label_tag}>
-            <div class="carousel why-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Por qué elegir a G&amp;M">
-              <div class="carousel-track" tabindex="0">{slides}
-              </div>
+    mtitle = f'<h3 class="sub-head reveal">{method_title}</h3>' if method_title else ""
+    return f'''<div class="why-col reveal">
+          <{label_tag} class="mini-h2">{why_label}</{label_tag}>
+          <div class="carousel why-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Por qué elegir a G&amp;M">
+            <div class="carousel-track" tabindex="0">{slides}
             </div>
           </div>
-          <div class="method-col">{mtitle}
-            {steps(method, "h4", vertical=True)}
-          </div>
-        </div>'''
+        </div>
+        {mtitle}
+        {steps(method, "h4")}'''
 
 def service_why(h2, benefits, area_phrase, method, alt=False, eyebrow="Prevención", after_benefits=""):
-    """Merged section (§2.6.1, row 6; wave 3): a) 4 benefits, b) why-G&M carousel next to the method."""
+    """Merged section (§2.6.1, row 6; wave 3): a) 4 benefits, b) why-G&M carousel, c) the method below it."""
     return f'''    <section class="section{" section-alt" if alt else ""}" id="por-que">
       <div class="container">
         {section_head(eyebrow, h2)}

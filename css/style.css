@@ -281,28 +281,14 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); col
 .timeline li:hover .step-num { transition-delay: 0s; }
 .js .timeline.reveal { transform: none; }
 
-/* Ola 3: línea de tiempo vertical en todas las anchuras (columna del método) */
-.timeline.vertical { --gap: 1.6rem; grid-template-columns: 1fr; gap: var(--gap); }
-.timeline.vertical::before, .timeline.vertical::after { display: none; }
-.timeline.vertical li { text-align: left; padding-left: calc(var(--dot) + 1.25rem); min-height: var(--dot); }
-.timeline.vertical li:not(:last-child)::before, .timeline.vertical li:not(:last-child)::after {
-  content: ""; position: absolute; left: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); width: 2px; height: calc(100% + var(--gap)); background: var(--color-line);
-}
-.timeline.vertical li:not(:last-child)::after { background: var(--color-wine); transform: scaleY(0); transform-origin: top; transition: transform .35s ease; transition-delay: calc(.2s + var(--i, 0) * .35s); }
-.timeline.vertical.visible li::after { transform: none; }
-.timeline.vertical .step-num { position: absolute; left: 0; top: 0; margin: 0; transition-delay: calc(.2s + var(--i, 0) * .35s); }
-.timeline.vertical h3, .timeline.vertical h4 { font-size: 1.1rem; min-height: 0; display: block; padding-top: .7rem; margin-bottom: .3rem; }
-
-/* Ola 3: "Por qué G&M" (carrusel, izquierda) junto al método (derecha) */
-.why-split { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 3rem; }
-.why-col, .method-col { min-width: 0; }
+/* Ola 3: "Por qué G&M" en carrusel, centrado; el método queda debajo en horizontal */
+.why-col { max-width: 760px; margin: 3rem auto 0; min-width: 0; }
 .why-col .mini-h2 { margin-bottom: .8rem; }
 .carousel.why-carousel { --per: 1; --gap: 1rem; }
 .why-carousel .carousel-track { padding-bottom: .25rem; margin-bottom: -.25rem; }
 .why-slide { align-items: flex-start; }
 .why-slide h3, .why-slide h4 { font-size: clamp(1.3rem, 2vw, 1.55rem); margin: .15rem 0 .4rem; }
 .why-slide p { font-size: 1.08rem; }
-.method-col .sub-head { text-align: left; margin: 0 0 1.5rem; }
 .why-carousel.as-list .carousel-track { display: grid; gap: 1rem; overflow: visible; padding: 0; margin: 0; }
 .why-carousel.as-list .why-slide .icon { width: 30px; height: 30px; }
 .why-carousel.as-list .why-slide h3, .why-carousel.as-list .why-slide h4 { font-size: 1.05rem; margin: 0 0 .15rem; }
@@ -486,7 +472,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); col
   .features-4, .features-5 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .why-split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
+  .why-col { margin-top: 2.5rem; }
   .why-slide .icon { width: 40px; height: 40px; }
   /* Línea de tiempo vertical */
   .timeline { --gap: 1.75rem; grid-template-columns: 1fr; gap: var(--gap); }
