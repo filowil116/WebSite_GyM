@@ -1,6 +1,6 @@
 # Copies the weekly Claude agent's drafts into main, through a safety gate ("GyM_website_blogs.md" §13.6).
 #
-# The agent only pushes to the branch claude/borradores-blog. tools/borradores_claude.py checks that it changed
+# The agent only pushes to the branch claude/borradores-blog; on-request articles go to claude/borrador-<slug>. tools/borradores_claude.py checks that it changed
 # nothing but draft articles, covers and the status of calendar topics, then copies those files into main.
 # Drafts never appear on the site: marketing opens them in /admin/, the author lawyer reviews them, and they are
 # published from there. If the check fails, nothing is copied and GitHub emails the owner of the push.
@@ -8,7 +8,7 @@ name: Revisar y copiar borradores de Claude
 
 on:
   push:
-    branches: [claude/borradores-blog]
+    branches: [claude/borradores-blog, 'claude/borrador-*']
   workflow_dispatch:
 
 concurrency:
@@ -38,8 +38,8 @@ jobs:
       - name: Revisar los borradores
         id: revisar
         run: |
-          git fetch origin claude/borradores-blog
-          python tools/borradores_claude.py "$(git rev-parse origin/claude/borradores-blog)"
+          git fetch origin "$GITHUB_REF_NAME"
+          python tools/borradores_claude.py "$(git rev-parse "origin/$GITHUB_REF_NAME")"
 
       - name: Copiar a main
         if: steps.revisar.outputs.cambios == 'si'

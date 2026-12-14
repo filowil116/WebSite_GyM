@@ -182,7 +182,7 @@ def main():
     if cal_new:
         msg += f" (+{len(cal_new)} temas propuestos)"
     with open(os.path.join(ROOT, ".git", "BORRADORES_MSG"), "w", encoding="utf-8") as f:
-        f.write(msg[:200] + "\n\nCopiados desde claude/borradores-blog por tools/borradores_claude.py.\n")
+        f.write(msg[:200] + "\n\nCopiados desde una rama claude/borrador* por tools/borradores_claude.py.\n")
 
 
 def fail(problems):

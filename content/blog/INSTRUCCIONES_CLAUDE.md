@@ -92,3 +92,11 @@ A Claude Code scheduled task runs these steps on **Monday, Wednesday and Friday*
 11. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the author lawyer who must read it, the `review_notes`, and any topics you proposed.
 
 **Never** push to `main`, change `tools/`, `css/`, `js/`, the workflows or a published article, or change any calendar topic except as in steps 7 and 8. The GitHub Action "Revisar y copiar borradores de Claude" (`.github/workflows/borradores.yml`, script `tools/borradores_claude.py`) copies your work into `main` only if you changed nothing else. If it fails, GitHub emails the repo owner with the reason.
+
+## Articles on request (a person asks for a specific topic)
+Same rules as above ("How G&M writes", "Accuracy", keyword rules, template, checklist). Differences:
+- The topic, angle and material come from the person. If they attach their own documents, use them as the base, but never copy client data or confidential information into the article: this repository is public.
+- Show the person the article in the conversation first and adjust it until they approve it. Then save it.
+- If the topic is in `content/blog/calendario.yml`, change its `estado` to `borrador`. If it is not, do not touch the calendar.
+- Push to a branch of its own: `git fetch origin main && git checkout -B claude/borrador-<slug> origin/main`, commit only the article, its cover and (if changed) the calendar, then `git push --force origin HEAD:claude/borrador-<slug>`. The same GitHub Action checks it and copies it into `main` as a draft.
+- Tell the person: the `/admin/` category where the draft is, and that the author lawyer must read it and be chosen in "Revisado por" before marketing publishes it.
