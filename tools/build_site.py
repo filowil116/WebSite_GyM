@@ -12,7 +12,7 @@ Blog articles live in content/blog/<category>/<slug>.md (tools/blog.py reads and
 folder is deleted and rebuilt on every run: never put hand-made files in it.
 Needs: pip install -r requirements.txt
 """
-import json, os, sys, html, shutil
+import json, os, sys, html, shutil, hashlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blog as B
@@ -21,6 +21,12 @@ _args = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # preview only: never use it for the real site
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = _args[0] if _args else REPO
+
+def asset_version(rel):
+    """Short hash of a hand-edited asset: the link changes whenever the file changes, so browsers never keep an old copy."""
+    with open(os.path.join(REPO, rel), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+CSS_V, JS_V = asset_version("css/style.css"), asset_version("js/main.js")
 DOMAIN = "https://gymconsultoresjuridicos.com"
 GM = "G&amp;M"
 PHONE_TXT = "(+57) 323 309 7429"
@@ -331,10 +337,10 @@ def page(path, title, desc, h_active, body, schema_items, wa_msg, og_title=None,
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="/css/style.css">{head_extra}
+  <link rel="stylesheet" href="/css/style.css?v={CSS_V}">{head_extra}
   <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
   <script>document.documentElement.classList.add('js');</script>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v={JS_V}" defer></script>
 </head>
 <body>
   {header(h_active)}
