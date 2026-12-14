@@ -1,21 +1,22 @@
 ---
 title: 'Hechos cumplidos: ¿puede cobrarle al Estado sin contrato?'
 meta_title: 'Hechos Cumplidos: Cobrar al Estado sin Contrato | G&M'
-description: 'Qué son los hechos cumplidos, por qué el Estado no paga obras o servicios sin contrato y en qué casos excepcionales se puede reclamar el pago.'
+description: Qué son los hechos cumplidos, por qué el Estado no paga obras o servicios sin contrato y en qué casos excepcionales se puede reclamar el pago.
 category: contratacion-estatal
 keyword: hechos cumplidos
 author: garcia
 published: 2026-12-14
 updated: 2026-12-14
-image: /img/blog/hechos-cumplidos.webp
+image: /img/blog/1.webp
 image_alt: 'Portada del artículo: Hechos cumplidos: ¿puede cobrarle al Estado sin contrato?'
-summary: 'Un hecho cumplido es una obra, un bien o un servicio entregado a una entidad pública sin contrato escrito, o por encima de lo contratado. Por regla general no se paga. Solo en casos excepcionales, con plena prueba y buena fe, el Consejo de Estado permite reclamar por enriquecimiento sin justa causa mediante reparación directa.'
+summary: Un hecho cumplido es una obra, un bien o un servicio entregado a una entidad pública sin contrato escrito, o por encima de lo contratado. Por regla general no se paga. Solo en casos excepcionales, con plena prueba y buena fe, el Consejo de Estado permite reclamar por enriquecimiento sin justa causa mediante reparación directa.
 excerpt: Por qué el Estado no paga lo ejecutado sin contrato y cuándo sí se puede reclamar.
 service: estatal
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: garcia
 generated_by: claude-agente
 review_notes: |-
   - Actualización principal: sentencia de unificación del Consejo de Estado, Sección Tercera, 31 de julio de 2025, rad. 08001-23-33-000-2014-00442-01 (57464), 2025CE-SUJ-3-001, C. P. Fernando Alexei Pardo Flórez. Leída en el compilado de la Alcaldía de Bogotá (sisjur), no en consejodeestado.gov.co. Confirmar redacción de las reglas (párrs. 81 a 87) y que la rectificación del constreñimiento (falla del servicio) quedó como se describe.
