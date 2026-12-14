@@ -9,7 +9,7 @@ keyword: requerimiento DIAN
 author: martinez
 published: 2026-12-13
 updated: 2026-12-13
-image: /img/blog/requerimiento-dian.webp
+image: /img/blog/img_2823.webp
 image_alt: imagen provisional, reemplazar por la portada definitiva
 summary: 'Un requerimiento de la DIAN es una comunicación oficial en la que la autoridad tributaria le pide información, le propone corregir una declaración o le anuncia una modificación de sus impuestos. No es una sanción, pero tiene plazos estrictos: responderlo a tiempo, con pruebas y argumentos, es la mejor forma de evitar mayores impuestos y multas.'
 excerpt: Tipos de requerimiento, plazos para responder y cómo preparar la respuesta.
@@ -18,6 +18,8 @@ faq_link: ''
 featured: false
 draft: false
 reviewed: true
+reviewed_by: ''
+review_notes: ''
 faqs:
   - q: ¿Qué pasa si no respondo un requerimiento de la DIAN?
     a: 'La DIAN puede continuar el proceso con la información que tenga: imponer sanciones, proponer o expedir una liquidación oficial con un mayor impuesto y, en algunos casos, perder usted la oportunidad de reducir las sanciones'
