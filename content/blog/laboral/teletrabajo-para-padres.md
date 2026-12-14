@@ -7,7 +7,7 @@ keyword: teletrabajo para padres
 author: garcia
 published: 2026-12-14
 updated: 2026-12-14
-image: /img/blog/teletrabajo-para-padres.webp
+image: /img/blog/dad-and-baby.webp
 image_alt: 'Portada del artículo: Teletrabajo para padres: lo que decidió la Corte en la T-363 de 2026'
 summary: Un empleador no puede negar el teletrabajo a un padre solo porque su reglamento lo reserva a las madres. En la sentencia T-363 de 2026, la Corte Constitucional consideró que esa regla discrimina por sexo, refuerza estereotipos sobre el cuidado y afecta a los niños. Ordenó autorizar el teletrabajo y corregir la norma interna.
 excerpt: La Corte ordenó dar teletrabajo a un padre al que se lo negaron por no ser madre.
