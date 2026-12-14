@@ -42,6 +42,7 @@ Significa que el artículo **no se publicó** y el sitio quedó como estaba.
 - La palabra clave no se repite con otro artículo ni con una página de servicio.
 - No hay promesas de resultados ("garantizamos"), por la Ley 1123 de 2007.
 - La casilla **Revisado por el abogado autor** está marcada.
+- En los artículos redactados por Claude, **Revisado por** tiene el nombre de un abogado.
 - No quedan marcas **[VERIFICAR…]** ni **BORRADOR** en el texto.
 
 ## Reglas que dependen de usted
@@ -52,4 +53,15 @@ Vea el detalle en "GyM_website_blogs.md" §9.
 - **Otros canales:** comparta cada artículo en LinkedIn, Instagram y el perfil de Google, con el enlace al artículo.
 
 ## Artículos escritos con Claude
-Claude siempre los sube como **Borrador**. Ábralos en el panel, revíselos con el abogado y publíquelos con los pasos de arriba.
+Cada **lunes**, Claude escribe un borrador con el primer tema **Pendiente** del **Calendario de artículos (Claude)** y lo deja en su categoría, con una portada de la marca. Nunca lo publica.
+
+**Calendario de artículos (Claude)** (menú del panel):
+- El orden de la lista es el orden en que Claude escribe. Arrastre los temas para cambiarlo.
+- **Agregar un tema:** título, categoría, palabra clave, dirección (URL), autor, servicio y, si quiere, indicaciones para Claude. Estado **Pendiente**.
+- **Pausado:** Claude lo salta. **Borrador:** Claude ya lo escribió. **Publicado:** cámbielo usted cuando lo publique.
+
+**Para publicar un borrador de Claude:**
+1. Envíe el borrador al abogado autor. Cada marca **[VERIFICAR: …]** dice qué revisar y en qué fuente. **Solo el abogado** corrige el dato y borra la marca; no borre marcas sin su visto bueno.
+2. Si quiere, cambie la portada por una foto propia o con licencia.
+3. Siga los pasos de **Publicar** de arriba y, además, elija en **Revisado por** el abogado que verificó el texto. Sin ese dato, el sitio no publica un artículo redactado por Claude.
+4. En el calendario, cambie el estado del tema a **Publicado**.

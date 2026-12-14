@@ -36,3 +36,23 @@ You write blog articles for G&M Consultores Jurídicos. Follow "GyM_website_blog
   - once in the first third of the text;
   - once near the end.
 - Run `python tools/build_site.py`. It must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings about drafts are expected.
+
+## Weekly agent (scheduled task)
+A Claude Code scheduled task runs these steps every Monday. It writes **one** draft per run. It never publishes: people review and publish from `/admin/`.
+
+1. **Start from the latest `main`:** `git fetch origin main && git checkout -B claude/borradores-blog origin/main`.
+2. **Pick the topic:** in `content/blog/calendario.yml`, take the **first** topic with `estado: pendiente`, top to bottom. Skip `pausado`, `borrador` and `publicado`. If there is none, stop and report "No hay temas pendientes en el calendario".
+3. **Check the keyword** is not used by another article or a service page (see "Rules" above). If it is, do not write anything: report the conflict, so marketing can change the topic.
+4. **Research** in official sources when the network allows them: secretariasenado.gov.co (laws and codes), dian.gov.co and normograma.dian.gov.co, funcionpublica.gov.co (Gestor Normativo), corteconstitucional.gov.co, mintrabajo.gov.co, colombiacompra.gov.co, sic.gov.co, suin-juriscol.gov.co. Never use blogs or other firms' sites as a source for figures or rules.
+5. **Write the article** with the template in §6 of the plan:
+   - 900–1,800 words; `title`, `palabra_clave` → `keyword`, `url` → file name, `autor` → `author`, `servicio` → `service`, `etiquetas` → `tags`, all from the calendar topic. Follow its `notas`.
+   - Front matter also: `draft: true`, `reviewed: false`, `generated_by: claude-agente`, no `reviewed_by`, `published` and `updated` = today, `image: /img/blog/<url>.webp`, `image_alt: "Portada del artículo: <title>"`.
+   - **Every** figure, deadline, amount (UVT, salaries, percentages) and legal reference is marked `[VERIFICAR: <what to check> – <official source URL you used, or "sin fuente">]`. The author lawyer checks each one and removes the mark. The site refuses to publish while any mark remains.
+   - 3–5 `faqs`. Two links to the service page (see "Rules").
+6. **Cover:** `pip install -q -r tools/requirements-portadas.txt` (first time), then `python tools/portada.py <category> <url> "<title>"`. It writes `img/blog/<url>.webp`.
+7. **Calendar:** change **only** that topic's `estado` from `pendiente` to `borrador`. Change nothing else in the file.
+8. **Check:** `python tools/build_site.py` must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings about your draft ([VERIFICAR], not reviewed) are expected.
+9. **Commit only your three files** (the article, the cover, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
+10. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the number of `[VERIFICAR]` marks, the author lawyer who must review it, and anything you could not confirm.
+
+**Never** push to `main`, change `tools/`, `css/`, `js/`, the workflows or a published article. The GitHub Action "Revisar y copiar borradores de Claude" (`.github/workflows/borradores.yml`, script `tools/borradores_claude.py`) copies your draft into `main` only if you changed nothing else. If it fails, GitHub emails the repo owner with the reason.

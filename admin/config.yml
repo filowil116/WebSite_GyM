@@ -157,6 +157,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -294,6 +304,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -439,6 +459,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -576,6 +606,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -713,6 +753,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -850,6 +900,16 @@ collections:
     widget: boolean
     default: false
     hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -883,3 +943,82 @@ collections:
     - rich_text
     - raw
     hint: 'Empiece en «Título 2» (H2): el H1 es el título del artículo. Párrafos cortos.'
+- name: calendario
+  label: Calendario de artículos (Claude)
+  label_singular: calendario
+  files:
+  - name: calendario
+    label: Temas para Claude
+    file: content/blog/calendario.yml
+    fields:
+    - name: temas
+      label: Temas
+      label_singular: tema
+      widget: list
+      summary: '{{fields.estado}} · {{fields.titulo}}'
+      hint: Claude redacta cada lunes el primer tema «pendiente» de esta lista, como borrador. Arrastre los temas para cambiar el orden. «Pausado» lo salta.
+      fields:
+      - name: titulo
+        label: Título propuesto (H1)
+        widget: string
+        maxlength: 70
+      - name: categoria
+        label: Categoría
+        widget: select
+        options:
+        - label: Comercial
+          value: comercial
+        - label: Contratación Estatal
+          value: contratacion-estatal
+        - label: Tributario
+          value: tributario
+        - label: Laboral
+          value: laboral
+        - label: Público
+          value: publico
+        - label: Emprendimiento
+          value: emprendimiento
+      - name: palabra_clave
+        label: Palabra clave
+        widget: string
+        hint: Búsqueda informativa (qué es, cómo, cuánto, requisitos, plazos). No la de una página de servicio.
+      - name: url
+        label: Dirección (URL)
+        widget: string
+        pattern:
+        - ^[a-z0-9]+(-[a-z0-9]+)*$
+        - Solo minúsculas sin tildes, números y guiones
+      - name: autor
+        label: Autor sugerido
+        widget: select
+        options: *id001
+      - name: servicio
+        label: Servicio relacionado
+        widget: select
+        options: *id002
+      - name: etiquetas
+        label: Etiquetas
+        widget: select
+        multiple: true
+        required: false
+        options:
+        - label: DIAN
+          value: dian
+      - name: notas
+        label: Indicaciones para Claude
+        widget: text
+        required: false
+        hint: 'Opcional: enfoque, preguntas que debe responder, fuentes, qué evitar.'
+      - name: estado
+        label: Estado
+        widget: select
+        default: pendiente
+        options:
+        - label: Pendiente
+          value: pendiente
+        - label: Borrador (Claude ya lo escribió)
+          value: borrador
+        - label: Publicado
+          value: publicado
+        - label: Pausado
+          value: pausado

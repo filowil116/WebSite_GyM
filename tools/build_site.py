@@ -147,6 +147,8 @@ SERVICES = {
 # ---------------------------------------------------------------- blog articles ("GyM_website_blogs.md" §10)
 ARTICLES, _errors, _warnings = B.load_articles(REPO, TEAM, SERVICES, include_drafts=DRAFTS)
 B.report(_errors, _warnings)  # stops the build if a published article breaks a rule
+_cal_warnings = B.load_calendar(REPO, TEAM, SERVICES)[1]
+B.report([], _cal_warnings)
 BLOG_ON = bool(ARTICLES)      # no article: no menu item, no module, no blog pages (§11.3)
 CAT_ARTS = {c: [a for a in ARTICLES if a["category"] == c] for c in B.CATEGORIES}
 GUIDES = {}  # FAQ question on a service page -> article URL ("Lea la guía completa →", §7.3)

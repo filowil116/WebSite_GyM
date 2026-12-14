@@ -226,6 +226,14 @@ def load_articles(root, team, services, include_drafts=False):
             # §13.2: a lawyer must have reviewed it before it goes live
             if not a["draft"] and not a["reviewed"]:
                 probs.append("para publicar, marque 'Revisado por el abogado autor' (reviewed: true), o deje el artículo como borrador")
+            # Articles drafted by the weekly Claude agent also need the name of the lawyer who reviewed them
+            a["generated_by"] = str(a.get("generated_by") or "").strip()
+            a["reviewed_by"] = str(a.get("reviewed_by") or "").strip()
+            if a["reviewed_by"] and a["reviewed_by"] not in team:
+                probs.append(f"'Revisado por' = '{a['reviewed_by']}' no es un abogado del equipo. Use una de estas claves: {', '.join(team)}")
+            if a["generated_by"] and not a["draft"] and not a["reviewed_by"]:
+                probs.append("este artículo lo redactó Claude: para publicarlo, elija en 'Revisado por' el abogado que verificó "
+                             "las cifras, plazos y normas")
             if probs:
                 if a["draft"]:
                     warnings.extend(f"{rel} (borrador): {p}" for p in probs)
@@ -247,6 +255,52 @@ def load_articles(root, team, services, include_drafts=False):
         seen[k] = a["file"]
     arts.sort(key=lambda a: (a["published"], a["updated"], a["slug"]), reverse=True)
     return arts, errors, warnings
+
+
+CALENDAR_FILE = "content/blog/calendario.yml"
+CALENDAR_STATES = ["pendiente", "borrador", "publicado", "pausado"]
+
+
+def load_calendar(root, team, services):
+    """content/blog/calendario.yml: topics for the weekly Claude agent, in order of priority.
+
+    Returns (topics, warnings). Problems are only warnings: the calendar does not change the site.
+    """
+    p = os.path.join(root, CALENDAR_FILE)
+    if not os.path.isfile(p):
+        return [], []
+    try:
+        with open(p, encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+    except Exception as e:  # noqa: BLE001
+        return [], [f"{CALENDAR_FILE}: no se pudo leer ({e})"]
+    topics, warns, seen = data.get("temas") or [], [], set()
+    reserved = {plain(k) for k in RESERVED_KEYWORDS}
+    for i, t in enumerate(topics, 1):
+        where = f"{CALENDAR_FILE}, tema {i} ({(t or {}).get('titulo', '?')})"
+        if not isinstance(t, dict):
+            warns.append(f"{CALENDAR_FILE}, tema {i}: formato no válido")
+            continue
+        for k in ("titulo", "categoria", "palabra_clave", "url", "autor", "servicio", "estado"):
+            if not t.get(k):
+                warns.append(f"{where}: falta '{k}'")
+        if t.get("categoria") and t["categoria"] not in CATEGORIES:
+            warns.append(f"{where}: la categoría '{t['categoria']}' no existe")
+        if t.get("autor") and t["autor"] not in team:
+            warns.append(f"{where}: el autor '{t['autor']}' no existe")
+        if t.get("servicio") and t["servicio"] not in services:
+            warns.append(f"{where}: el servicio '{t['servicio']}' no existe")
+        if t.get("estado") and t["estado"] not in CALENDAR_STATES:
+            warns.append(f"{where}: el estado '{t['estado']}' no es válido ({', '.join(CALENDAR_STATES)})")
+        if t.get("url") and not SLUG_RE.match(str(t["url"])):
+            warns.append(f"{where}: la dirección '{t['url']}' no es válida")
+        k = plain(t.get("palabra_clave") or "")
+        if k in reserved:
+            warns.append(f"{where}: la palabra clave pertenece a una página de servicio (§3)")
+        if k and k in seen:
+            warns.append(f"{where}: la palabra clave se repite en el calendario")
+        seen.add(k)
+    return topics, warns
 
 
 def report(errors, warnings):
@@ -319,6 +373,9 @@ def cms_config(team, team_order, services, repo, auth_url, site):
              "hint": "Activado: se guarda pero no aparece en el sitio. Desactívelo para publicar."},
             {"name": "reviewed", "label": "Revisado por el abogado autor", "widget": "boolean", "default": False,
              "hint": "Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007)."},
+            {"name": "reviewed_by", "label": "Revisado por", "widget": "select", "options": authors, "required": False,
+             "hint": "El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude."},
+            {"name": "generated_by", "label": "Redactado por", "widget": "hidden", "required": False},
             {"name": "faqs", "label": "Preguntas frecuentes", "label_singular": "pregunta", "widget": "list", "required": False,
              "max": 5, "summary": "{{fields.q}}",
              "fields": [{"name": "q", "label": "Pregunta", "widget": "string"},
@@ -341,6 +398,38 @@ def cms_config(team, team_order, services, repo, auth_url, site):
             "summary": "{{title}}", "preview_path": f"blog/{cat}/{{{{slug}}}}/",
             "fields": fields(cat),
         })
+    cat_opts = [{"label": c["name"], "value": k} for k, c in CATEGORIES.items()]
+    collections.append({
+        "name": "calendario", "label": "Calendario de artículos (Claude)", "label_singular": "calendario",
+        "files": [{
+            "name": "calendario", "label": "Temas para Claude", "file": CALENDAR_FILE,
+            "fields": [{
+                "name": "temas", "label": "Temas", "label_singular": "tema", "widget": "list",
+                "summary": "{{fields.estado}} · {{fields.titulo}}",
+                "hint": "Claude redacta cada lunes el primer tema «pendiente» de esta lista, como borrador. "
+                        "Arrastre los temas para cambiar el orden. «Pausado» lo salta.",
+                "fields": [
+                    {"name": "titulo", "label": "Título propuesto (H1)", "widget": "string", "maxlength": 70},
+                    {"name": "categoria", "label": "Categoría", "widget": "select", "options": cat_opts},
+                    {"name": "palabra_clave", "label": "Palabra clave", "widget": "string",
+                     "hint": "Búsqueda informativa (qué es, cómo, cuánto, requisitos, plazos). No la de una página de servicio."},
+                    {"name": "url", "label": "Dirección (URL)", "widget": "string",
+                     "pattern": [r"^[a-z0-9]+(-[a-z0-9]+)*$", "Solo minúsculas sin tildes, números y guiones"]},
+                    {"name": "autor", "label": "Autor sugerido", "widget": "select", "options": authors},
+                    {"name": "servicio", "label": "Servicio relacionado", "widget": "select", "options": svc},
+                    {"name": "etiquetas", "label": "Etiquetas", "widget": "select", "multiple": True, "required": False,
+                     "options": [{"label": "DIAN", "value": "dian"}]},
+                    {"name": "notas", "label": "Indicaciones para Claude", "widget": "text", "required": False,
+                     "hint": "Opcional: enfoque, preguntas que debe responder, fuentes, qué evitar."},
+                    {"name": "estado", "label": "Estado", "widget": "select", "default": "pendiente",
+                     "options": [{"label": "Pendiente", "value": "pendiente"},
+                                 {"label": "Borrador (Claude ya lo escribió)", "value": "borrador"},
+                                 {"label": "Publicado", "value": "publicado"},
+                                 {"label": "Pausado", "value": "pausado"}]},
+                ],
+            }],
+        }],
+    })
     cfg = {
         "backend": {"name": "github", "repo": repo, "branch": "main", "base_url": auth_url},
         "site_url": site, "display_url": site,

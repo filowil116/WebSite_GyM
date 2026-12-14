@@ -1,0 +1,54 @@
+# Copies the weekly Claude agent's drafts into main, through a safety gate ("GyM_website_blogs.md" §13.6).
+#
+# The agent only pushes to the branch claude/borradores-blog. tools/borradores_claude.py checks that it changed
+# nothing but draft articles, covers and the status of calendar topics, then copies those files into main.
+# Drafts never appear on the site: marketing opens them in /admin/, the author lawyer reviews them, and they are
+# published from there. If the check fails, nothing is copied and GitHub emails the owner of the push.
+name: Revisar y copiar borradores de Claude
+
+on:
+  push:
+    branches: [claude/borradores-blog]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  borradores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Revisar los borradores
+        id: revisar
+        run: |
+          git fetch origin claude/borradores-blog
+          python tools/borradores_claude.py "$(git rev-parse origin/claude/borradores-blog)"
+
+      - name: Copiar a main
+        if: steps.revisar.outputs.cambios == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -F .git/BORRADORES_MSG
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
