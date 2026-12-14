@@ -4,7 +4,7 @@ meta_title: 'Teletrabajo para Padres: Sentencia T-363 de 2026 | G&M'
 description: 'Teletrabajo para padres: la sentencia T-363 de 2026 de la Corte Constitucional prohíbe reservar el teletrabajo por cuidado de hijos solo a las madres.'
 category: laboral
 keyword: teletrabajo para padres
-author: rodriguez
+author: garcia
 published: 2026-12-14
 updated: 2026-12-14
 image: /img/blog/teletrabajo-para-padres.webp
@@ -14,8 +14,9 @@ excerpt: La Corte ordenó dar teletrabajo a un padre al que se lo negaron por no
 service: laboral
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: garcia
 generated_by: claude-agente
 review_notes: |-
   - Datos de la sentencia (Sala Cuarta de Revisión, M. P. Juan Carlos Cortés González, 9 de noviembre de 2026, expediente T-12.076.123) leídos en corteconstitucional.gov.co. La copia disponible se cortaba antes del RESUELVE: las órdenes (48 horas, no aplicar el numeral 11, modificarlo en 30 días) se tomaron de la síntesis de la propia sentencia. Confirmar la redacción final del resuelve.
