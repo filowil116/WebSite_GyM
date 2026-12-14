@@ -1,22 +1,24 @@
 ---
 title: ¿Qué es un contrato laboral? Tipos de contrato en Colombia
-meta_title: 'Qué es un Contrato Laboral y sus Tipos en Colombia | G&M'
+meta_title: Qué es un Contrato Laboral y sus Tipos en Colombia | G&M
 description: 'Qué es un contrato laboral en Colombia, sus tres elementos y los tipos de contrato: indefinido, fijo, obra o labor y aprendizaje, con la reforma de 2025.'
 category: laboral
 keyword: qué es un contrato laboral
 author: moncayo
 published: 2026-12-14
 updated: 2026-12-14
-image: /img/blog/que-es-un-contrato-laboral.webp
+image: /img/blog/abogado_laboralista_1.webp
 image_alt: 'Portada del artículo: ¿Qué es un contrato laboral? Tipos de contrato en Colombia'
 summary: Un contrato laboral es el acuerdo por el que una persona presta un servicio personal a otra, bajo su subordinación y a cambio de un salario. Puede ser verbal o escrito. Desde la Ley 2466 de 2025 la regla general es el contrato a término indefinido; el fijo, el de obra o labor y el ocasional son excepciones.
 excerpt: Sus tres elementos, la forma y los tipos de contrato tras la reforma laboral de 2025.
 service: laboral
+faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: ''
 generated_by: claude-agente
-review_notes: |
+review_notes: |-
   - Textos de los artículos 6, 22, 23, 24, 37, 38, 39, 45, 77 y 78 del CST tomados del Gestor Normativo de Función Pública (Decreto 2663 de 1950). secretariasenado.gov.co no respondió (error 503).
   - Artículos 5, 6 y 21 de la Ley 2466 de 2025 (modifican los artículos 47, 46 y 81 del CST) leídos en el Gestor Normativo de Función Pública. Revisar en especial las reglas de prórroga del contrato a término fijo y el límite de 4 años contado desde la vigencia de la ley para contratos ya existentes.
   - Porcentajes del apoyo de sostenimiento del aprendiz (75 % y 100 % del salario mínimo según la fase) tomados del artículo 21 de la Ley 2466 de 2025.
