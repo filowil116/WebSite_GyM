@@ -70,14 +70,14 @@ Sí, pero son estrechas. La sentencia de 2012 describió tres situaciones en las
 
 El 31 de julio de 2025, la Sección Tercera del Consejo de Estado dictó una nueva sentencia de unificación sobre el tema[^4]. Mantiene la regla general, pero cambia tres cosas importantes:
 
-1. **Las tres situaciones de 2012 eran ejemplos, no una lista cerrada.** El juez no puede negar el pago solo porque el caso no encaje en ellas, si el demandante prueba todos los requisitos.
-2. **La imposición de la entidad se trata aparte.** Si la entidad obligó al particular a ejecutar, el caso ya no se estudia como enriquecimiento sin causa sino como **falla del servicio**. Allí cabe una indemnización plena, no solo una compensación.
-3. **Los requisitos quedaron definidos.** El demandante debe probar:
-   - que la entidad obtuvo una ventaja patrimonial;
-   - que él sufrió un empobrecimiento correlativo;
-   - que no hubo una causa jurídica (un contrato o una norma) que justificara ese traslado;
-   - que no tiene otra acción para reclamar (subsidiariedad);
-   - que con la reclamación no busca eludir una norma imperativa.
+1. El juez NO puede negar el pago solo porque el caso no encaje en ellas, si el demandante prueba todos los requisitos.
+2. Si la entidad obligó al particular a ejecutar, el caso ya no se estudia como enriquecimiento sin causa sino como **falla del servicio**. Allí cabe una indemnización plena, no solo una compensación.
+3. El demandante debe probar:
+    - que la entidad obtuvo una ventaja patrimonial;
+    - que él sufrió un empobrecimiento correlativo;
+    - que no hubo una causa jurídica (un contrato o una norma) que justificara ese traslado;
+    - que no tiene otra acción para reclamar (subsidiariedad);
+    - que con la reclamación no busca eludir una norma imperativa.
 
 La sentencia añade que la procedencia sigue siendo «absolutamente excepcional». El juez valora la buena fe del particular, la confianza que generó la entidad, la urgencia de la situación y la conexión con un contrato anterior. Si hay fraude a la ley, o si no se prueba que el trabajo se ejecutó, la reclamación se niega.
 
