@@ -639,6 +639,9 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); col
 .article-body li { margin: .3rem 0; }
 .article-body img { border-radius: var(--radius); height: auto; margin: 1.5rem 0; }
 .article-body blockquote { margin: 1.5rem 0; padding: .25rem 0 .25rem 1.25rem; border-left: 3px solid var(--color-wine); color: var(--color-muted); }
+.article-body .footnote { margin-top: 2.5rem; font-size: .88rem; color: var(--color-muted); }
+.article-body .footnote hr { border: 0; border-top: 1px solid var(--color-line); margin-bottom: 1rem; }
+.article-body sup a.footnote-ref { text-decoration: none; }
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
 .article-body table { width: 100%; border-collapse: collapse; font-size: .97rem; }
 .article-body th, .article-body td { padding: .65rem .8rem; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }

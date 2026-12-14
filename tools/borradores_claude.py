@@ -7,7 +7,7 @@ the GitHub Action on a checkout of main, copies them into main ONLY if every cha
 - new or changed files only in:
     content/blog/<category>/<slug>.md   articles: draft: true, reviewed: false, generated_by: claude-agente
     img/blog/<slug>.webp                covers (max. 200 KB)
-    content/blog/calendario.yml         only "estado: pendiente" -> "borrador"
+    content/blog/calendario.yml         only "estado: pendiente" -> "borrador", and new topics with "estado: propuesto"
 - no deleted or renamed files;
 - an article or cover that already exists in main may be changed only if it is still a Claude draft and nobody
   edited it in main after the agent started (so the agent never overwrites a person's work or a published article);
@@ -64,7 +64,7 @@ def main():
     head = sys.argv[1]
     main_rev = git("rev-parse", "HEAD").strip()
     base = git("merge-base", main_rev, head).strip()
-    problems, files, cal_moves = [], [], []
+    problems, files, cal_moves, cal_new = [], [], [], []
 
     for line in git("diff", "--name-status", "--no-renames", base, head).splitlines():
         status, path = line.split("\t", 1)
@@ -75,10 +75,21 @@ def main():
 
         if path == B.CALENDAR_FILE:
             before, after = topics_by_url(at_base), topics_by_url(new)
-            if set(before) != set(after):
-                problems.append(f"{path}: el agente no puede agregar ni quitar temas")
+            if set(before) - set(after):
+                problems.append(f"{path}: el agente no puede quitar temas")
                 continue
+            for url in [u for u in after if u not in before]:
+                t = after[url]
+                missing = [k for k in ("titulo", "categoria", "palabra_clave", "autor", "servicio") if not t.get(k)]
+                if t.get("estado") != "propuesto" or missing or not B.SLUG_RE.match(url) \
+                        or t.get("categoria") not in B.CATEGORIES:
+                    problems.append(f"{path}: el tema nuevo «{url}» debe tener estado: propuesto, una dirección válida, "
+                                    "una categoría existente y título, palabra clave, autor y servicio")
+                else:
+                    cal_new.append(t)
             for url, t in after.items():
+                if url not in before:
+                    continue
                 old = before[url]
                 if dict(old, estado=None) != dict(t, estado=None):
                     problems.append(f"{path}: el agente solo puede cambiar el estado de un tema (cambió «{url}»)")
@@ -88,7 +99,7 @@ def main():
                                         "(el agente solo puede pasar un tema de pendiente a borrador)")
                     else:
                         cal_moves.append(url)
-            if cal_moves:
+            if cal_moves or cal_new:
                 files.append(path)
             continue
 
@@ -135,7 +146,7 @@ def main():
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as f:
             f.write(show(head, path))
-    if cal_moves:
+    if cal_moves or cal_new:
         # Apply only the status change to the calendar as it is in main now (marketing may have edited it).
         p = os.path.join(ROOT, B.CALENDAR_FILE)
         with open(p, encoding="utf-8") as f:
@@ -143,6 +154,8 @@ def main():
         for t in cal.get("temas") or []:
             if isinstance(t, dict) and str(t.get("url")) in cal_moves and t.get("estado") == "pendiente":
                 t["estado"] = "borrador"
+        known = {str(t.get("url")) for t in cal.get("temas") or [] if isinstance(t, dict)}
+        cal.setdefault("temas", []).extend(t for t in cal_new if str(t.get("url")) not in known)
         with open(p, "w", encoding="utf-8", newline="\n") as f:
             yaml.safe_dump(cal, f, allow_unicode=True, sort_keys=False, width=200)
 
@@ -166,6 +179,8 @@ def main():
         f.write("cambios=si\n")
     print("Borradores aprobados por la revisión automática:\n  " + "\n  ".join(files))
     msg = "Borradores de Claude: " + ("; ".join(titles) if titles else "portadas y calendario")
+    if cal_new:
+        msg += f" (+{len(cal_new)} temas propuestos)"
     with open(os.path.join(ROOT, ".git", "BORRADORES_MSG"), "w", encoding="utf-8") as f:
         f.write(msg[:200] + "\n\nCopiados desde claude/borradores-blog por tools/borradores_claude.py.\n")
 

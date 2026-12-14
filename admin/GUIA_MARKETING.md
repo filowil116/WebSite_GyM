@@ -53,15 +53,16 @@ Vea el detalle en "GyM_website_blogs.md" §9.
 - **Otros canales:** comparta cada artículo en LinkedIn, Instagram y el perfil de Google, con el enlace al artículo.
 
 ## Artículos escritos con Claude
-Cada **lunes**, Claude escribe un borrador con el primer tema **Pendiente** del **Calendario de artículos (Claude)** y lo deja en su categoría, con una portada de la marca. Nunca lo publica.
+Los **lunes, miércoles y viernes**, Claude escribe un artículo con el primer tema **Pendiente** del **Calendario de artículos (Claude)**. Lo escribe como versión final, con una portada de la marca, y lo guarda como **Borrador** en su categoría. Nunca lo publica.
 
 **Calendario de artículos (Claude)** (menú del panel):
 - El orden de la lista es el orden en que Claude escribe. Arrastre los temas para cambiarlo.
 - **Agregar un tema:** título, categoría, palabra clave, dirección (URL), autor, servicio y, si quiere, indicaciones para Claude. Estado **Pendiente**.
+- **Propuesto:** un tema que sugirió Claude porque quedaban pocos. Cámbielo a **Pendiente** para aprobarlo, o bórrelo.
 - **Pausado:** Claude lo salta. **Borrador:** Claude ya lo escribió. **Publicado:** cámbielo usted cuando lo publique.
 
 **Para publicar un borrador de Claude:**
-1. Envíe el borrador al abogado autor. Cada marca **[VERIFICAR: …]** dice qué revisar y en qué fuente. **Solo el abogado** corrige el dato y borra la marca; no borre marcas sin su visto bueno.
+1. Envíelo al abogado autor para que lo lea. En **Notas de Claude para el abogado** están los puntos que conviene confirmar primero (esas notas no salen en el sitio).
 2. Si quiere, cambie la portada por una foto propia o con licencia.
-3. Siga los pasos de **Publicar** de arriba y, además, elija en **Revisado por** el abogado que verificó el texto. Sin ese dato, el sitio no publica un artículo redactado por Claude.
+3. Siga los pasos de **Publicar** de arriba y, además, elija en **Revisado por** el abogado que leyó el texto. Sin ese dato, el sitio no publica un artículo redactado por Claude.
 4. En el calendario, cambie el estado del tema a **Publicado**.

@@ -111,7 +111,7 @@ def split_front_matter(text):
 
 def render_markdown(body):
     """Markdown -> HTML. H2 get an id (for the contents list). Returns (html, [(id, text) of each H2])."""
-    md = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list",
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "attr_list", "footnotes",
                                        TocExtension(slugify=lambda v, sep: slugify(v), toc_depth="2-2")])
     out = md.convert(body)
     toc = [(t["id"], t["name"]) for t in md.toc_tokens if t.get("level") == 2]
@@ -258,7 +258,7 @@ def load_articles(root, team, services, include_drafts=False):
 
 
 CALENDAR_FILE = "content/blog/calendario.yml"
-CALENDAR_STATES = ["pendiente", "borrador", "publicado", "pausado"]
+CALENDAR_STATES = ["propuesto", "pendiente", "borrador", "publicado", "pausado"]
 
 
 def load_calendar(root, team, services):
@@ -376,6 +376,8 @@ def cms_config(team, team_order, services, repo, auth_url, site):
             {"name": "reviewed_by", "label": "Revisado por", "widget": "select", "options": authors, "required": False,
              "hint": "El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude."},
             {"name": "generated_by", "label": "Redactado por", "widget": "hidden", "required": False},
+            {"name": "review_notes", "label": "Notas de Claude para el abogado", "widget": "text", "required": False,
+             "hint": "Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar."},
             {"name": "faqs", "label": "Preguntas frecuentes", "label_singular": "pregunta", "widget": "list", "required": False,
              "max": 5, "summary": "{{fields.q}}",
              "fields": [{"name": "q", "label": "Pregunta", "widget": "string"},
@@ -406,8 +408,9 @@ def cms_config(team, team_order, services, repo, auth_url, site):
             "fields": [{
                 "name": "temas", "label": "Temas", "label_singular": "tema", "widget": "list",
                 "summary": "{{fields.estado}} · {{fields.titulo}}",
-                "hint": "Claude redacta cada lunes el primer tema «pendiente» de esta lista, como borrador. "
-                        "Arrastre los temas para cambiar el orden. «Pausado» lo salta.",
+                "hint": "Claude redacta los lunes, miércoles y viernes el primer tema «Pendiente» de esta lista, como borrador. "
+                        "Arrastre los temas para cambiar el orden. «Pausado» lo salta. Los temas «Propuesto» los sugiere "
+                        "Claude: cámbielos a «Pendiente» para aprobarlos, o bórrelos.",
                 "fields": [
                     {"name": "titulo", "label": "Título propuesto (H1)", "widget": "string", "maxlength": 70},
                     {"name": "categoria", "label": "Categoría", "widget": "select", "options": cat_opts},
@@ -422,7 +425,8 @@ def cms_config(team, team_order, services, repo, auth_url, site):
                     {"name": "notas", "label": "Indicaciones para Claude", "widget": "text", "required": False,
                      "hint": "Opcional: enfoque, preguntas que debe responder, fuentes, qué evitar."},
                     {"name": "estado", "label": "Estado", "widget": "select", "default": "pendiente",
-                     "options": [{"label": "Pendiente", "value": "pendiente"},
+                     "options": [{"label": "Propuesto por Claude (cámbielo a Pendiente para aprobarlo)", "value": "propuesto"},
+                                 {"label": "Pendiente", "value": "pendiente"},
                                  {"label": "Borrador (Claude ya lo escribió)", "value": "borrador"},
                                  {"label": "Publicado", "value": "publicado"},
                                  {"label": "Pausado", "value": "pausado"}]},

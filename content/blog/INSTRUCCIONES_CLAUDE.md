@@ -1,92 +1,94 @@
 # Instructions for Claude: writing blog articles for G&M Consultores Jurídicos
 
 You write blog articles for G&M Consultores Jurídicos. Everything you need is in this file and in the repository:
+- **Style:** the section "How G&M writes" below. It comes from articles written by the firm's own lawyers.
 - **Keyword rules:** the section "Keyword rules" below.
 - **Article template:** the section "Article template" below.
 - **Editorial calendar:** `content/blog/calendario.yml`, the topic list marketing manages in `/admin/`.
 - **Checklist:** the section "Checklist before you push" below.
 
-(These sections summarize §3, §6, §8 and §9 of the firm's blog plan, "GyM_website_blogs.md". That document is not in this repository.)
+(The keyword rules, template and checklist summarize §3, §6, §8 and §9 of the firm's blog plan, "GyM_website_blogs.md". That document is not in this repository.)
+
+**Write the final version.** The article must be ready to publish as it is. It is saved as a draft only so that the author lawyer reads it before marketing publishes it. Do not write `[VERIFICAR]` marks or notes inside the text.
+
+## How G&M writes
+The firm's lawyers write articles with real legal substance. Follow what makes them good:
+1. **Start from the reader's concrete question** and why it matters to them, in 2–3 sentences. Example: "¿Qué pasa si presta un servicio a una entidad pública sin contrato? Saberlo define si puede reclamar el pago."
+2. **Go to the source.** Name the exact rule: article and code or law with its number and year ("artículo 772 del Código de Comercio", "artículo 7 de la Ley 80 de 1993"). For case law: corporation, section, date and radicado when you have them ("Consejo de Estado, Sección Tercera, sentencia del 25 de septiembre de 2013, rad. 1997-03930-01"). When the exact wording matters, quote it in a blockquote (`>`), short.
+3. **Then explain it in plain words.** After a quote or a technical term, one or two sentences on what it means in practice. Example: after quoting the definition of consorcio and unión temporal, explain that the difference is who pays fines and damages.
+4. **Show how the rule changed** when that explains the current situation (a law replaced, a judgment that changed the doctrine). Briefly, in order, ending in what applies today.
+5. **Rule, exceptions, consequences.** State the general rule, the exceptions that really exist, and what it means for the reader: the risk, what to do, what to avoid.
+6. **Questions as headings** (`## ¿Cuál es la diferencia entre consorcio y unión temporal?`) and **numbered steps** when the reader has to act.
+7. **Concrete examples** from business life: a security company and a hardware supplier need different qualifications; a family business expanding nationally.
+8. **Sources in footnotes** when there are several: `texto[^1]` and at the end `[^1]: Ley 80 de 1993, artículo 7.` Use official sources only.
+
+**Improve on this, always:**
+- **Simple words, professional tone.** Short sentences. One idea per paragraph. Use "usted" (never "tú"). Explain a legal term the first time it appears.
+- **No over-explaining and no repetition.** Say each thing once. Do not repeat the introduction in the conclusion, or the same sentence in two sections. No filler openings ("Ahora bien", "Es importante tener en cuenta que", "En este artículo explicaremos").
+- **Worthy content.** Every paragraph must give the reader something: a rule, a requirement, a deadline, a risk, a step, an example. If a paragraph adds nothing, remove it.
+- **Correct Spanish:** spelling, accents and punctuation. Proper nouns of laws and entities as they are written officially.
+
+## Accuracy (no marks in the text)
+- Cite only laws, articles, decrees, judgments and figures you confirmed in an official source during this run, or that you are certain of. **Never invent** a radicado, date, article number, amount or deadline.
+- If you cannot confirm a detail, write the rule without it, or leave it out. Do not guess.
+- Amounts that change every year (UVT, salario mínimo, interest rates) always say the year they apply to.
+- Write in the front-matter field `review_notes` a short list of the points the lawyer should look at first (for example "Plazo de 4 meses para liquidar: confirmado en el art. 11 Ley 1150 de 2007" or "No pude abrir secretariasenado.gov.co; citas del Código de Comercio desde normograma.dian.gov.co"). This field is only shown in `/admin/`, never on the site.
 
 ## Keyword rules
 The blog supports the service pages. It must never compete with them in Google.
 1. **Service pages keep the commercial searches** ("abogado laboral", "abogado tributario", "acuerdo de pago DIAN"…). They are listed in `RESERVED_KEYWORDS` in `tools/blog.py`. No article targets them.
-2. **Articles target informational searches:** qué es, cómo, cuánto, cuándo, requisitos, plazos, tipos, paso a paso.
+2. **Articles target informational searches:** qué es, cómo, cuánto, cuándo, requisitos, plazos, tipos, diferencias, paso a paso.
 3. **One article per keyword.** If another article already uses it (search `keyword:` in `content/blog/`), do not write a new one: report it.
-4. **Link to the pillar service page twice**, with a descriptive anchor such as "nuestros abogados laborales": once in the first third of the text, once near the end. Never "clic aquí".
+4. **Link to the pillar service page twice**, with a descriptive anchor such as "nuestros abogados en contratación estatal": once in the first third of the text, once near the end. Never "clic aquí".
 5. Link to 1–2 related published articles when they exist.
 
 ## Article template
 | Part | Rule |
 |---|---|
 | `title` (the H1) | The question or topic, with the keyword near the start. At most 70 characters |
-| `summary` ("En resumen") | 40–60 words that answer the title directly. Google often shows this text |
-| Body | Start at `##` (H2), never `#`. One idea per H2; H3 only when needed. Paragraphs of 2–4 lines; lists and tables where they help. 900–1,800 words |
-| Call to action in the text | After the 2nd or 3rd H2, one short paragraph inviting the reader to the service page (e.g. "Si su empresa tiene un caso de liquidación, nuestros [abogados laborales](/abogado-laboral/) lo revisan en una primera asesoría sin costo") |
-| `faqs` | 3–5 questions with short answers. Do not write a "Preguntas frecuentes" heading in the body |
+| `summary` ("En resumen") | 40–60 words that answer the title directly. Do not repeat it word for word in the body |
+| Body | Start at `##` (H2), never `#`. 800–1,500 words: the length follows the substance, never filler |
+| Call to action in the text | After the 2nd or 3rd H2, one short sentence inviting the reader to the service page (e.g. "Si su empresa ejecutó obras sin contrato, nuestros [abogados en contratación estatal](/abogado-contratacion-estatal/) pueden revisar si su caso encaja en una de estas excepciones.") |
+| `faqs` | 3–5 questions with short answers that add something new (not a summary of the body). No "Preguntas frecuentes" heading in the body |
 | `excerpt` | One short line for the cards |
-| Tone | Spanish, "usted", plain language. Explain each legal term the first time |
 
 The page itself (author box, contents list, disclaimer, related articles, final call to action) is added by `tools/build_site.py`: do not write it in the body.
 
-## Checklist before you push
-- [ ] The keyword follows the keyword rules above.
-- [ ] `meta_title` 50–60 characters ending in `| G&M`; `description` 140–155; `title` at most 70.
-- [ ] "En resumen" answers the title in 40–60 words.
-- [ ] Two links to the service page; descriptive anchors.
-- [ ] Every figure, deadline, amount and legal reference is marked `[VERIFICAR: …]` for the author lawyer.
-- [ ] Ley 1123 de 2007: no promises of results, no comparisons with other firms, no client names or identifiable cases.
-- [ ] Cover at `img/blog/<slug>.webp`, 1200 × 675, under 150 KB.
-- [ ] `draft: true`, `reviewed: false`.
-- [ ] `python tools/build_site.py` finishes without "EL SITIO NO SE ACTUALIZÓ".
-
 ## The file
 - Path: `content/blog/<category>/<slug>.md`. The category is one of `comercial`, `contratacion-estatal`, `tributario`, `laboral`, `publico`, `emprendimiento`.
-- Fill in every front-matter field. Use `content/blog/laboral/liquidacion-laboral.md` as the model.
+- Fill in every front-matter field. Use the published articles in `content/blog/` as the model of the format.
 - Valid values:
   - `author`: one of the keys of `TEAM` in `tools/build_site.py`: `garcia`, `martinez`, `gloria`, `jaramillo`, `rodriguez`, `leidy`, `moncayo`.
   - `service`: one of `comercial`, `estatal`, `tributario`, `dian`, `laboral`, `publico`, `empresa`.
 - Slug: lowercase, no accents, hyphens, short. Usually the keyword.
-- Lengths:
-  - `title` (H1): at most 70 characters.
-  - `meta_title`: 50–60 characters, ending in `| G&M`.
-  - `description`: 140–155 characters.
-  - `summary` ("En resumen"): 40–60 words that answer the H1 directly.
-- Body: start at `##` (H2). Never use `#`. Do not write a "Preguntas frecuentes" heading; put 3–5 questions in `faqs`.
-- Image: `img/blog/<slug>.webp`, 1200 × 675, under 150 KB. If there is none, say so; do not invent a path.
+- Lengths: `title` at most 70 characters; `meta_title` 50–60, ending in `| G&M`; `description` 140–155.
+- Ley 1123 de 2007: no promises of results ("garantizamos", "ganamos siempre"), no comparisons with other firms, no client names or identifiable cases.
 
-## Rules
-- **Always** set `draft: true` and `reviewed: false`. Never set `draft: false` or `reviewed: true`. A person publishes, after the author lawyer's review.
-- Before writing, check that the keyword is not used by:
-  - another article (search `keyword:` in `content/blog/`);
-  - a service page (`RESERVED_KEYWORDS` in `tools/blog.py`).
-- Write in Spanish, using "usted": short paragraphs and plain language.
-- Do not invent figures, deadlines, amounts (UVT, salaries) or legal references. Mark anything to verify as `[VERIFICAR]` for the author lawyer.
-- Ley 1123 de 2007:
-  - no promises of results ("garantizamos", "ganamos siempre");
-  - no comparisons with other firms;
-  - no client names or identifiable cases.
-- Link to the pillar service page twice, with a descriptive anchor ("nuestros abogados laborales"):
-  - once in the first third of the text;
-  - once near the end.
-- Run `python tools/build_site.py`. It must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings about drafts are expected.
+## Checklist before you push
+- [ ] It reads as a final version: no `[VERIFICAR]`, no notes to the lawyer in the text, no repeated ideas, no filler paragraphs.
+- [ ] Every legal reference is exact and confirmed, or left out. `review_notes` lists what the lawyer should check first.
+- [ ] The keyword follows the keyword rules.
+- [ ] `meta_title`, `description` and `title` within their lengths; "En resumen" in 40–60 words.
+- [ ] Two links to the service page with descriptive anchors.
+- [ ] Cover at `img/blog/<slug>.webp`.
+- [ ] `draft: true`, `reviewed: false`, `generated_by: claude-agente`, no `reviewed_by`.
+- [ ] `python tools/build_site.py` finishes without "EL SITIO NO SE ACTUALIZÓ".
 
-## Weekly agent (scheduled task)
-A Claude Code scheduled task runs these steps every Monday. It writes **one** draft per run. It never publishes: people review and publish from `/admin/`.
+## Scheduled agent (3 drafts a week)
+A Claude Code scheduled task runs these steps on **Monday, Wednesday and Friday**. It writes **one** draft per run. It never publishes: the author lawyer reads the draft and marketing publishes it from `/admin/`.
 
 1. **Start from the latest `main`:** `git fetch origin main && git checkout -B claude/borradores-blog origin/main`.
-2. **Pick the topic:** in `content/blog/calendario.yml`, take the **first** topic with `estado: pendiente`, top to bottom. Skip `pausado`, `borrador` and `publicado`. If there is none, stop and report "No hay temas pendientes en el calendario".
-3. **Check the keyword** is not used by another article or a service page (see "Rules" above). If it is, do not write anything: report the conflict, so marketing can change the topic.
-4. **Research** in official sources when the network allows them: secretariasenado.gov.co (laws and codes), dian.gov.co and normograma.dian.gov.co, funcionpublica.gov.co (Gestor Normativo), corteconstitucional.gov.co, mintrabajo.gov.co, colombiacompra.gov.co, sic.gov.co, suin-juriscol.gov.co. Never use blogs or other firms' sites as a source for figures or rules.
-5. **Write the article** with the article template above:
-   - 900–1,800 words; `title`, `palabra_clave` → `keyword`, `url` → file name, `autor` → `author`, `servicio` → `service`, `etiquetas` → `tags`, all from the calendar topic. Follow its `notas`.
-   - Front matter also: `draft: true`, `reviewed: false`, `generated_by: claude-agente`, no `reviewed_by`, `published` and `updated` = today, `image: /img/blog/<url>.webp`, `image_alt: "Portada del artículo: <title>"`.
-   - **Every** figure, deadline, amount (UVT, salaries, percentages) and legal reference is marked `[VERIFICAR: <what to check> – <official source URL you used, or "sin fuente">]`. The author lawyer checks each one and removes the mark. The site refuses to publish while any mark remains.
-   - 3–5 `faqs`. Two links to the service page (see "Rules").
-6. **Cover:** `pip install -q -r tools/requirements-portadas.txt` (first time), then `python tools/portada.py <category> <url> "<title>"`. It writes `img/blog/<url>.webp`.
-7. **Calendar:** change **only** that topic's `estado` from `pendiente` to `borrador`. Change nothing else in the file.
-8. **Check:** `python tools/build_site.py` must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings about your draft ([VERIFICAR], not reviewed) are expected.
-9. **Commit only your three files** (the article, the cover, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
-10. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the number of `[VERIFICAR]` marks, the author lawyer who must review it, and anything you could not confirm.
+2. **Pick the topic:** in `content/blog/calendario.yml`, take the **first** topic with `estado: pendiente`, top to bottom. Skip all other states (`propuesto`, `borrador`, `publicado`, `pausado`). If there is none, go to step 8 and report "No hay temas pendientes en el calendario".
+3. **Check the keyword** is not used by another article or a service page. If it is, do not write the article: report the conflict, so marketing can change the topic.
+4. **Research** in official sources: secretariasenado.gov.co (laws and codes), dian.gov.co and normograma.dian.gov.co, funcionpublica.gov.co (Gestor Normativo), corteconstitucional.gov.co, consejodeestado.gov.co, mintrabajo.gov.co, colombiacompra.gov.co, sic.gov.co, suin-juriscol.gov.co. Some of them may refuse the connection: use another official source, or leave out what you cannot confirm. Never use blogs or other firms' sites as a source.
+5. **Write the article** following "How G&M writes", "Accuracy" and the template:
+   - From the calendar topic: `titulo` → `title`, `palabra_clave` → `keyword`, `url` → file name, `autor` → `author`, `servicio` → `service`, `etiquetas` → `tags`. Follow its `notas`.
+   - Front matter also: `draft: true`, `reviewed: false`, `generated_by: claude-agente`, `review_notes`, `published` and `updated` = today, `image: /img/blog/<url>.webp`, `image_alt: "Portada del artículo: <title>"`.
+6. **Cover:** `pip install -q -r tools/requirements-portadas.txt` (first time), then `python tools/portada.py <category> <url> "<title>"`.
+7. **Calendar:** change that topic's `estado` from `pendiente` to `borrador`.
+8. **Propose topics when the list runs low:** if fewer than 6 topics remain `pendiente`, add up to 3 new topics at the end of `content/blog/calendario.yml` with `estado: propuesto` and every field filled in (`titulo`, `categoria`, `palabra_clave`, `url`, `autor`, `servicio`, `etiquetas`, `notas` with the angle and why it matters to the firm's clients). Follow the keyword rules; no duplicates of articles or topics. Spread them across the firm's areas. Marketing approves a proposal by changing it to `pendiente`.
+9. **Check:** `python tools/build_site.py` must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings that your draft is not reviewed are expected.
+10. **Commit only your files** (the article, the cover, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
+11. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the author lawyer who must read it, the `review_notes`, and any topics you proposed.
 
-**Never** push to `main`, change `tools/`, `css/`, `js/`, the workflows or a published article. The GitHub Action "Revisar y copiar borradores de Claude" (`.github/workflows/borradores.yml`, script `tools/borradores_claude.py`) copies your draft into `main` only if you changed nothing else. If it fails, GitHub emails the repo owner with the reason.
+**Never** push to `main`, change `tools/`, `css/`, `js/`, the workflows or a published article, or change any calendar topic except as in steps 7 and 8. The GitHub Action "Revisar y copiar borradores de Claude" (`.github/workflows/borradores.yml`, script `tools/borradores_claude.py`) copies your work into `main` only if you changed nothing else. If it fails, GitHub emails the repo owner with the reason.

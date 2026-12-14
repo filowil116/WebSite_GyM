@@ -167,6 +167,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -314,6 +319,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -469,6 +479,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -616,6 +631,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -763,6 +783,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -910,6 +935,11 @@ collections:
     label: Redactado por
     widget: hidden
     required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
   - name: faqs
     label: Preguntas frecuentes
     label_singular: pregunta
@@ -956,7 +986,8 @@ collections:
       label_singular: tema
       widget: list
       summary: '{{fields.estado}} · {{fields.titulo}}'
-      hint: Claude redacta cada lunes el primer tema «pendiente» de esta lista, como borrador. Arrastre los temas para cambiar el orden. «Pausado» lo salta.
+      hint: 'Claude redacta los lunes, miércoles y viernes el primer tema «Pendiente» de esta lista, como borrador. Arrastre los temas para cambiar el orden. «Pausado» lo salta. Los temas «Propuesto» los
+        sugiere Claude: cámbielos a «Pendiente» para aprobarlos, o bórrelos.'
       fields:
       - name: titulo
         label: Título propuesto (H1)
@@ -1014,6 +1045,8 @@ collections:
         widget: select
         default: pendiente
         options:
+        - label: Propuesto por Claude (cámbielo a Pendiente para aprobarlo)
+          value: propuesto
         - label: Pendiente
           value: pendiente
         - label: Borrador (Claude ya lo escribió)
