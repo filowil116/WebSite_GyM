@@ -259,6 +259,7 @@ def footer(wa_msg, agendar=CONTACT + "#formulario"):
       <ul>
         <li><a href="/politica-de-tratamiento-de-datos/">Política de Tratamiento de Datos</a></li>
         <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/admin/" rel="nofollow">Blog Panel</a></li>
       </ul>
     </div>
   </footer>
