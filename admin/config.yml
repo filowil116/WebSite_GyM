@@ -72,13 +72,13 @@ collections:
     label: Autor
     widget: select
     options: &id001
-    - label: Wilson E. García V.
+    - label: Wilson Enrique García Valderrama
       value: garcia
     - label: Juan C. Martínez
       value: martinez
     - label: Gloria Beatriz Valderrama
       value: gloria
-    - label: Wilson Jaramillo
+    - label: Wilson García Jaramillo
       value: jaramillo
     - label: Juan Felipe Rodríguez
       value: rodriguez
