@@ -88,10 +88,10 @@ LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 21H2.8V8.9h4
 
 # ---------------------------------------------------------------- team data
 TEAM = {
-    "garcia": dict(name="Wilson E. García V.", initials="WG", title="Derecho Público, Contratación y Comercial",
+    "garcia": dict(name="Wilson Enrique García Valderrama", initials="WG", title="Derecho Público, Contratación y Comercial",
         bio="Abogado, magíster en Derecho del Estado con énfasis en Derecho Público. Cuenta con más de 7 años de experiencia en litigios con el sector público, contratación pública y comercial, y como consultor en asuntos comerciales y societarios.",
         photo="wilson-e-garcia-abogado-gm-consultores-juridicos.webp",
-        alt="Wilson E. García V., abogado en derecho público y comercial de G&M Consultores Jurídicos",
+        alt="Wilson Enrique García Valderrama, abogado en derecho público y comercial de G&M Consultores Jurídicos",
         areas=["comercial", "estatal", "publico"]),
     "martinez": dict(name="Juan C. Martínez", initials="JM", title="Derecho Tributario y Aduanero",
         bio="Abogado especialista en Derecho Tributario Corporativo y en Derecho Aduanero y del Comercio Exterior, magíster en Derecho Internacional de los Negocios. Más de 5 años de experiencia en servicios legales y tributarios, consultoría y litigio. Docente de derecho tributario en la Universidad Externado de Colombia.",
@@ -108,9 +108,11 @@ TEAM = {
         photo="juan-felipe-rodriguez-abogado-gm-consultores-juridicos.webp",
         alt="Juan Felipe Rodríguez, abogado laboral de G&M Consultores Jurídicos",
         areas=["laboral", "publico"], alumni="Universidad Militar Nueva Granada"),
-    "jaramillo": dict(name="Wilson Jaramillo", initials="WJ", title="Derecho Penal",
+    "jaramillo": dict(name="Wilson García Jaramillo", initials="WJ", title="Derecho Penal",
         bio="Abogado, magíster en Derecho Penal y especialista en Derecho Penal, Derecho Procesal Penal y Derechos Humanos. Más de 20 años de experiencia en litigio penal y 10 años en extinción de dominio.",
-        photo=None, alt="", areas=["penal", "extincion", "dian"]),
+        photo="wilson-garcia-jaramillo-abogado-gm-consultores-juridicos.webp",
+        alt="Wilson García Jaramillo, abogado penalista de G&M Consultores Jurídicos",
+        areas=["penal", "extincion", "dian"]),
     "leidy": dict(name="Leidy A. Valderrama", initials="LV", title="Comercial, Laboral y Público",
         bio="Abogada con experiencia en derecho comercial, laboral y público.",
         photo="leidy-a-valderrama-abogada-gm-consultores-juridicos.webp",
@@ -1358,7 +1360,7 @@ pages.append(page("/inicio/abogado-publico/", "Abogado en Derecho Administrativo
     "Hola, quiero información sobre Derecho Público y Administrativo."))
 
 # ================================================================ 4.9b PENAL (added Dec 2026)
-# BORRADOR: texts written by Claude Code from Wilson Jaramillo's profile and the firm summary
+# BORRADOR: texts written by Claude Code from Wilson García Jaramillo's profile and the firm summary
 # (penal as a supporting area: tax-related criminal defense and extinción de dominio).
 # The lawyer must validate the services, the FAQ answers and the legal references.
 trail = svc_trail("penal")
@@ -1387,7 +1389,7 @@ pen_body = f'''{hero("Derecho Penal", "Abogado penalista en Bogotá: defensa pen
         </div>
       </div>
     </section>
-{team_section(["jaramillo"], "Wilson Jaramillo, su abogado penalista")}
+{team_section(["jaramillo"], "Wilson García Jaramillo, su abogado penalista")}
 {service_why("¿Por qué necesita un abogado penalista?", [
     ("Actúe desde el primer momento", "Una defensa desde la denuncia o la primera citación protege sus derechos y le da más opciones.", "clock"),
     ("Proteja su patrimonio y su empresa", "Cuidamos que el proceso penal afecte lo menos posible sus bienes, sus cuentas y la operación de su negocio.", "shield"),
@@ -1433,7 +1435,7 @@ ext_body = f'''{hero("Extinción de Dominio", "Abogado en extinción de dominio 
         </div>
       </div>
     </section>
-{team_section(["jaramillo"], "Wilson Jaramillo, su abogado en extinción de dominio")}
+{team_section(["jaramillo"], "Wilson García Jaramillo, su abogado en extinción de dominio")}
 {service_why("¿Por qué necesita un abogado en extinción de dominio?", [
     ("Actúe a tiempo", "El proceso tiene etapas y plazos para pedir pruebas y oponerse. Una defensa temprana protege mejor sus bienes.", "clock"),
     ("Demuestre el origen lícito", "Reunimos y presentamos las pruebas que sustentan la procedencia legal de su patrimonio.", "doc"),
