@@ -1,202 +1,202 @@
 temas:
-- titulo: ¿Qué es un contrato laboral? Tipos de contrato en Colombia
-  categoria: laboral
-  palabra_clave: qué es un contrato laboral
-  url: que-es-un-contrato-laboral
-  autor: moncayo
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: borrador
-- titulo: 'Cobro coactivo de la DIAN: qué es, etapas y plazos'
-  categoria: tributario
-  palabra_clave: qué es el cobro coactivo
-  url: cobro-coactivo-dian
-  autor: martinez
-  servicio: dian
-  etiquetas:
-  - dian
-  notas: ''
-  estado: pendiente
-- titulo: ¿Qué es el derecho comercial? Guía para empresarios
-  categoria: comercial
-  palabra_clave: qué es el derecho comercial
-  url: que-es-el-derecho-comercial
-  autor: garcia
-  servicio: comercial
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Desequilibrio económico del contrato estatal: cuándo reclamar'
-  categoria: contratacion-estatal
-  palabra_clave: desequilibrio económico contrato estatal
-  url: desequilibrio-economico
-  autor: garcia
-  servicio: estatal
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Indemnización por despido sin justa causa: cómo se calcula'
-  categoria: laboral
-  palabra_clave: indemnización por despido
-  url: indemnizacion-por-despido
-  autor: rodriguez
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: ¿Cómo demandar al Estado? Medios de control y plazos
-  categoria: publico
-  palabra_clave: demanda contra el Estado
-  url: demandar-al-estado
-  autor: gloria
-  servicio: publico
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'SAS o Ltda.: qué sociedad le conviene'
-  categoria: comercial
-  palabra_clave: SAS vs Ltda
-  url: sas-o-ltda
-  autor: leidy
-  servicio: empresa
-  etiquetas: []
-  notas: Categoría Comercial, pero enlace al servicio Crear su empresa.
-  estado: pendiente
-- titulo: Calendario tributario 2027 para empresas
-  categoria: tributario
-  palabra_clave: calendario tributario 2027
-  url: calendario-tributario
-  autor: martinez
-  servicio: tributario
-  etiquetas: []
-  notas: 'Contenido que se actualiza cada año: la URL no lleva el año (plan §2). Use las fechas oficiales del calendario 2027 y márquelas [VERIFICAR] si no puede confirmarlas en una fuente oficial.'
-  estado: pendiente
-- titulo: 'Ley de desconexión laboral: qué deben hacer las empresas'
-  categoria: laboral
-  palabra_clave: ley de desconexión laboral
-  url: ley-de-desconexion-laboral
-  autor: leidy
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Liquidación del contrato estatal: plazos y efectos'
-  categoria: contratacion-estatal
-  palabra_clave: liquidación contrato estatal
-  url: liquidacion-contrato-estatal
-  autor: garcia
-  servicio: estatal
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: Cómo registrar una marca ante la SIC
-  categoria: comercial
-  palabra_clave: registrar marca SIC
-  url: registrar-marca-sic
-  autor: gloria
-  servicio: comercial
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Delitos tributarios en Colombia: cuándo una deuda con la DIAN es penal'
-  categoria: tributario
-  palabra_clave: delitos tributarios
-  url: delitos-tributarios
-  autor: jaramillo
-  servicio: dian
-  etiquetas:
-  - dian
-  notas: ''
-  estado: pendiente
-- titulo: 'Jornada laboral en Colombia: reducción y horas extra'
-  categoria: laboral
-  palabra_clave: jornada laboral
-  url: jornada-laboral
-  autor: moncayo
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Tutela, acción popular y acción de grupo: diferencias'
-  categoria: publico
-  palabra_clave: acción popular
-  url: tutela-accion-popular
-  autor: gloria
-  servicio: publico
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: 'Accidente laboral: obligaciones del empleador'
-  categoria: laboral
-  palabra_clave: accidente laboral
-  url: accidente-laboral
-  autor: rodriguez
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: pendiente
-- titulo: Aspectos legales para hacer negocios internacionales
-  categoria: comercial
-  palabra_clave: negocios internacionales derecho
-  url: negocios-internacionales
-  autor: martinez
-  servicio: comercial
-  etiquetas: []
-  notas: 'Enfoque: contratos internacionales, aduanas y comercio exterior (área de Juan C. Martínez).'
-  estado: pendiente
-- titulo: 'Liquidación laboral en Colombia: cómo se calcula paso a paso'
-  categoria: laboral
-  palabra_clave: liquidación laboral
-  url: liquidacion-laboral
-  autor: rodriguez
-  servicio: laboral
-  etiquetas: []
-  notas: ''
-  estado: publicado
-- titulo: 'Requerimiento de la DIAN: qué hacer si recibe uno'
-  categoria: tributario
-  palabra_clave: requerimiento DIAN
-  url: requerimiento-dian
-  autor: martinez
-  servicio: dian
-  etiquetas:
-  - dian
-  notas: ''
-  estado: publicado
-- titulo: 'Contratos comerciales en Colombia: tipos y cláusulas clave'
-  categoria: comercial
-  palabra_clave: contratos comerciales
-  url: contratos-comerciales
-  autor: garcia
-  servicio: comercial
-  etiquetas: []
-  notas: ''
-  estado: publicado
-- titulo: ¿Qué es un contrato público o estatal? Tipos y etapas
-  categoria: contratacion-estatal
-  palabra_clave: qué es un contrato público
-  url: que-es-un-contrato-publico
-  autor: garcia
-  servicio: estatal
-  etiquetas: []
-  notas: ''
-  estado: publicado
-- titulo: 'Proceso disciplinario: qué hacer si le abren uno'
-  categoria: publico
-  palabra_clave: proceso disciplinario
-  url: proceso-disciplinario
-  autor: rodriguez
-  servicio: publico
-  etiquetas: []
-  notas: ''
-  estado: publicado
-- titulo: Cómo crear una SAS en Colombia paso a paso
-  categoria: emprendimiento
-  palabra_clave: cómo crear una SAS
-  url: como-crear-una-sas
-  autor: leidy
-  servicio: empresa
-  etiquetas: []
-  notas: ''
-  estado: publicado
+  - titulo: ¿Qué es un contrato laboral? Tipos de contrato en Colombia
+    categoria: laboral
+    palabra_clave: qué es un contrato laboral
+    url: que-es-un-contrato-laboral
+    autor: moncayo
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: propuesto
+  - titulo: 'Cobro coactivo de la DIAN: qué es, etapas y plazos'
+    categoria: tributario
+    palabra_clave: qué es el cobro coactivo
+    url: cobro-coactivo-dian
+    autor: martinez
+    servicio: dian
+    etiquetas:
+      - dian
+    notas: ''
+    estado: pendiente
+  - titulo: ¿Qué es el derecho comercial? Guía para empresarios
+    categoria: comercial
+    palabra_clave: qué es el derecho comercial
+    url: que-es-el-derecho-comercial
+    autor: garcia
+    servicio: comercial
+    etiquetas: []
+    notas: ''
+    estado: propuesto
+  - titulo: 'Desequilibrio económico del contrato estatal: cuándo reclamar'
+    categoria: contratacion-estatal
+    palabra_clave: desequilibrio económico contrato estatal
+    url: desequilibrio-economico
+    autor: garcia
+    servicio: estatal
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'Indemnización por despido sin justa causa: cómo se calcula'
+    categoria: laboral
+    palabra_clave: indemnización por despido
+    url: indemnizacion-por-despido
+    autor: rodriguez
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: ¿Cómo demandar al Estado? Medios de control y plazos
+    categoria: publico
+    palabra_clave: demanda contra el Estado
+    url: demandar-al-estado
+    autor: gloria
+    servicio: publico
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'SAS o Ltda.: qué sociedad le conviene'
+    categoria: comercial
+    palabra_clave: SAS vs Ltda
+    url: sas-o-ltda
+    autor: leidy
+    servicio: empresa
+    etiquetas: []
+    notas: Categoría Comercial, pero enlace al servicio Crear su empresa.
+    estado: pendiente
+  - titulo: Calendario tributario 2027 para empresas
+    categoria: tributario
+    palabra_clave: calendario tributario 2027
+    url: calendario-tributario
+    autor: martinez
+    servicio: tributario
+    etiquetas: []
+    notas: 'Contenido que se actualiza cada año: la URL no lleva el año (plan §2). Use las fechas oficiales del calendario 2027 y márquelas [VERIFICAR] si no puede confirmarlas en una fuente oficial.'
+    estado: pendiente
+  - titulo: 'Ley de desconexión laboral: qué deben hacer las empresas'
+    categoria: laboral
+    palabra_clave: ley de desconexión laboral
+    url: ley-de-desconexion-laboral
+    autor: leidy
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'Liquidación del contrato estatal: plazos y efectos'
+    categoria: contratacion-estatal
+    palabra_clave: liquidación contrato estatal
+    url: liquidacion-contrato-estatal
+    autor: garcia
+    servicio: estatal
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: Cómo registrar una marca ante la SIC
+    categoria: comercial
+    palabra_clave: registrar marca SIC
+    url: registrar-marca-sic
+    autor: gloria
+    servicio: comercial
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'Delitos tributarios en Colombia: cuándo una deuda con la DIAN es penal'
+    categoria: tributario
+    palabra_clave: delitos tributarios
+    url: delitos-tributarios
+    autor: jaramillo
+    servicio: dian
+    etiquetas:
+      - dian
+    notas: ''
+    estado: pendiente
+  - titulo: 'Jornada laboral en Colombia: reducción y horas extra'
+    categoria: laboral
+    palabra_clave: jornada laboral
+    url: jornada-laboral
+    autor: moncayo
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'Tutela, acción popular y acción de grupo: diferencias'
+    categoria: publico
+    palabra_clave: acción popular
+    url: tutela-accion-popular
+    autor: gloria
+    servicio: publico
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: 'Accidente laboral: obligaciones del empleador'
+    categoria: laboral
+    palabra_clave: accidente laboral
+    url: accidente-laboral
+    autor: rodriguez
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: pendiente
+  - titulo: Aspectos legales para hacer negocios internacionales
+    categoria: comercial
+    palabra_clave: negocios internacionales derecho
+    url: negocios-internacionales
+    autor: martinez
+    servicio: comercial
+    etiquetas: []
+    notas: 'Enfoque: contratos internacionales, aduanas y comercio exterior (área de Juan C. Martínez).'
+    estado: pendiente
+  - titulo: 'Liquidación laboral en Colombia: cómo se calcula paso a paso'
+    categoria: laboral
+    palabra_clave: liquidación laboral
+    url: liquidacion-laboral
+    autor: rodriguez
+    servicio: laboral
+    etiquetas: []
+    notas: ''
+    estado: publicado
+  - titulo: 'Requerimiento de la DIAN: qué hacer si recibe uno'
+    categoria: tributario
+    palabra_clave: requerimiento DIAN
+    url: requerimiento-dian
+    autor: martinez
+    servicio: dian
+    etiquetas:
+      - dian
+    notas: ''
+    estado: publicado
+  - titulo: 'Contratos comerciales en Colombia: tipos y cláusulas clave'
+    categoria: comercial
+    palabra_clave: contratos comerciales
+    url: contratos-comerciales
+    autor: garcia
+    servicio: comercial
+    etiquetas: []
+    notas: ''
+    estado: publicado
+  - titulo: ¿Qué es un contrato público o estatal? Tipos y etapas
+    categoria: contratacion-estatal
+    palabra_clave: qué es un contrato público
+    url: que-es-un-contrato-publico
+    autor: garcia
+    servicio: estatal
+    etiquetas: []
+    notas: ''
+    estado: publicado
+  - titulo: 'Proceso disciplinario: qué hacer si le abren uno'
+    categoria: publico
+    palabra_clave: proceso disciplinario
+    url: proceso-disciplinario
+    autor: rodriguez
+    servicio: publico
+    etiquetas: []
+    notas: ''
+    estado: publicado
+  - titulo: Cómo crear una SAS en Colombia paso a paso
+    categoria: emprendimiento
+    palabra_clave: cómo crear una SAS
+    url: como-crear-una-sas
+    autor: leidy
+    servicio: empresa
+    etiquetas: []
+    notas: ''
+    estado: publicado
