@@ -16,7 +16,7 @@ excerpt: Etapas, plazos, excepciones y embargos en el procedimiento de cobro de 
 service: dian
 faq_link: ''
 featured: false
-draft: true
+draft: false
 reviewed: true
 reviewed_by: garcia
 generated_by: claude-agente
