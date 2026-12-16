@@ -18,7 +18,7 @@ faq_link: ''
 featured: false
 draft: false
 reviewed: true
-reviewed_by: garcia
+reviewed_by: martinez
 generated_by: claude-agente
 review_notes: |-
   - Textos de los artículos 814, 817, 818, 823, 826, 828 a 838, 840 y 841 del Estatuto Tributario leídos en secretariasenado.gov.co (actualización del 15 de diciembre de 2026).
