@@ -7,7 +7,7 @@ temas:
     servicio: laboral
     etiquetas: []
     notas: ''
-    estado: propuesto
+    estado: publicado
   - titulo: 'Cobro coactivo de la DIAN: qué es, etapas y plazos'
     categoria: tributario
     palabra_clave: qué es el cobro coactivo
