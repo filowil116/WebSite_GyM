@@ -17,7 +17,7 @@ temas:
     etiquetas:
       - dian
     notas: ''
-    estado: pendiente
+    estado: publicado
   - titulo: ¿Qué es el derecho comercial? Guía para empresarios
     categoria: comercial
     palabra_clave: qué es el derecho comercial
@@ -26,7 +26,7 @@ temas:
     servicio: comercial
     etiquetas: []
     notas: ''
-    estado: propuesto
+    estado: pendiente
   - titulo: 'Desequilibrio económico del contrato estatal: cuándo reclamar'
     categoria: contratacion-estatal
     palabra_clave: desequilibrio económico contrato estatal
