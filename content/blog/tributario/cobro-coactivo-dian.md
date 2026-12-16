@@ -1,23 +1,24 @@
 ---
 title: 'Cobro coactivo de la DIAN: qué es, etapas y plazos'
-meta_title: 'Qué es el Cobro Coactivo de la DIAN y sus Etapas | G&M'
-description: 'Qué es el cobro coactivo de la DIAN, sus etapas, el plazo de 15 días para pagar o proponer excepciones, los embargos y la prescripción de 5 años.'
+meta_title: Qué es el Cobro Coactivo de la DIAN y sus Etapas | G&M
+description: Qué es el cobro coactivo de la DIAN, sus etapas, el plazo de 15 días para pagar o proponer excepciones, los embargos y la prescripción de 5 años.
 category: tributario
 tags:
   - dian
 keyword: qué es el cobro coactivo
-author: martinez
+author: garcia
 published: 2026-12-16
 updated: 2026-12-16
-image: /img/blog/cobro-coactivo-dian.webp
+image: /img/blog/e99bab7b-acfa-48f5-ae76-d962a26d1ccf.webp
 image_alt: 'Portada del artículo: Cobro coactivo de la DIAN: qué es, etapas y plazos'
-summary: 'El cobro coactivo es el procedimiento con el que la DIAN cobra por sí misma, sin acudir a un juez, los impuestos, sanciones e intereses que el contribuyente no pagó. Empieza con un mandamiento de pago; desde su notificación usted tiene 15 días para pagar o proponer excepciones, y la DIAN puede embargar y rematar bienes.'
+summary: El cobro coactivo es el procedimiento con el que la DIAN cobra por sí misma, sin acudir a un juez, los impuestos, sanciones e intereses que el contribuyente no pagó. Empieza con un mandamiento de pago; desde su notificación usted tiene 15 días para pagar o proponer excepciones, y la DIAN puede embargar y rematar bienes.
 excerpt: Etapas, plazos, excepciones y embargos en el procedimiento de cobro de la DIAN.
 service: dian
 faq_link: ''
 featured: false
 draft: true
-reviewed: false
+reviewed: true
+reviewed_by: garcia
 generated_by: claude-agente
 review_notes: |-
   - Textos de los artículos 814, 817, 818, 823, 826, 828 a 838, 840 y 841 del Estatuto Tributario leídos en secretariasenado.gov.co (actualización del 15 de diciembre de 2026).
@@ -28,13 +29,13 @@ review_notes: |-
   - No se citó jurisprudencia. No se incluyó la etapa de cobro persuasivo por no tener una norma del Estatuto que la regule.
 faqs:
   - q: ¿La DIAN puede embargar mi cuenta de nómina o de ahorros?
-    a: 'Sí puede embargar cuentas, pero para personas naturales el artículo 837-1 del Estatuto Tributario protege hasta 25 salarios mínimos mensuales depositados en la cuenta de ahorros más antigua. Para las personas jurídicas no existe ese límite.'
+    a: Sí puede embargar cuentas, pero para personas naturales el artículo 837-1 del Estatuto Tributario protege hasta 25 salarios mínimos mensuales depositados en la cuenta de ahorros más antigua. Para las personas jurídicas no existe ese límite.
   - q: ¿Puedo pedir que la DIAN declare la prescripción aunque no me haya notificado nada?
-    a: 'Sí. El artículo 817 del Estatuto Tributario permite decretar la prescripción de oficio o a petición del deudor. Si pasaron cinco años sin que se interrumpiera el término, puede pedirla por escrito.'
+    a: Sí. El artículo 817 del Estatuto Tributario permite decretar la prescripción de oficio o a petición del deudor. Si pasaron cinco años sin que se interrumpiera el término, puede pedirla por escrito.
   - q: ¿Pagar una parte de la deuda detiene el cobro coactivo?
-    a: 'No. El abono reduce el saldo, pero el procedimiento sigue por lo que falte. Lo que suspende el cobro es un acuerdo de pago aprobado por la DIAN o el pago total de las obligaciones con sus intereses.'
+    a: No. El abono reduce el saldo, pero el procedimiento sigue por lo que falte. Lo que suspende el cobro es un acuerdo de pago aprobado por la DIAN o el pago total de las obligaciones con sus intereses.
   - q: ¿El cobro coactivo puede dirigirse contra los socios de la empresa?
-    a: 'Solo si la ley los hace responsables solidarios de la deuda. En ese caso el mandamiento de pago también se les notifica y pueden alegar, además, que no tienen esa calidad o que el monto está mal calculado.'
+    a: Solo si la ley los hace responsables solidarios de la deuda. En ese caso el mandamiento de pago también se les notifica y pueden alegar, además, que no tienen esa calidad o que el monto está mal calculado.
 ---
 
 Un día llega una comunicación de la DIAN titulada "mandamiento de pago", o el banco le avisa que su cuenta fue embargada. Ambas son señales de un cobro coactivo. Entender cómo funciona define cuánto tiempo tiene para actuar y qué defensas puede usar.
@@ -67,7 +68,7 @@ Ejemplo: una empresa presenta su declaración de IVA a tiempo pero no la paga. E
 
 ### 1. Mandamiento de pago
 
-Es la orden con la que empieza el proceso. La DIAN le exige pagar la deuda y sus intereses (artículo 826). Primero lo cita para notificarlo en persona; si no comparece en 10 días, lo notifica por correo. Un mismo mandamiento puede incluir varias deudas.
+Es la orden con la que empieza el proceso. La DIAN le exige pagar la deuda y sus intereses (artículo 826). Primero lo cita para notificarlo en persona; si no comparece en 10 días, lo notifica por correo. También puede notificarlo electrónicamente, en el correo que usted tenga registrado en el RUT. En ese caso, la notificación se entiende hecha en la fecha en que la DIAN envía el correo. Sin embargo, el plazo para responder empieza a correr 5 días después de que el correo le llega (artículos 565 y 566-1). Un mismo mandamiento puede incluir varias deudas.
 
 ### 2. Embargo preventivo
 
