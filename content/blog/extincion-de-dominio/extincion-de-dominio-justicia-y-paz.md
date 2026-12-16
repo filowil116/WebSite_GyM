@@ -7,15 +7,16 @@ keyword: extinción de dominio justicia y paz
 author: jaramillo
 published: 2026-12-16
 updated: 2026-12-16
-image: /img/blog/extincion-de-dominio-justicia-y-paz.webp
+image: /img/blog/extincion-de-dominio.webp
 image_alt: 'Portada del artículo: Extinción de dominio en Justicia y Paz y en la Ley 1708: diferencias'
 summary: En Justicia y Paz (Ley 975 de 2005, modificada por la Ley 1592 de 2012) la extinción hace parte del proceso penal contra el postulado y el tercero se defiende con un incidente de oposición. En la Ley 1708 de 2014 es un proceso autónomo ante jueces especializados, con control de legalidad y oposición a la demanda.
-excerpt: 'Dos procesos, dos defensas: incidente de oposición en Justicia y Paz, control de legalidad y oposición en la Ley 1708.'
+excerpt: 'Extinción de Dominio: incidente, control legalidad y oposición'
 service: extincion
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: jaramillo
 generated_by: claude-agente
 review_notes: |-
   - Ley 1592 de 2012, arts. 17A, 17B (incl. parágrafo 4) y 17C que adiciona a la Ley 975: leídos en el texto publicado por la Unidad para las Víctimas y en el Gestor Normativo de Función Pública (este último solo vía copia guardada).
