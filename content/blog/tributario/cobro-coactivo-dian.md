@@ -6,7 +6,7 @@ category: tributario
 tags:
   - dian
 keyword: qué es el cobro coactivo
-author: garcia
+author: martinez
 published: 2026-12-16
 updated: 2026-12-16
 image: /img/blog/e99bab7b-acfa-48f5-ae76-d962a26d1ccf.webp
