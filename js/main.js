@@ -147,6 +147,23 @@
     }
   });
 
+  // ---- Parallax en la foto del primer bloque: la imagen avanza más lento que la página ----
+  // Solo mientras el héroe está en pantalla; sin efecto con movimiento reducido.
+  var heroPhoto = document.querySelector('.hero-image > img');
+  if (heroPhoto && !reduceMotion.matches) {
+    var heroBox = heroPhoto.parentElement, parTick = false;
+    var parallax = function () {
+      parTick = false;
+      var r = heroBox.getBoundingClientRect();
+      if (r.bottom <= 0) return;
+      heroPhoto.style.transform = 'translate3d(0,' + (Math.max(0, window.scrollY) * 0.35).toFixed(1) + 'px,0)';
+    };
+    window.addEventListener('scroll', function () {
+      if (!parTick) { parTick = true; window.requestAnimationFrame(parallax); }
+    }, { passive: true });
+    parallax();
+  }
+
   // ---- Barra de acciones en móvil: aparece cuando el héroe sale de la pantalla ----
   var bar = document.querySelector('.action-bar');
   var heroEl = document.querySelector('main .hero');

@@ -142,9 +142,11 @@ ul, ol { padding-left: 1.2rem; }
 /* Héroes con fotografía y capa de color: azul marino, negro cálido o vino según la página */
 .hero-image {
   position: relative; isolation: isolate; color: #fff; background-color: rgb(var(--overlay));
-  min-height: clamp(520px, 70vh, 640px); display: grid; align-items: center;
+  min-height: clamp(520px, 70vh, 640px); display: grid; align-items: center; overflow: hidden;
 }
 .hero-image > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; z-index: -2; }
+/* Parallax (main.js): the photo moves slower than the page while the hero is on screen */
+.js .hero-image > img { will-change: transform; }
 .hero-image::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgb(var(--overlay) / .92) 0%, rgb(var(--overlay) / .72) 100%);
