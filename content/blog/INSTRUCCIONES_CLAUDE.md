@@ -74,8 +74,8 @@ The page itself (author box, contents list, disclaimer, related articles, final 
 - [ ] `draft: true`, `reviewed: false`, `generated_by: claude-agente`, no `reviewed_by`.
 - [ ] `python tools/build_site.py` finishes without "EL SITIO NO SE ACTUALIZÓ".
 
-## Scheduled agent (3 drafts a week)
-A Claude Code scheduled task runs these steps on **Monday, Wednesday and Friday**. It writes **one** draft per run. It never publishes: the author lawyer reads the draft and marketing publishes it from `/admin/`.
+## Scheduled agent (one draft a day)
+A Claude Code scheduled task runs these steps **every day** at 7:13 a.m. (Bogotá). It writes **one** draft per run. It never publishes: the author lawyer reads the draft and marketing publishes it from `/admin/`.
 
 1. **Start from the latest `main`:** `git fetch origin main && git checkout -B claude/borradores-blog origin/main`.
 2. **Pick the topic:** in `content/blog/calendario.yml`, take the **first** topic with `estado: pendiente`, top to bottom. Skip all other states (`propuesto`, `borrador`, `publicado`, `pausado`). If there is none, go to step 8 and report "No hay temas pendientes en el calendario".
@@ -86,7 +86,7 @@ A Claude Code scheduled task runs these steps on **Monday, Wednesday and Friday*
    - Front matter also: `draft: true`, `reviewed: false`, `generated_by: claude-agente`, `review_notes`, `published` and `updated` = today, `image: /img/blog/<url>.webp`, `image_alt: "Portada del artículo: <title>"`.
 6. **Cover:** `pip install -q -r tools/requirements-portadas.txt` (first time), then `python tools/portada.py <category> <url> "<title>"`.
 7. **Calendar:** change that topic's `estado` from `pendiente` to `borrador`.
-8. **Propose topics when the list runs low:** if fewer than 6 topics remain `pendiente`, add up to 3 new topics at the end of `content/blog/calendario.yml` with `estado: propuesto` and every field filled in (`titulo`, `categoria`, `palabra_clave`, `url`, `autor`, `servicio`, `etiquetas`, `notas` with the angle and why it matters to the firm's clients). Follow the keyword rules; no duplicates of articles or topics. Spread them across the firm's areas. Marketing approves a proposal by changing it to `pendiente`.
+8. **Propose topics when the list runs low:** if fewer than 10 topics remain `pendiente`, add up to 5 new topics at the end of `content/blog/calendario.yml` with `estado: propuesto` and every field filled in (`titulo`, `categoria`, `palabra_clave`, `url`, `autor`, `servicio`, `etiquetas`, `notas` with the angle and why it matters to the firm's clients). Follow the keyword rules; no duplicates of articles or topics. Spread them across the firm's areas. Marketing approves a proposal by changing it to `pendiente`.
 9. **Check:** `python tools/build_site.py` must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings that your draft is not reviewed are expected.
 10. **Commit only your files** (the article, the cover, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
 11. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the author lawyer who must read it, the `review_notes`, and any topics you proposed.

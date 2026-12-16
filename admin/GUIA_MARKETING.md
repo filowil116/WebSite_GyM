@@ -53,7 +53,7 @@ Vea el detalle en "GyM_website_blogs.md" §9.
 - **Otros canales:** comparta cada artículo en LinkedIn, Instagram y el perfil de Google, con el enlace al artículo.
 
 ## Artículos escritos con Claude
-Los **lunes, miércoles y viernes**, Claude escribe un artículo con el primer tema **Pendiente** del **Calendario de artículos (Claude)**. Lo escribe como versión final, con una portada de la marca, y lo guarda como **Borrador** en su categoría. Nunca lo publica.
+**Todos los días** (7:13 a. m.), Claude escribe un artículo con el primer tema **Pendiente** del **Calendario de artículos (Claude)**. Lo escribe como versión final, con una portada de la marca, y lo guarda como **Borrador** en su categoría. Nunca lo publica.
 
 **Calendario de artículos (Claude)** (menú del panel):
 - El orden de la lista es el orden en que Claude escribe. Arrastre los temas para cambiarlo.
