@@ -6,7 +6,7 @@
 3. Si no puede entrar, pida a Wilson que lo agregue como colaborador del repositorio.
 
 ## Crear un artículo
-1. En el menú, elija la categoría: **Artículos – Comercial, Contratación Estatal, Tributario, Laboral, Público o Emprendimiento**. La categoría no se puede cambiar después.
+1. En el menú, elija la categoría: **Artículos – Comercial, Contratación Estatal, Tributario, Laboral, Público, Emprendimiento, Penal o Extinción de Dominio**. La categoría no se puede cambiar después.
 2. Pulse **New** y llene el formulario. Cada campo muestra su regla debajo.
 3. **Dirección (URL):** el panel la crea a partir del título. **Antes de guardar por primera vez**, acórtela a la palabra clave, por ejemplo `liquidacion-laboral`. Después de crear el artículo ya no se puede cambiar.
 4. **Contenido:** empiece con un **Título 2**. Nunca use Título 1: el título del artículo ya es el H1. Use párrafos cortos, listas y tablas.

@@ -76,6 +76,8 @@ ICONS = {
     "money": '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h0M18 12h0"/>',
     "phone": '<path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
+    "penal": '<path d="m14 3 7 7M11 6l7 7M12.5 4.5l-4 4 7 7 4-4M10.5 10.5 3 18l3 3 7.5-7.5M3 21h9"/>',
+    "extincion": '<path d="M3 11 12 4l9 7M5 10v10h6"/><rect x="13" y="15" width="8" height="6" rx="1"/><path d="M15 15v-2a2 2 0 0 1 4 0v2"/>',
 }
 def icon(name):
     return f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
@@ -108,7 +110,7 @@ TEAM = {
         areas=["laboral", "publico"], alumni="Universidad Militar Nueva Granada"),
     "jaramillo": dict(name="Wilson Jaramillo", initials="WJ", title="Derecho Penal",
         bio="Abogado, magíster en Derecho Penal y especialista en Derecho Penal, Derecho Procesal Penal y Derechos Humanos. Más de 20 años de experiencia en litigio penal y 10 años en extinción de dominio.",
-        photo=None, alt="", areas=["dian", "tributario"]),
+        photo=None, alt="", areas=["penal", "extincion", "dian"]),
     "leidy": dict(name="Leidy A. Valderrama", initials="LV", title="Comercial, Laboral y Público",
         bio="Abogada con experiencia en derecho comercial, laboral y público.",
         photo="leidy-a-valderrama-abogada-gm-consultores-juridicos.webp",
@@ -149,6 +151,8 @@ SERVICES = {
     "laboral": ("/abogado-laboral/", "Derecho Laboral", "Derecho Laboral"),
     "publico": ("/inicio/abogado-publico/", "Derecho Público y Administrativo", "Derecho Público"),
     "empresa": ("/crear-empresa-colombia/", "Crear su empresa", "Crear su empresa"),
+    "penal": ("/abogado-penal/", "Derecho Penal", "Derecho Penal"),
+    "extincion": ("/abogado-extincion-de-dominio/", "Extinción de Dominio", "Extinción de Dominio"),
 }
 # ---------------------------------------------------------------- blog articles ("GyM_website_blogs.md" §10)
 ARTICLES, _errors, _warnings = B.load_articles(REPO, TEAM, SERVICES, include_drafts=DRAFTS)
@@ -165,7 +169,7 @@ GUIDES_USED = set()
 
 AREA_OPTIONS = ["Derecho Comercial y Societario", "Contratación Estatal", "Derecho Tributario",
                 "Deudas o procesos con la DIAN", "Derecho Laboral", "Derecho Público y Administrativo",
-                "Crear mi empresa", "Otro asunto"]
+                "Crear mi empresa", "Derecho Penal", "Extinción de Dominio", "Otro asunto"]
 
 # ---------------------------------------------------------------- shared blocks
 def menu(active):
@@ -173,8 +177,8 @@ def menu(active):
         cur = ' aria-current="page"' if href == active else ""
         return f'<a href="{href}"{cur}>{text}</a>'
     svc = "".join(
-        f'<li{" class=\"indent\"" if k == "dian" else ""}>{a(SERVICES[k][0], SERVICES[k][1])}</li>'
-        for k in ["comercial", "estatal", "tributario", "dian", "laboral", "publico", "empresa"])
+        f'<li{" class=\"indent\"" if k in ("dian", "extincion") else ""}>{a(SERVICES[k][0], SERVICES[k][1])}</li>'
+        for k in ["comercial", "estatal", "tributario", "dian", "laboral", "publico", "penal", "extincion", "empresa"])
     return f'''<nav id="menu" class="nav" aria-label="Principal">
         <ul class="menu">
           <li>{a("/", "Inicio")}</li>
@@ -214,7 +218,7 @@ def header(active):
 
 def footer(wa_msg, agendar=CONTACT + "#formulario"):
     svc = "".join(f'<li><a href="{SERVICES[k][0]}">{SERVICES[k][1]}</a></li>'
-                  for k in ["comercial", "estatal", "tributario", "laboral", "publico", "empresa"])
+                  for k in ["comercial", "estatal", "tributario", "laboral", "publico", "penal", "extincion", "empresa"])
     return f'''<footer class="site-footer on-dark">
     <div class="container footer-grid">
       <div>
@@ -566,7 +570,8 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 CAT_AREA = {"comercial": "derecho comercial", "contratacion-estatal": "contratación estatal", "tributario": "derecho tributario",
-            "laboral": "derecho laboral", "publico": "derecho público", "emprendimiento": "emprendimiento"}
+            "laboral": "derecho laboral", "publico": "derecho público", "emprendimiento": "emprendimiento",
+            "penal": "derecho penal", "extincion-de-dominio": "extinción de dominio"}
 # §7.3: page -> (H2, categories in order of preference, tag shown first). None = latest from any category.
 BLOG_MODULES = {
     "home": ("Guías legales para empresas: últimos artículos de nuestro blog", None, None),
@@ -577,6 +582,8 @@ BLOG_MODULES = {
     "laboral": ("Qué es un contrato laboral: esta y otras respuestas en nuestro blog", ["laboral"], None),
     "publico": ("Qué es un contrato público: esta y otras respuestas en nuestro blog", ["publico", "contratacion-estatal"], None),
     "empresa": ("Cómo crear una SAS en Colombia: esta y otras respuestas en nuestro blog", ["emprendimiento", "comercial"], None),
+    "penal": ("Derecho penal en Colombia: guías en nuestro blog", ["penal", "extincion-de-dominio"], None),
+    "extincion": ("Extinción de dominio: guías en nuestro blog", ["extincion-de-dominio", "penal"], None),
     "hub": ("Guías legales por área: últimos artículos", None, None),
     "sectores": ("Artículos para su sector", None, None),
     "404": ("Quizá le interese", None, None),
@@ -851,7 +858,7 @@ home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
       <div class="container">
         {section_head("Servicios", "Áreas de práctica", "Asesoría preventiva, acompañamiento y defensa en los asuntos legales que más impactan a su empresa.")}
         <div class="grid grid-3 area-list">{area_cards}</div>
-        <p class="note center">¿Tiene una deuda, un embargo o un proceso con la DIAN? <a href="/abogado-tributario-dian/">Vea cómo le ayudamos</a>.</p>
+        <p class="note center">¿Tiene una deuda, un embargo o un proceso con la DIAN? <a href="/abogado-tributario-dian/">Vea cómo le ayudamos</a>.<br>¿Un proceso penal o de extinción de dominio? Conozca nuestra <a href="/abogado-penal/">defensa penal</a> y en <a href="/abogado-extincion-de-dominio/">extinción de dominio</a>.</p>
       </div>
     </section>
 
@@ -884,6 +891,8 @@ hub_items = [
     ("dian", "Defensa y acuerdos con la DIAN", "Acuerdos de pago, defensa en cobro coactivo y embargos, y acompañamiento en situaciones penales tributarias."),
     ("laboral", "Derecho Laboral", "Contratos, despidos, negociación sindical, seguridad social y litigio laboral para empresas."),
     ("publico", "Derecho Público y Administrativo", "Defensa en procesos disciplinarios y sancionatorios, demandas contra el Estado y acciones constitucionales."),
+    ("penal", "Derecho Penal", "Defensa penal desde la citación de la Fiscalía hasta el juicio, delitos tributarios y económicos, y representación de víctimas."),
+    ("extincion", "Extinción de Dominio", "Defensa de sus bienes y su empresa en procesos de extinción de dominio, medidas cautelares y terceros de buena fe."),
     ("empresa", "Crear su Empresa", "Constituimos su sociedad, la registramos ante la DIAN y la SIC, y preparamos sus contratos y políticas básicas."),
 ]
 hub_cards = "".join(
@@ -896,7 +905,7 @@ hub_body = f'''{hero("Servicios", "Servicios legales en Bogotá para empresas y 
     <section class="section">
       <div class="container">
         {section_head("Áreas de práctica", "Nuestros servicios legales", "Asesoría preventiva, acompañamiento y defensa en los asuntos legales que más impactan a su empresa.")}
-        <div class="grid grid-4">{hub_cards}</div>
+        <div class="grid grid-3">{hub_cards}</div>
       </div>
     </section>
 
@@ -910,7 +919,7 @@ hub_body = f'''{hero("Servicios", "Servicios legales en Bogotá para empresas y 
 {cta_band("¿No sabe qué servicio necesita?", "Cuéntenos su caso y le orientamos en una primera consulta sin costo.", wa_msg="Hola, quiero información sobre los servicios de G&M Consultores Jurídicos.")}
 '''
 pages.append(page(HUB, "Servicios Legales en Bogotá | Abogados G&amp;M Consultores",
-    "Servicios legales para empresas en Bogotá: derecho comercial, tributario, laboral, público y contratación estatal. Primera consulta sin costo.",
+    "Servicios legales en Bogotá: comercial, tributario, laboral, público, penal, extinción de dominio y contratación estatal. Primera consulta sin costo.",
     HUB, hub_body,
     [legal_service_schema(), breadcrumb_schema(trail),
      {"@type": "CollectionPage", "url": DOMAIN + HUB, "name": "Servicios legales en Bogotá", "about": {"@id": ORG_ID},
@@ -1348,6 +1357,99 @@ pages.append(page("/inicio/abogado-publico/", "Abogado en Derecho Administrativo
     [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_pub)],
     "Hola, quiero información sobre Derecho Público y Administrativo."))
 
+# ================================================================ 4.9b PENAL (added Dec 2026)
+# BORRADOR: texts written by Claude Code from Wilson Jaramillo's profile and the firm summary
+# (penal as a supporting area: tax-related criminal defense and extinción de dominio).
+# The lawyer must validate the services, the FAQ answers and the legal references.
+trail = svc_trail("penal")
+faq_pen = [
+    ("¿Qué hago si la Fiscalía me cita?", "No ignore la citación. Revise para qué le citan (entrevista, interrogatorio o audiencia) y hable con un abogado antes de asistir. Usted tiene derecho a guardar silencio, a no declarar contra sí mismo ni contra su cónyuge, compañero permanente o parientes cercanos (artículo 33 de la Constitución), y a estar acompañado por un abogado defensor."),
+    ("¿Cuáles son las etapas del proceso penal en Colombia?", "En el sistema penal acusatorio (Ley 906 de 2004) la Fiscalía primero indaga los hechos. Si encuentra mérito, formula imputación ante un juez de control de garantías y empieza la investigación. Después presenta el escrito de acusación, y el juicio oral ante el juez de conocimiento termina con la sentencia. En cada etapa hay audiencias en las que su defensa puede actuar."),
+    ("¿Una empresa puede tener problemas penales?", "En Colombia la responsabilidad penal es de las personas: responden quienes tomaron o ejecutaron las decisiones, como representantes legales, administradores, revisores fiscales o contadores. La empresa puede sufrir otras consecuencias, como sanciones administrativas, medidas sobre sus bienes o un proceso de extinción de dominio."),
+    ("¿Qué es un preacuerdo con la Fiscalía?", "Es un acuerdo en el que el procesado acepta su responsabilidad a cambio de un beneficio en la pena o en la forma de la imputación. Debe aprobarlo un juez. Antes de aceptarlo, revise con su abogado las pruebas del caso y si de verdad le conviene."),
+]
+pen_body = f'''{hero("Derecho Penal", "Abogado penalista en Bogotá: defensa penal",
+    '<p class="lead">Le defendemos desde la primera citación de la Fiscalía hasta el juicio. Agende <strong>gratis</strong> una primera asesoría para entender su caso y las acciones a seguir, nos contrate o no.</p>',
+    btn("Solicitar información", "#formulario"), trail,
+    aside=free_consult_card(["Defensa penal", "Delitos tributarios y económicos", "Representación de víctimas", "Extinción de dominio"]), rating=G_REVIEWS_URL)}
+{trust_bar(title="Datos de G&amp;M en derecho penal",
+    area="Magíster en Derecho Penal y especialista en Derecho Procesal Penal · Más de 20 años de experiencia en litigio penal · Oficina en Bogotá y cobertura en todo el país")}
+
+    <section class="section section-alt">
+      <div class="container">
+        {section_head("Servicios", "¿En qué asuntos penales podemos apoyarle?")}
+        <div class="grid grid-3 compact-list">
+          <article class="card reveal">{icon("penal")}<h3>Defensa penal</h3><p>Le representamos ante la Fiscalía y los jueces en todas las etapas: indagación, imputación, acusación y juicio.</p></article>
+          <article class="card reveal">{icon("tributario")}<h3>Delitos tributarios y económicos</h3><p>Defensa en denuncias por omisión del agente retenedor, evasión fiscal y otros delitos relacionados con impuestos y negocios.</p></article>
+          <article class="card reveal">{icon("people")}<h3>Representación de víctimas</h3><p>Presentamos su denuncia y le representamos como víctima para que se conozca la verdad y se repare el daño.</p></article>
+          <article class="card reveal">{icon("shield")}<h3>Asesoría preventiva</h3><p>Le orientamos sobre los riesgos penales de las decisiones de su empresa y de sus directivos.</p></article>
+          <a class="card reveal" href="/abogado-extincion-de-dominio/">{icon("extincion")}<h3>Extinción de dominio</h3><p>Defensa de sus bienes y de su empresa en procesos de extinción de dominio.</p><span class="more">Ver Extinción de Dominio →</span></a>
+        </div>
+      </div>
+    </section>
+{team_section(["jaramillo"], "Wilson Jaramillo, su abogado penalista")}
+{service_why("¿Por qué necesita un abogado penalista?", [
+    ("Actúe desde el primer momento", "Una defensa desde la denuncia o la primera citación protege sus derechos y le da más opciones.", "clock"),
+    ("Proteja su patrimonio y su empresa", "Cuidamos que el proceso penal afecte lo menos posible sus bienes, sus cuentas y la operación de su negocio.", "shield"),
+    ("Entienda cada etapa", "Le explicamos con claridad qué puede pasar en cada audiencia y qué decisiones debe tomar.", "doc"),
+    ("Una estrategia para su caso", "Analizamos las pruebas y definimos el mejor camino: preacuerdo, principio de oportunidad o juicio.", "target"),
+], "derecho penal", METHOD_SERVICE, alt=True, eyebrow="Defensa")}
+{faq_section("Preguntas frecuentes sobre derecho penal", faq_pen, draft=True)}
+{(bm := blog_module("penal", alt=True))}
+{form("Derecho Penal", "Hable con un abogado penalista", "Cuéntenos su caso con confianza: la consulta es confidencial. Le contactaremos a la brevedad.", "Solicitar consulta", alt=not bm, preselect="Derecho Penal", related_keys=["extincion", "dian", "tributario"])}
+'''
+pages.append(page("/abogado-penal/", "Abogado Penalista en Bogotá | Defensa Penal | G&amp;M",
+    "Abogados penalistas en Bogotá: defensa ante la Fiscalía y los jueces, delitos tributarios y económicos, y representación de víctimas. Consulta gratis.",
+    "/abogado-penal/", pen_body,
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_pen)],
+    "Hola, quiero información sobre Derecho Penal."))
+
+# ================================================================ 4.9c EXTINCIÓN DE DOMINIO (added Dec 2026)
+# BORRADOR: same as Penal; the lawyer must validate texts and legal references (Ley 1708 de 2014).
+trail = svc_trail("extincion")
+faq_ext = [
+    ("¿Qué es la extinción de dominio?", "Es la declaración de un juez por la que una persona pierde la propiedad de un bien a favor del Estado, sin compensación, cuando el bien proviene de actividades ilícitas o se usó para cometerlas. La regula el Código de Extinción de Dominio (Ley 1708 de 2014)."),
+    ("¿Pueden quitarme un bien si no he sido condenado penalmente?", "Sí. La extinción de dominio es independiente del proceso penal: se dirige contra el bien, no contra la persona, y puede avanzar aunque no haya una condena. Por eso es clave demostrar el origen lícito del bien o la buena fe de quien lo adquirió."),
+    ("¿Qué hago si embargan o secuestran mi bien?", "Revise la decisión de la Fiscalía y busque un abogado de inmediato. Puede pedir al juez de extinción de dominio un control de legalidad de las medidas cautelares, y preparar las pruebas para oponerse en el proceso."),
+    ("¿Qué es un tercero de buena fe exenta de culpa?", "Es quien adquirió un bien actuando con honestidad y con el cuidado debido, sin poder saber que tenía un origen o un uso ilícito. Si lo demuestra en el proceso, el juez puede proteger su derecho sobre el bien."),
+]
+ext_body = f'''{hero("Extinción de Dominio", "Abogado en extinción de dominio en Colombia",
+    '<p class="lead">Defendemos sus bienes y su empresa cuando la Fiscalía inicia un proceso de extinción de dominio. Agende <strong>gratis</strong> una primera asesoría para entender su caso, nos contrate o no.</p>',
+    btn("Solicitar información", "#formulario"), trail,
+    aside=free_consult_card(["Defensa de bienes y empresas", "Embargos, secuestros y suspensión del poder dispositivo", "Terceros de buena fe", "Fase ante la Fiscalía y juicio"]), rating=G_REVIEWS_URL)}
+{trust_bar(title="Datos de G&amp;M en extinción de dominio",
+    area="10 años de experiencia en extinción de dominio · Magíster en Derecho Penal · Oficina en Bogotá y cobertura en todo el país")}
+
+    <section class="section section-alt">
+      <div class="container">
+        {section_head("Servicios", "¿Cómo le ayudamos en un proceso de extinción de dominio?")}
+        <div class="grid grid-3 compact-list">
+          <article class="card reveal">{icon("extincion")}<h3>Defensa en el proceso</h3><p>Le representamos en la fase inicial ante la Fiscalía y en el juicio ante el juez de extinción de dominio.</p></article>
+          <article class="card reveal">{icon("shield")}<h3>Medidas cautelares</h3><p>Pedimos el control de legalidad de embargos, secuestros y suspensión del poder dispositivo sobre sus bienes.</p></article>
+          <article class="card reveal">{icon("people")}<h3>Terceros de buena fe</h3><p>Defendemos a compradores, acreedores y socios que adquirieron un bien de buena fe y sin culpa.</p></article>
+          <article class="card reveal">{icon("comercial")}<h3>Empresas y sociedades</h3><p>Protegemos la operación de su empresa cuando sus bienes, cuentas o acciones quedan vinculados a un proceso.</p></article>
+          <article class="card reveal">{icon("doc")}<h3>Revisión antes de comprar</h3><p>Revisamos la historia de un inmueble o de un negocio antes de comprarlo, para reducir el riesgo.</p></article>
+          <a class="card reveal" href="/abogado-penal/">{icon("penal")}<h3>Derecho penal</h3><p>Defensa penal ante la Fiscalía y los jueces, cuando el caso también tiene un proceso penal.</p><span class="more">Ver Derecho Penal →</span></a>
+        </div>
+      </div>
+    </section>
+{team_section(["jaramillo"], "Wilson Jaramillo, su abogado en extinción de dominio")}
+{service_why("¿Por qué necesita un abogado en extinción de dominio?", [
+    ("Actúe a tiempo", "El proceso tiene etapas y plazos para pedir pruebas y oponerse. Una defensa temprana protege mejor sus bienes.", "clock"),
+    ("Demuestre el origen lícito", "Reunimos y presentamos las pruebas que sustentan la procedencia legal de su patrimonio.", "doc"),
+    ("Recupere el uso de sus bienes", "Buscamos levantar o limitar las medidas cautelares sobre su casa, su empresa o sus cuentas.", "shield"),
+    ("Un proceso distinto al penal", "La extinción de dominio avanza aunque no haya una condena penal: necesita una defensa especializada.", "scale"),
+], "extinción de dominio", METHOD_SERVICE, alt=True, eyebrow="Defensa")}
+{faq_section("Preguntas frecuentes sobre extinción de dominio", faq_ext, draft=True)}
+{(bm := blog_module("extincion", alt=True))}
+{form("Extinción de Dominio", "Hable con un abogado en extinción de dominio", "Cuéntenos su caso con confianza: la consulta es confidencial. Le contactaremos a la brevedad.", "Solicitar consulta", alt=not bm, preselect="Extinción de Dominio", related_keys=["penal", "comercial", "dian"])}
+'''
+pages.append(page("/abogado-extincion-de-dominio/", "Abogado en Extinción de Dominio en Colombia | G&amp;M",
+    "Defendemos sus bienes y su empresa en procesos de extinción de dominio: medidas cautelares, terceros de buena fe y juicio. Primera consulta sin costo.",
+    "/abogado-extincion-de-dominio/", ext_body,
+    [legal_service_schema(), breadcrumb_schema(trail), faq_schema(faq_ext)],
+    "Hola, quiero información sobre Extinción de Dominio."))
+
 # ================================================================ 4.10 EMPRESA
 trail = svc_trail("empresa", "Crear su empresa")
 # BORRADOR (wave 2 §2.6.6): the FAQ answers are new text written by Claude Code and must be validated by a
@@ -1573,7 +1675,8 @@ BLOG_WA = "Hola, leí un artículo del blog de G&M Consultores Jurídicos y quie
 RSS_LINK = '\n  <link rel="alternate" type="application/rss+xml" title="Blog de G&amp;M Consultores Jurídicos" href="/blog/feed.xml">'
 SERVICE_ANCHOR = {"comercial": "abogados comerciales", "estatal": "abogados en contratación estatal", "tributario": "abogados tributarios",
                   "dian": "abogados tributarios", "laboral": "abogados laborales", "publico": "abogados en derecho público",
-                  "empresa": "abogados para crear empresa"}
+                  "empresa": "abogados para crear empresa", "penal": "abogados penalistas",
+                  "extincion": "abogados en extinción de dominio"}
 
 shutil.rmtree(os.path.join(ROOT, "blog"), ignore_errors=True)  # generated folder: rebuilt from content/blog/
 

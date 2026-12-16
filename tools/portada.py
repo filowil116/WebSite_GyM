@@ -21,7 +21,7 @@ import blog as B  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Same background colours as the hero overlays of each area ("GyM_Optimizacion_Visual_v2.md" §4)
 BG = {"comercial": "#223042", "contratacion-estatal": "#223042", "publico": "#223042", "emprendimiento": "#223042",
-      "tributario": "#201d19", "laboral": "#652141"}
+      "tributario": "#201d19", "laboral": "#652141", "penal": "#201d19", "extincion-de-dominio": "#223042"}
 WINE, ICE = "#652141", "#e8eff6"
 
 

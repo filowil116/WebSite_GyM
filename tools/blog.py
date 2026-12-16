@@ -64,6 +64,22 @@ CATEGORIES = {
         intro="Guías para emprendedores: qué tipo de sociedad elegir, cómo constituir su empresa, qué registros necesita y cómo proteger su marca. Si quiere que le acompañemos, conozca nuestro servicio para <a href=\"/crear-empresa-colombia/\">crear empresa en Colombia</a>.",
         services=["empresa"], cta="¿Quiere crear su empresa con respaldo legal?", area="para crear su empresa",
         related=["comercial", "tributario"]),
+    "penal": dict(
+        name="Penal",
+        h1="Derecho penal en Colombia: guías y artículos",
+        title="Artículos de Derecho Penal en Colombia | Blog G&amp;M",
+        desc="Citaciones de la Fiscalía, etapas del proceso penal, preacuerdos y delitos económicos: guías prácticas de derecho penal colombiano, de los abogados de G&amp;M.",
+        intro="Guías sobre el proceso penal colombiano: qué hacer ante una citación de la Fiscalía, cómo avanza un proceso y qué derechos tiene, escritas en lenguaje claro. Si necesita apoyo con un caso concreto, conozca nuestro servicio de <a href=\"/abogado-penal/\">abogado penalista</a>.",
+        services=["penal"], cta="¿Necesita un abogado penalista?", area="penal",
+        related=["extincion-de-dominio"]),
+    "extincion-de-dominio": dict(
+        name="Extinción de Dominio",
+        h1="Extinción de dominio en Colombia: guías y artículos",
+        title="Extinción de Dominio en Colombia: Artículos | Blog G&amp;M",
+        desc="Qué es la extinción de dominio, cómo avanza el proceso, medidas cautelares y terceros de buena fe: guías prácticas para propietarios y empresas en Colombia.",
+        intro="Guías para propietarios y empresas: qué es la extinción de dominio, cómo avanza el proceso, qué hacer ante un embargo o un secuestro y cómo proteger un bien que compró de buena fe. Si necesita apoyo con un caso concreto, conozca nuestro servicio de <a href=\"/abogado-extincion-de-dominio/\">abogado en extinción de dominio</a>.",
+        services=["extincion"], cta="¿Necesita un abogado en extinción de dominio?", area="en extinción de dominio",
+        related=["penal"]),
 }
 
 # §3: commercial searches that belong to the service pages. No article may target them.
@@ -72,6 +88,7 @@ RESERVED_KEYWORDS = [
     "abogado tributario", "abogados tributarios", "abogado tributario dian", "acuerdo de pago dian",
     "abogado cobro coactivo dian", "abogado contratacion estatal", "abogados contratacion estatal",
     "abogado derecho administrativo", "abogado derecho publico", "crear empresa en colombia", "crear empresa colombia",
+    "abogado penal", "abogado penalista", "abogados penalistas", "abogado extincion de dominio", "abogados extincion de dominio",
 ]
 
 REQUIRED = ["title", "meta_title", "description", "keyword", "author", "service", "published", "updated",

@@ -135,6 +135,10 @@ collections:
       value: publico
     - label: Crear su empresa
       value: empresa
+    - label: Derecho Penal
+      value: penal
+    - label: Extinción de Dominio
+      value: extincion
     default: comercial
     hint: La página de servicio a la que enlaza el artículo.
   - name: faq_link
@@ -973,6 +977,310 @@ collections:
     - rich_text
     - raw
     hint: 'Empiece en «Título 2» (H2): el H1 es el título del artículo. Párrafos cortos.'
+- name: penal
+  label: Artículos – Penal
+  label_singular: artículo
+  folder: content/blog/penal
+  create: true
+  extension: md
+  format: yaml-frontmatter
+  slug:
+    template: '{{slug}}'
+    editable:
+    - create
+    pattern:
+    - ^[a-z0-9]+(-[a-z0-9]+)*$
+    - Solo minúsculas sin tildes, números y guiones
+    hint: 'Acórtela a la palabra clave antes de guardar (ejemplo: liquidacion-laboral). No se puede cambiar después de crear el artículo.'
+  summary: '{{title}}'
+  preview_path: blog/penal/{{slug}}/
+  fields:
+  - name: title
+    label: Título (H1)
+    widget: string
+    maxlength: 70
+    hint: La pregunta o el tema del artículo, con la palabra clave al inicio. Máximo 70 caracteres.
+  - name: meta_title
+    label: Título para Google
+    widget: string
+    minlength: 40
+    maxlength: 60
+    hint: 'Entre 50 y 60 caracteres. Termine con «| G&M». Ejemplo: Liquidación Laboral en Colombia: Cómo se Calcula | G&M'
+  - name: description
+    label: Descripción para Google
+    widget: text
+    minlength: 120
+    maxlength: 155
+    hint: Entre 140 y 155 caracteres. Resuma lo que el lector encontrará.
+  - name: category
+    label: Categoría
+    widget: hidden
+    default: penal
+  - name: keyword
+    label: Palabra clave
+    widget: string
+    hint: Una búsqueda informativa (qué es, cómo, cuánto, requisitos, plazos). No puede repetir la de otro artículo ni la de una página de servicio.
+  - name: author
+    label: Autor
+    widget: select
+    options: *id001
+    hint: El abogado que escribe o revisa y firma el artículo.
+  - name: published
+    label: Fecha de publicación
+    widget: datetime
+    type: date
+    default: '{{now}}'
+  - name: updated
+    label: Fecha de actualización
+    widget: datetime
+    type: date
+    default: '{{now}}'
+    hint: Cámbiela cada vez que corrija el contenido (no por un error de tipeo).
+  - name: image
+    label: Imagen de portada
+    widget: image
+    hint: Horizontal, 1200 × 675 px. Se convierte a WebP al subirla. Fotos propias o con licencia; nunca documentos ni rostros de clientes.
+  - name: image_alt
+    label: Texto alternativo de la imagen
+    widget: string
+    maxlength: 125
+    hint: Describa lo que se ve en la imagen.
+  - name: summary
+    label: En resumen
+    widget: text
+    maxlength: 450
+    hint: De 40 a 60 palabras que respondan directamente la pregunta del título. Es el texto que Google suele mostrar.
+  - name: excerpt
+    label: Extracto para las tarjetas
+    widget: string
+    maxlength: 110
+    hint: Una línea corta.
+  - name: service
+    label: Servicio relacionado
+    widget: select
+    options: *id002
+    default: penal
+    hint: La página de servicio a la que enlaza el artículo.
+  - name: faq_link
+    label: Pregunta de la página de servicio a enlazar
+    widget: string
+    required: false
+    hint: 'Opcional. Copie exactamente una pregunta frecuente de la página de servicio: su respuesta terminará con «Lea la guía completa →».'
+  - name: featured
+    label: Artículo destacado
+    widget: boolean
+    default: false
+    required: false
+  - name: draft
+    label: Borrador
+    widget: boolean
+    default: true
+    hint: 'Activado: se guarda pero no aparece en el sitio. Desactívelo para publicar.'
+  - name: reviewed
+    label: Revisado por el abogado autor
+    widget: boolean
+    default: false
+    hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
+  - name: faqs
+    label: Preguntas frecuentes
+    label_singular: pregunta
+    widget: list
+    required: false
+    max: 5
+    summary: '{{fields.q}}'
+    fields:
+    - name: q
+      label: Pregunta
+      widget: string
+    - name: a
+      label: Respuesta
+      widget: text
+  - name: body
+    label: Contenido
+    widget: markdown
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - bulleted-list
+    - numbered-list
+    - quote
+    editor_components:
+    - image
+    - table
+    modes:
+    - rich_text
+    - raw
+    hint: 'Empiece en «Título 2» (H2): el H1 es el título del artículo. Párrafos cortos.'
+- name: extincion_de_dominio
+  label: Artículos – Extinción de Dominio
+  label_singular: artículo
+  folder: content/blog/extincion-de-dominio
+  create: true
+  extension: md
+  format: yaml-frontmatter
+  slug:
+    template: '{{slug}}'
+    editable:
+    - create
+    pattern:
+    - ^[a-z0-9]+(-[a-z0-9]+)*$
+    - Solo minúsculas sin tildes, números y guiones
+    hint: 'Acórtela a la palabra clave antes de guardar (ejemplo: liquidacion-laboral). No se puede cambiar después de crear el artículo.'
+  summary: '{{title}}'
+  preview_path: blog/extincion-de-dominio/{{slug}}/
+  fields:
+  - name: title
+    label: Título (H1)
+    widget: string
+    maxlength: 70
+    hint: La pregunta o el tema del artículo, con la palabra clave al inicio. Máximo 70 caracteres.
+  - name: meta_title
+    label: Título para Google
+    widget: string
+    minlength: 40
+    maxlength: 60
+    hint: 'Entre 50 y 60 caracteres. Termine con «| G&M». Ejemplo: Liquidación Laboral en Colombia: Cómo se Calcula | G&M'
+  - name: description
+    label: Descripción para Google
+    widget: text
+    minlength: 120
+    maxlength: 155
+    hint: Entre 140 y 155 caracteres. Resuma lo que el lector encontrará.
+  - name: category
+    label: Categoría
+    widget: hidden
+    default: extincion-de-dominio
+  - name: keyword
+    label: Palabra clave
+    widget: string
+    hint: Una búsqueda informativa (qué es, cómo, cuánto, requisitos, plazos). No puede repetir la de otro artículo ni la de una página de servicio.
+  - name: author
+    label: Autor
+    widget: select
+    options: *id001
+    hint: El abogado que escribe o revisa y firma el artículo.
+  - name: published
+    label: Fecha de publicación
+    widget: datetime
+    type: date
+    default: '{{now}}'
+  - name: updated
+    label: Fecha de actualización
+    widget: datetime
+    type: date
+    default: '{{now}}'
+    hint: Cámbiela cada vez que corrija el contenido (no por un error de tipeo).
+  - name: image
+    label: Imagen de portada
+    widget: image
+    hint: Horizontal, 1200 × 675 px. Se convierte a WebP al subirla. Fotos propias o con licencia; nunca documentos ni rostros de clientes.
+  - name: image_alt
+    label: Texto alternativo de la imagen
+    widget: string
+    maxlength: 125
+    hint: Describa lo que se ve en la imagen.
+  - name: summary
+    label: En resumen
+    widget: text
+    maxlength: 450
+    hint: De 40 a 60 palabras que respondan directamente la pregunta del título. Es el texto que Google suele mostrar.
+  - name: excerpt
+    label: Extracto para las tarjetas
+    widget: string
+    maxlength: 110
+    hint: Una línea corta.
+  - name: service
+    label: Servicio relacionado
+    widget: select
+    options: *id002
+    default: extincion
+    hint: La página de servicio a la que enlaza el artículo.
+  - name: faq_link
+    label: Pregunta de la página de servicio a enlazar
+    widget: string
+    required: false
+    hint: 'Opcional. Copie exactamente una pregunta frecuente de la página de servicio: su respuesta terminará con «Lea la guía completa →».'
+  - name: featured
+    label: Artículo destacado
+    widget: boolean
+    default: false
+    required: false
+  - name: draft
+    label: Borrador
+    widget: boolean
+    default: true
+    hint: 'Activado: se guarda pero no aparece en el sitio. Desactívelo para publicar.'
+  - name: reviewed
+    label: Revisado por el abogado autor
+    widget: boolean
+    default: false
+    hint: 'Obligatorio para publicar: confirma que el abogado validó el contenido (Ley 1123 de 2007).'
+  - name: reviewed_by
+    label: Revisado por
+    widget: select
+    options: *id001
+    required: false
+    hint: El abogado que verificó cifras, plazos y normas. Obligatorio para publicar un artículo redactado por Claude.
+  - name: generated_by
+    label: Redactado por
+    widget: hidden
+    required: false
+  - name: review_notes
+    label: Notas de Claude para el abogado
+    widget: text
+    required: false
+    hint: 'Solo para la revisión: no aparece en el sitio. Claude anota aquí los datos que conviene confirmar.'
+  - name: faqs
+    label: Preguntas frecuentes
+    label_singular: pregunta
+    widget: list
+    required: false
+    max: 5
+    summary: '{{fields.q}}'
+    fields:
+    - name: q
+      label: Pregunta
+      widget: string
+    - name: a
+      label: Respuesta
+      widget: text
+  - name: body
+    label: Contenido
+    widget: markdown
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - bulleted-list
+    - numbered-list
+    - quote
+    editor_components:
+    - image
+    - table
+    modes:
+    - rich_text
+    - raw
+    hint: 'Empiece en «Título 2» (H2): el H1 es el título del artículo. Párrafos cortos.'
 - name: calendario
   label: Calendario de artículos (Claude)
   label_singular: calendario
@@ -1009,6 +1317,10 @@ collections:
           value: publico
         - label: Emprendimiento
           value: emprendimiento
+        - label: Penal
+          value: penal
+        - label: Extinción de Dominio
+          value: extincion-de-dominio
       - name: palabra_clave
         label: Palabra clave
         widget: string

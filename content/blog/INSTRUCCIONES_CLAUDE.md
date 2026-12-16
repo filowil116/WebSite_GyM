@@ -55,11 +55,11 @@ The blog supports the service pages. It must never compete with them in Google.
 The page itself (author box, contents list, disclaimer, related articles, final call to action) is added by `tools/build_site.py`: do not write it in the body.
 
 ## The file
-- Path: `content/blog/<category>/<slug>.md`. The category is one of `comercial`, `contratacion-estatal`, `tributario`, `laboral`, `publico`, `emprendimiento`.
+- Path: `content/blog/<category>/<slug>.md`. The category is one of `comercial`, `contratacion-estatal`, `tributario`, `laboral`, `publico`, `emprendimiento`, `penal`, `extincion-de-dominio`.
 - Fill in every front-matter field. Use the published articles in `content/blog/` as the model of the format.
 - Valid values:
   - `author`: one of the keys of `TEAM` in `tools/build_site.py`: `garcia`, `martinez`, `gloria`, `jaramillo`, `rodriguez`, `leidy`, `moncayo`.
-  - `service`: one of `comercial`, `estatal`, `tributario`, `dian`, `laboral`, `publico`, `empresa`.
+  - `service`: one of `comercial`, `estatal`, `tributario`, `dian`, `laboral`, `publico`, `empresa`, `penal`, `extincion`.
 - Slug: lowercase, no accents, hyphens, short. Usually the keyword.
 - Lengths: `title` at most 70 characters; `meta_title` 50–60, ending in `| G&M`; `description` 140–155.
 - Ley 1123 de 2007: no promises of results ("garantizamos", "ganamos siempre"), no comparisons with other firms, no client names or identifiable cases.
