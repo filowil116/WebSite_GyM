@@ -375,7 +375,7 @@ def sector_carousel(label="Experiencia en sectores clave"):
         for i, (k, h, _) in enumerate(SECTORS))
     return f'''<div class="trust-sectors">
           <h2 class="mini-h2">{label}</h2>
-          <div class="carousel sector-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Sectores en los que tenemos experiencia">
+          <div class="carousel sector-carousel" data-autoplay="4000" data-progress role="region" aria-roledescription="carrusel" aria-label="Sectores en los que tenemos experiencia">
             <div class="carousel-track" tabindex="0">{slides}
             </div>
           </div>
@@ -445,7 +445,7 @@ WHY_HOME = [
 ]
 
 def why_method(reasons, method, why_label, method_title="", why_hl="h4", label_tag="h3"):
-    """Wave 3: the "Por qué G&M" carousel (autoplay 4 s, same behavior as the sectors), centered,
+    """Wave 3: the "Por qué G&M" carousel (autoplay 3.5 s, no progress line; same behavior as the sectors), centered,
     with the method below as the usual horizontal timeline (vertical under 900 px). Every reason stays in the HTML."""
     n = len(reasons)
     slides = "".join(f'''
@@ -454,7 +454,7 @@ def why_method(reasons, method, why_label, method_title="", why_hl="h4", label_t
     mtitle = f'<h3 class="sub-head reveal">{method_title}</h3>' if method_title else ""
     return f'''<div class="why-col reveal">
           <{label_tag} class="mini-h2">{why_label}</{label_tag}>
-          <div class="carousel why-carousel" data-autoplay="4000" role="region" aria-roledescription="carrusel" aria-label="Por qué elegir a G&amp;M">
+          <div class="carousel why-carousel" data-autoplay="3500" role="region" aria-roledescription="carrusel" aria-label="Por qué elegir a G&amp;M">
             <div class="carousel-track" tabindex="0">{slides}
             </div>
           </div>

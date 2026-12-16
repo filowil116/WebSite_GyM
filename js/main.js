@@ -118,13 +118,17 @@
 
     if (auto) {
       var hover = false, focused = false, timer = null;
-      // Ola 3: línea fina que se llena durante el tiempo de cada diapositiva; vuelve a cero en pausa
-      var bar = document.createElement('span');
-      bar.className = 'carousel-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      car.appendChild(bar);
-      car.style.setProperty('--auto', auto + 'ms');
-      var restartBar = function () { car.classList.remove('running'); void bar.offsetWidth; car.classList.add('running'); };
+      // Ola 3: línea fina que se llena durante el tiempo de cada diapositiva; vuelve a cero en pausa.
+      // Solo en los carruseles con data-progress (sectores); "Por qué G&M" no la lleva.
+      var bar = null;
+      if (car.hasAttribute('data-progress')) {
+        bar = document.createElement('span');
+        bar.className = 'carousel-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        car.appendChild(bar);
+        car.style.setProperty('--auto', auto + 'ms');
+      }
+      var restartBar = function () { if (!bar) return; car.classList.remove('running'); void bar.offsetWidth; car.classList.add('running'); };
       var sync = function () {
         clearInterval(timer);
         timer = null;
