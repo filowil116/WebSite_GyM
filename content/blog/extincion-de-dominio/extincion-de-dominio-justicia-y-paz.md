@@ -1,5 +1,5 @@
 ---
-title: 'Extinción de dominio en Justicia y Paz y en la Ley 1708: diferencias'
+title: 'Extinción de Dominio: En Justicia y Paz y; ley Ordinaria de Extinción'
 meta_title: 'Extinción de Dominio: Justicia y Paz vs. Ley 1708 | G&M'
 description: 'Diferencias entre la extinción de dominio de Justicia y Paz y la de la Ley 1708 de 2014: quién decide, qué bienes cubre y cómo defender un bien.'
 category: extincion-de-dominio
