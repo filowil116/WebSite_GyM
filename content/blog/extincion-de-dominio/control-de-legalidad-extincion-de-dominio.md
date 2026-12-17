@@ -1,7 +1,7 @@
 ---
 title: 'Control de legalidad en extinción de dominio: cómo defender su bien'
-meta_title: 'Control de Legalidad en Extinción de Dominio | G&M'
-description: 'Cómo pedir el control de legalidad de un embargo con fines de extinción de dominio, oponerse a la demanda y probar la buena fe como tercero (Ley 1708).'
+meta_title: Control de Legalidad en Extinción de Dominio | G&M
+description: Cómo pedir el control de legalidad de un embargo con fines de extinción de dominio, oponerse a la demanda y probar la buena fe como tercero (Ley 1708).
 category: extincion-de-dominio
 keyword: control de legalidad extinción de dominio
 author: jaramillo
@@ -14,8 +14,9 @@ excerpt: 'Control de legalidad y oposición a la demanda: las dos defensas del t
 service: extincion
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: jaramillo
 generated_by: claude-agente
 review_notes: |-
   - Ley 1708 de 2014, arts. 111, 112, 113, 117, 133, 140, 142, 143 y 153 (texto original vigente) y arts. 13, 87, 88, 89, 116, 137, 141 y 152 (modificados por la Ley 1849 de 2017): leídos en la compilación del normograma de Cancillería (htm y PDF por partes).
