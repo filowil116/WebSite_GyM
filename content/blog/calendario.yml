@@ -26,7 +26,7 @@ temas:
   servicio: comercial
   etiquetas: []
   notas: ''
-  estado: pendiente
+  estado: borrador
 - titulo: ¿Qué es la extinción de dominio? Guía para propietarios
   categoria: extincion-de-dominio
   palabra_clave: qué es la extinción de dominio
@@ -34,7 +34,8 @@ temas:
   autor: jaramillo
   servicio: extincion
   etiquetas: []
-  notas: Explicar qué es, sobre qué bienes procede (causales del Código de Extinción de Dominio, Ley 1708 de 2014) y por qué es independiente del proceso penal. Para propietarios y empresarios que reciben una notificación.
+  notas: Explicar qué es, sobre qué bienes procede (causales del Código de Extinción de Dominio, Ley 1708 de 2014) y por qué es independiente del proceso penal. Para propietarios y empresarios que reciben
+    una notificación.
   estado: pendiente
 - titulo: 'Desequilibrio económico del contrato estatal: cuándo reclamar'
   categoria: contratacion-estatal
@@ -52,7 +53,8 @@ temas:
   autor: jaramillo
   servicio: penal
   etiquetas: []
-  notas: 'Qué tipos de citación existen (entrevista, interrogatorio, audiencia), qué derechos tiene (artículo 33 de la Constitución, abogado defensor) y qué hacer antes de asistir. Lector: empresario o directivo que recibe una citación.'
+  notas: 'Qué tipos de citación existen (entrevista, interrogatorio, audiencia), qué derechos tiene (artículo 33 de la Constitución, abogado defensor) y qué hacer antes de asistir. Lector: empresario o
+    directivo que recibe una citación.'
   estado: pendiente
 - titulo: 'Indemnización por despido sin justa causa: cómo se calcula'
   categoria: laboral
