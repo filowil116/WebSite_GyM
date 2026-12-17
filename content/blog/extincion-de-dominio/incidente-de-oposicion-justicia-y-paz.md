@@ -1,7 +1,7 @@
 ---
 title: 'Incidente de oposición en Justicia y Paz: cómo defender su bien'
-meta_title: 'Incidente de Oposición de Terceros en Justicia y Paz | G&M'
-description: 'Cómo funciona el incidente de oposición de terceros en Justicia y Paz, qué prueba la buena fe exenta de culpa y qué errores pueden costarle el bien.'
+meta_title: Incidente de Oposición de Terceros en Justicia y Paz | G&M
+description: Cómo funciona el incidente de oposición de terceros en Justicia y Paz, qué prueba la buena fe exenta de culpa y qué errores pueden costarle el bien.
 category: extincion-de-dominio
 keyword: incidente de oposición de terceros justicia y paz
 author: jaramillo
@@ -10,12 +10,13 @@ updated: 2026-12-17
 image: /img/blog/incidente-de-oposicion-justicia-y-paz.webp
 image_alt: 'Portada del artículo: Incidente de oposición en Justicia y Paz: cómo defender su bien'
 summary: El tercero que tenga derechos sobre un bien embargado en Justicia y Paz puede pedir el levantamiento de la medida con el incidente de oposición del artículo 17C de la Ley 975 de 2005. Debe hacerlo antes de la audiencia concentrada de cargos y probar buena fe exenta de culpa, una carga que recae solo sobre él.
-excerpt: 'Plazo, pruebas y errores frecuentes del tercero que defiende un bien cautelado en Justicia y Paz.'
+excerpt: Plazo, pruebas y errores frecuentes del tercero que defiende un bien cautelado en Justicia y Paz.
 service: extincion
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: jaramillo
 generated_by: claude-agente
 review_notes: |-
   - Art. 17C Ley 975 (adicionado por el art. 17 de la Ley 1592 de 2012): leído en el Gestor Normativo de Función Pública (norma_pdf.php?i=50829) y en el PDF de la Ley 1592 publicado por la Unidad para las Víctimas. Las citas textuales salen de ahí.
