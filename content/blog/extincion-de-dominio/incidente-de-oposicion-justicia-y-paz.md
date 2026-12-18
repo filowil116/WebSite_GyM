@@ -7,7 +7,7 @@ keyword: incidente de oposición de terceros justicia y paz
 author: jaramillo
 published: 2026-12-17
 updated: 2026-12-17
-image: /img/blog/incidente-de-oposicion-justicia-y-paz.webp
+image: /img/blog/justicia-y-paz-defiende-tu-patrimonio.webp
 image_alt: 'Portada del artículo: Incidente de oposición en Justicia y Paz: cómo defender su bien'
 summary: La Ley 975 de 2005 procura la desmovilización de grupos armados al margen de la ley en Colombia, garantiza derechos de víctimas, sin afectar a quienes adquieren bienes de buena fe exenta de culpa. Contra las medidas cautelares decretadas por el magistrado con función de garantías, opera el Incidente de Oposición antes de audiencia concentrada de cargos. Si el postulado fallece antes, puede interponerse antes del fallo.
 excerpt: Plazo, pruebas y errores frecuentes del tercero que defiende un bien cautelado en Justicia y Paz.
