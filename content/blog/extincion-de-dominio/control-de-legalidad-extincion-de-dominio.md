@@ -9,7 +9,7 @@ published: 2026-12-17
 updated: 2026-12-17
 image: /img/blog/control-de-legalidad-extincion-de-dominio.webp
 image_alt: 'Portada del artículo: Control de legalidad en extinción de dominio: cómo defender su bien'
-summary: En la Ley 1708 de 2014 el tercero de buena fe tiene dos defensas. El control de legalidad ataca la medida cautelar que decretó la Fiscalía, solo por las cuatro causales del artículo 112. La oposición a la demanda, dentro de los diez días siguientes a la notificación del auto admisorio, discute si procede la extinción.
+summary: En la Ley 1708 de 2014 el tercero de Buena fe exento de culpa tiene dos defensas. El control de legalidad ataca la medida cautelar que decretó la Fiscalía, solo por las cuatro causales del artículo 112. La oposición a la demanda, dentro de los diez días del traslado del Art. 141 de la misma ley, donde se presentará los reparos a la demanda y las pruebas que se pretenden hacer valer, se discute sobre la procedencia de la extinción.
 excerpt: 'Control de legalidad y oposición a la demanda: las dos defensas del tercero de buena fe en la Ley 1708.'
 service: extincion
 faq_link: ''
@@ -48,7 +48,7 @@ Si no sabe si su bien está en este proceso o en el de Justicia y Paz, empiece p
 
 ## ¿Quién puede defender un bien en el proceso de la Ley 1708?
 
-El *afectado*: la persona que afirma ser titular de algún derecho sobre el bien y tiene legitimación para acudir al proceso (artículo 1). No tiene que ser el dueño inscrito. Puede ser el comprador con promesa de compraventa, el acreedor hipotecario o el arrendador de un vehículo.
+El _afectado_: la persona que afirma ser titular de algún derecho sobre el bien y tiene legitimación para acudir al proceso (artículo 1). No tiene que ser el dueño inscrito. Puede ser el comprador con promesa de compraventa, el acreedor hipotecario o el arrendador de un vehículo.
 
 La ley protege al tercero de buena fe en tres normas:
 
@@ -56,13 +56,13 @@ La ley protege al tercero de buena fe en tres normas:
 2. **Artículo 7:** se presume la buena fe en la adquisición y destinación de los bienes, siempre que el titular haya actuado con diligencia y prudencia.
 3. **Artículo 22:** aunque los negocios sobre bienes de origen ilícito son nulos desde el inicio, esa nulidad no perjudica a los terceros de buena fe exenta de culpa.
 
-*Buena fe exenta de culpa* es más que creer que el negocio era legal. Es haber hecho lo que una persona prudente haría para verificarlo: revisar la tradición del inmueble, el origen del dinero del vendedor, el uso que se le daría al bien. Esa diligencia es lo que tendrá que probar.
+_Buena fe exenta de culpa_ es más que creer que el negocio era legal. Es haber hecho lo que una persona prudente haría para verificarlo: revisar la tradición del inmueble, el origen del dinero del vendedor, el uso que se le daría al bien. Esa diligencia es lo que tendrá que probar.
 
 ## ¿Qué es el control de legalidad de las medidas cautelares?
 
 En este proceso es la Fiscalía, no un juez, quien decreta las medidas cautelares, mediante una providencia independiente y motivada (artículo 87). Las medidas son la suspensión del poder dispositivo, que impide vender o gravar el bien, y el embargo, el secuestro y la toma de posesión de bienes y empresas (artículo 88). El bien pasa a ser administrado por la Sociedad de Activos Especiales (SAE).
 
-La Fiscalía puede decretarlas incluso antes de presentar la demanda, si hay urgencia o motivos fundados. En ese caso no pueden extenderse por más de seis meses, plazo en el que debe decidir si archiva o presenta la demanda (artículo 89).
+La Fiscalía puede decretarlas incluso antes de presentar la demanda, si hay urgencia o motivos fundados. En ese caso no pueden extenderse por más de seis meses, plazo en el que debe decidir si archiva o presenta la demanda (artículo 89). Lo cual se procede a sollicitar un control de legalidad para logarar el levantamiento de las medidades de cautela, invocando una cauasal imnominda, por cuanto no se encuentra relacionada en las causales del art 112 de la ley 1708 de 2014.
 
 Contra esa decisión no proceden los recursos de reposición ni de apelación (artículo 111). La única vía es pedirle al juez especializado en extinción de dominio que revise su legalidad. El juez solo puede declarar ilegal la medida en cuatro casos (artículo 112):
 
