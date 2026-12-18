@@ -1,6 +1,6 @@
 ---
-title: 'Incidente de oposición en Justicia y Paz: cómo defender su bien'
-meta_title: Incidente de Oposición de Terceros en Justicia y Paz | G&M
+title: 'Incidente de oposición en Justicia y Paz: cómo defender tu Patrimonio'
+meta_title: Incidente de Oposición en Justicia y Paz | G&M
 description: Cómo funciona el incidente de oposición de terceros en Justicia y Paz, qué prueba la buena fe exenta de culpa y qué errores pueden costarle el bien.
 category: extincion-de-dominio
 keyword: incidente de oposición de terceros justicia y paz
@@ -9,7 +9,7 @@ published: 2026-12-17
 updated: 2026-12-17
 image: /img/blog/incidente-de-oposicion-justicia-y-paz.webp
 image_alt: 'Portada del artículo: Incidente de oposición en Justicia y Paz: cómo defender su bien'
-summary: El tercero que tenga derechos sobre un bien embargado en Justicia y Paz puede pedir el levantamiento de la medida con el incidente de oposición del artículo 17C de la Ley 975 de 2005. Debe hacerlo antes de la audiencia concentrada de cargos y probar buena fe exenta de culpa, una carga que recae solo sobre él.
+summary: La Ley 975 de 2005 procura la desmovilización de grupos armados al margen de la ley en Colombia, garantiza derechos de víctimas, sin afectar a quienes adquieren bienes de buena fe exenta de culpa. Contra las medidas cautelares decretadas por el magistrado con función de garantías, opera el Incidente de Oposición antes de audiencia concentrada de cargos. Si el postulado fallece antes, puede interponerse antes del fallo.
 excerpt: Plazo, pruebas y errores frecuentes del tercero que defiende un bien cautelado en Justicia y Paz.
 service: extincion
 faq_link: ''
@@ -41,11 +41,11 @@ tags:
   - tercero de buena fe
 ---
 
-Usted compró una finca, un lote o un apartamento con escritura y registro, y años después aparece embargado en un proceso de Justicia y Paz porque un postulado lo señaló como bien del grupo armado. La ley le da una sola vía para pedir que se levante la medida antes de la sentencia: el incidente de oposición de terceros. Tiene un plazo estricto y una carga de prueba alta.
+Usted compró una finca, un lote o un apartamento con escritura y registro, y años después le notifican una  cautela sobre el bien, dentro del proceso  de Justicia y Paz, sea porque un postulado lo señaló como bien del grupo armado, o porque se contaminó en algún momento por haber estado a nombre de un familiar o testaferro del procesado,  se tiene un plazo para interponer el incidente de oposción, mecanimso que tiene los afectados, terceros de buena fe exento de culpa para  lograr que el bien sea ecxcluidó de la extinción del derecho de dominio, siempre que demustre que realize una serie de actos previos, concomietanntes y posteripres, con el propósito de verificar quien era el vendedor y las paersonas que aparecen en la cadena de tradentes ha de estar debidamente documentado, la carga de la prueba le correspponde al afectado.
 
 ## ¿Por qué un tercero termina afectado en Justicia y Paz?
 
-La Ley 975 de 2005 creó un proceso penal especial para los desmovilizados de grupos armados ilegales, llamados *postulados*. Con la reforma de la Ley 1592 de 2012, el proceso incluye la extinción de dominio de los bienes que el grupo debe entregar para reparar a las víctimas. Si necesita la comparación con el proceso ordinario, la explicamos en [extinción de dominio en Justicia y Paz y en la Ley 1708](/blog/extincion-de-dominio/extincion-de-dominio-justicia-y-paz/).
+La Ley 975 de 2005 creó un proceso penal especial para los desmovilizados de grupos armados ilegales, llamados _postulados_. Con la reforma de la Ley 1592 de 2012, el proceso incluye la extinción de dominio de los bienes que el grupo debe entregar para reparar a las víctimas. Si necesita la comparación con el proceso ordinario, la explicamos en [extinción de dominio en Justicia y Paz y en la Ley 1708](/blog/extincion-de-dominio/extincion-de-dominio-justicia-y-paz/).
 
 Según el artículo 17A de la Ley 975, pueden cautelarse los bienes entregados, ofrecidos o denunciados por los postulados y los que identifique la Fiscalía. Muchos de esos bienes pasaron por varias manos antes de que el proceso empezara. El actual propietario puede no tener relación alguna con el grupo armado y, aun así, quedar afectado. La medida cubre además los derechos reales principales y accesorios, como una hipoteca, y los frutos del bien (parágrafo 2 del mismo artículo).
 
