@@ -122,7 +122,7 @@ TEAM = {
         bio="Abogada especialista en derecho procesal, con experiencia en derecho laboral y función pública.",
         photo=None, alt="", areas=["laboral", "publico"]),
 }
-TEAM_ORDER = ["garcia", "martinez", "gloria", "jaramillo", "rodriguez", "leidy", "moncayo"]
+TEAM_ORDER = ["garcia", "martinez", "gloria", "rodriguez", "jaramillo", "leidy", "moncayo"]
 # Anchor on /equipo/ and one-line credential for the carousel cards (taken from each bio; no new claims)
 TEAM_EXTRA = {
     "garcia": ("wilson-e-garcia", "Magíster en Derecho del Estado"),
