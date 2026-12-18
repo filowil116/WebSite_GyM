@@ -7,7 +7,7 @@ keyword: control de legalidad extinción de dominio
 author: jaramillo
 published: 2026-12-17
 updated: 2026-12-17
-image: /img/blog/control-de-legalidad-extincion-de-dominio.webp
+image: /img/blog/ley-1708-de-2014.webp
 image_alt: 'Portada del artículo: Control de legalidad en extinción de dominio: cómo defender su bien'
 summary: En la Ley 1708 de 2014 el tercero de Buena fe exento de culpa tiene dos defensas. El control de legalidad ataca la medida cautelar que decretó la Fiscalía, solo por las cuatro causales del artículo 112. La oposición a la demanda, dentro de los diez días del traslado del Art. 141 de la misma ley, donde se presentará los reparos a la demanda y las pruebas que se pretenden hacer valer, se discute sobre la procedencia de la extinción.
 excerpt: 'Control de legalidad y oposición a la demanda: las dos defensas del tercero de buena fe en la Ley 1708.'
