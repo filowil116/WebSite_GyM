@@ -1,21 +1,22 @@
 ---
 title: ¿Qué es el derecho comercial? Guía para empresarios
-meta_title: '¿Qué es el Derecho Comercial? Guía para Empresarios | G&M'
+meta_title: ¿Qué es el Derecho Comercial? Guía para Empresarios | G&M
 description: Qué es el derecho comercial en Colombia, quién es comerciante, qué actos son mercantiles y qué obligaciones le impone a su empresa el Código de Comercio.
 category: comercial
 keyword: qué es el derecho comercial
 author: garcia
 published: 2026-12-17
 updated: 2026-12-17
-image: /img/blog/que-es-el-derecho-comercial.webp
+image: /img/blog/img_2948.webp
 image_alt: 'Portada del artículo: ¿Qué es el derecho comercial? Guía para empresarios'
 summary: El derecho comercial es la rama del derecho privado que regula a los comerciantes, los actos mercantiles y las empresas. En Colombia su base es el Código de Comercio. Define quién es comerciante, qué obligaciones tiene, como el registro mercantil y la contabilidad, y cómo se forman y cumplen los negocios entre empresas.
 excerpt: Quién es comerciante, qué actos son mercantiles y qué le exige la ley a su empresa.
 service: comercial
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: leidy
 generated_by: claude-agente
 review_notes: |-
   - Todas las citas del Código de Comercio (Decreto 410 de 1971), artículos 1, 2, 3, 4, 7, 10, 11, 13, 19, 20, 21, 22, 23, 25, 26, 33, 100, 515, 822, 824 y 871, se leyeron hoy en secretariasenado.gov.co. Las citas textuales salen de ahí.
