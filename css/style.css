@@ -151,6 +151,20 @@ ul, ol { padding-left: 1.2rem; }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgb(var(--overlay) / .92) 0%, rgb(var(--overlay) / .72) 100%);
 }
+/* Third section with a background photo, colour overlay and parallax (main.js). White cards stay as they are. */
+.section-photo { position: relative; isolation: isolate; overflow: hidden; background-color: rgb(var(--overlay)); color: #fff; }
+.section-photo > .section-bg {
+  position: absolute; left: 0; top: -120px; width: 100%; height: calc(100% + 240px); max-width: none;
+  object-fit: cover; z-index: -2;
+}
+.js .section-photo > .section-bg { will-change: transform; }
+.section-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(var(--overlay) / var(--shade, .84)); }
+.section-photo h2, .section-photo .eyebrow { color: #fff; }
+.section-photo .section-head p, .section-photo .split > div > p { color: rgba(255, 255, 255, .9); }
+.section-photo .section-head h2::after { background: rgba(255, 255, 255, .75); }
+.section-photo .badge { background: #fff; color: var(--color-wine); }
+.section-photo .checklist li::before { border-color: #fff; }
+.section-photo .risk-list li::before { background: #fff; }
 .overlay-navy  { --overlay: 34 48 66; }
 .overlay-black { --overlay: 32 29 25; }
 .overlay-wine  { --overlay: 101 33 65; }
