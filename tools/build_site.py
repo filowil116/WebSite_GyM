@@ -727,6 +727,8 @@ HERO_IMAGES = {
     "dian": ("hero-dian", "wine", "50% 50%"),
     "laboral": ("hero-derecho-laboral", "wine", "50% 50%"),
     "publico": ("hero-derecho-publico", "navy", "50% 45%"),
+    "penal": ("hero-derecho-penal", "navy", "50% 50%"),
+    "extincion": ("hero-extincion-de-dominio", "navy", "50% 50%"),
 }
 
 def hero_img(key):
@@ -1373,7 +1375,7 @@ faq_pen = [
 pen_body = f'''{hero("Derecho Penal", "Abogado penalista en Bogotá: defensa penal",
     '<p class="lead">Le defendemos desde la primera citación de la Fiscalía hasta el juicio. Agende <strong>gratis</strong> una primera asesoría para entender su caso y las acciones a seguir, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Defensa penal", "Delitos tributarios y económicos", "Representación de víctimas", "Extinción de dominio"]), rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Defensa penal", "Delitos tributarios y económicos", "Representación de víctimas", "Extinción de dominio"]), image="penal", rating=G_REVIEWS_URL)}
 {trust_bar(title="Datos de G&amp;M en derecho penal",
     area="Magíster en Derecho Penal y especialista en Derecho Procesal Penal · Más de 20 años de experiencia en litigio penal · Oficina en Bogotá y cobertura en todo el país")}
 
@@ -1418,7 +1420,7 @@ faq_ext = [
 ext_body = f'''{hero("Extinción de Dominio", "Abogado en extinción de dominio en Colombia",
     '<p class="lead">Defendemos sus bienes y su empresa cuando la Fiscalía inicia un proceso de extinción de dominio. Agende <strong>gratis</strong> una primera asesoría para entender su caso, nos contrate o no.</p>',
     btn("Solicitar información", "#formulario"), trail,
-    aside=free_consult_card(["Defensa de bienes y empresas", "Embargos, secuestros y suspensión del poder dispositivo", "Terceros de buena fe", "Fase ante la Fiscalía y juicio"]), rating=G_REVIEWS_URL)}
+    aside=free_consult_card(["Defensa de bienes y empresas", "Embargos, secuestros y suspensión del poder dispositivo", "Terceros de buena fe", "Fase ante la Fiscalía y juicio"]), image="extincion", rating=G_REVIEWS_URL)}
 {trust_bar(title="Datos de G&amp;M en extinción de dominio",
     area="10 años de experiencia en extinción de dominio · Magíster en Derecho Penal · Oficina en Bogotá y cobertura en todo el país")}
 
