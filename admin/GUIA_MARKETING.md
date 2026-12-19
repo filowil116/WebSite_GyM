@@ -53,10 +53,25 @@ Vea el detalle en "GyM_website_blogs.md" §9.
 - **Otros canales:** comparta cada artículo en LinkedIn, Instagram y el perfil de Google, con el enlace al artículo.
 
 ## Artículos escritos con Claude
-**Todos los días** (7:13 a. m.), Claude escribe un artículo con el primer tema **Pendiente** del **Calendario de artículos (Claude)**. Lo escribe como versión final, con una portada de la marca, y lo guarda como **Borrador** en su categoría. Nunca lo publica.
+**Todos los días** (7:13 a. m.), Claude escribe un artículo como versión final, con una portada de la marca, y lo guarda como **Borrador** en su categoría. Nunca lo publica.
+
+**Qué escribe cada día:**
+| Día | Especialidad | Fuente |
+|---|---|---|
+| Lunes | Laboral | Boletines de la Corte Suprema (Sala Laboral) y de la Corte Constitucional |
+| Martes | Tributario | Boletín del Consejo de Estado (Sección Cuarta) |
+| Miércoles | Comercial | Boletines de la Corte Suprema (Sala Civil) |
+| Jueves | Contratación Estatal | Boletín del Consejo de Estado (Sección Tercera) |
+| Viernes | Penal | Boletines de la Corte Suprema (Sala Penal) |
+| Sábado | Público | Consejo de Estado y Corte Constitucional |
+| Domingo | Guía práctica | El primer tema **Pendiente** del calendario |
+
+De lunes a sábado Claude elige una decisión reciente e importante para las empresas y explica qué decidió la corte y qué cambia para el cliente. Extinción de dominio está en pausa.
+
+**¿Vio una noticia en Ámbito Jurídico u otro medio?** Agregue un tema **Pendiente** en el calendario con la categoría de la especialidad y pegue el enlace de la noticia en **indicaciones para Claude**. Claude lo escribe el próximo día de esa especialidad, con base en la decisión o la norma oficial (Ámbito Jurídico no permite la lectura automática, por eso el enlace es solo la pista).
 
 **Calendario de artículos (Claude)** (menú del panel):
-- El orden de la lista es el orden en que Claude escribe. Arrastre los temas para cambiarlo.
+- El orden de la lista es el orden en que Claude escribe las guías. Arrastre los temas para cambiarlo.
 - **Agregar un tema:** título, categoría, palabra clave, dirección (URL), autor, servicio y, si quiere, indicaciones para Claude. Estado **Pendiente**.
 - **Propuesto:** un tema que sugirió Claude porque quedaban pocos. Cámbielo a **Pendiente** para aprobarlo, o bórrelo.
 - **Pausado:** Claude lo salta. **Borrador:** Claude ya lo escribió. **Publicado:** cámbielo usted cuando lo publique.

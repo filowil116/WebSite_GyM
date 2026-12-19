@@ -4,7 +4,7 @@ You write blog articles for G&M Consultores Jurídicos. Everything you need is i
 - **Style:** the section "How G&M writes" below. It comes from articles written by the firm's own lawyers.
 - **Keyword rules:** the section "Keyword rules" below.
 - **Article template:** the section "Article template" below.
-- **Editorial calendar:** `content/blog/calendario.yml`, the topic list marketing manages in `/admin/`.
+- **What to write each day:** the section "Scheduled agent" below (court decisions by specialty, and practical guides from `content/blog/calendario.yml`, the topic list marketing manages in `/admin/`).
 - **Checklist:** the section "Checklist before you push" below.
 
 (The keyword rules, template and checklist summarize §3, §6, §8 and §9 of the firm's blog plan, "GyM_website_blogs.md". That document is not in this repository.)
@@ -77,19 +77,59 @@ The page itself (author box, contents list, disclaimer, related articles, final 
 ## Scheduled agent (one draft a day)
 A Claude Code scheduled task runs these steps **every day** at 7:13 a.m. (Bogotá). It writes **one** draft per run. It never publishes: the author lawyer reads the draft and marketing publishes it from `/admin/`.
 
+Six days a week the article is about a **recent, important court decision** in one of the firm's specialties ("Actualidad"). On Sunday it is a **practical guide** from the calendar. Extinción de dominio is paused: never write about it unless a person asks.
+
+### Daily plan (Bogotá date: `TZ=America/Bogota date +%u`, 1 = Monday)
+| Day | Specialty → `category` / `service` | Author (`author`) | Where to look first |
+|---|---|---|---|
+| 1 Monday | Laboral → `laboral` / `laboral` | `rodriguez` (or `moncayo`) | Corte Suprema, Sala Laboral; Corte Constitucional (labor tutelas) |
+| 2 Tuesday | Tributario → `tributario` / `tributario` (`dian` if it is about DIAN procedures) | `martinez` | Consejo de Estado, Sección Cuarta |
+| 3 Wednesday | Comercial → `comercial` / `comercial` | `garcia` (or `gloria`, `leidy`) | Corte Suprema, Sala Civil |
+| 4 Thursday | Contratación Estatal → `contratacion-estatal` / `estatal` | `garcia` | Consejo de Estado, Sección Tercera |
+| 5 Friday | Penal → `penal` / `penal` | `jaramillo` | Corte Suprema, Sala Penal |
+| 6 Saturday | Público → `publico` / `publico` | `gloria` (or `rodriguez` for disciplinary topics) | Consejo de Estado (Secciones Primera and Segunda); Corte Constitucional |
+| 7 Sunday | Practical guide | the calendar topic's `autor` | `content/blog/calendario.yml` |
+
+**A topic from marketing comes first.** If `content/blog/calendario.yml` has a `pendiente` topic of today's category whose `notas` include a link (for example a news item from Ámbito Jurídico), write that topic today instead of searching the bulletins: open the link if you can, but build the article on the decision or rule it reports, read on the official site. (ambitojuridico.com blocks automated access; never copy its text.)
+
+### Court bulletins (official sources for the "Actualidad" days)
+- **Corte Suprema, Sala Laboral:** https://cortesuprema.gov.co/sala-de-casacion-laboral-relatoria-boletines-historico/ (current issue: https://cortesuprema.gov.co/sala-de-casacion-laboral-relatoria-boletines-ultimo-boletin/)
+- **Corte Suprema, Sala Civil:** https://cortesuprema.gov.co/sala-de-casacion-civil-agraria-y-rural-relatoria-boletines/
+- **Corte Suprema, Sala Penal:** https://cortesuprema.gov.co/sala-de-casacion-penal-relatoria-boletines/
+  The Corte Suprema bulletins are PDFs on `archivodigitalapi.cortesuprema.gov.co`; download with `curl` and read the text with `pypdf`.
+- **Corte Constitucional:** https://www.corteconstitucional.gov.co/relatoria/boletines-jurisprudencia — the list is built by JavaScript: open it with Playwright (Chromium is installed) and read the links; the PDFs are under `/relatoria/boletines/Boletin/`. Each sentence is also at `https://www.corteconstitucional.gov.co/relatoria/<year>/<T-or-C-or-SU>-<number>-<yy>.htm`.
+- **Consejo de Estado:** https://www.consejodeestado.gov.co/boletin-de-jurisprudencia/index1.htm — the bulletins are numbered PDFs (`https://www.consejodeestado.gov.co/boletin-de-jurisprudencia/<number>.pdf`). The page does not always link the newest one: try the next numbers after the highest one it links (No. 301 is October–November 2026) until you get a 404, and use the newest.
+
+### Choosing the decision
+1. Use the **newest bulletin** of today's court; go to the previous one only if nothing fits. The decision should be from the last 6 months.
+2. Choose a decision with a **practical consequence for companies and business owners**, the firm's clients: a new rule, a change of doctrine, a clear requirement, a risk. Skip decisions that are only procedural or only about the facts of one case.
+3. **Not already covered:** search `content/blog/` for the decision's number or radicado (`grep -ri "<number>" content/blog`). If it is there, choose another.
+4. **Read the decision itself** when the court's site has it (relatoría or the sentence page). If you can only read the bulletin's summary, say so in `review_notes`.
+5. Cite it exactly as the court does: corporation, sala or sección, date, and number or radicado. Link the official PDF or page in a footnote.
+6. **Privacy:** do not name the people involved (parties, defendants, victims, minors), even if the bulletin does. Describe them by role ("un trabajador", "una sociedad de transporte"). Companies may be named only if they are a public entity.
+7. **No decision fits** (none recent, all covered, or the sites do not respond): write the first `pendiente` calendar topic of today's category, or else the first `pendiente` topic of any category. Say so in the report.
+
+### "Actualidad" article
+Same style, accuracy rules and template as any article, with these points:
+- **Title:** the legal question the decision answers, with the keyword near the start; not the case name. Example: "Estabilidad laboral reforzada: la Corte Suprema precisa cuándo aplica".
+- **Keyword:** the informational search behind the decision ("estabilidad laboral reforzada", "responsabilidad del revisor fiscal"), following the keyword rules. Slug = keyword, short.
+- **Structure:** what was the question and why it matters (intro); `## ¿Qué decidió la Corte?` (the rule in plain words, with a short quote if the wording matters); `## ¿Qué cambia para su empresa?` (concrete consequences, what to do now); the background only if it explains the change. 700–1,200 words.
+- `tags`: leave empty, except `dian` for a Tributario article about DIAN procedures (the only tag `/admin/` keeps).
+
+### Steps
 1. **Start from the latest `main`:** `git fetch origin main && git checkout -B claude/borradores-blog origin/main`.
-2. **Pick the topic:** in `content/blog/calendario.yml`, take the **first** topic with `estado: pendiente`, top to bottom. Skip all other states (`propuesto`, `borrador`, `publicado`, `pausado`). If there is none, go to step 8 and report "No hay temas pendientes en el calendario".
-3. **Check the keyword** is not used by another article or a service page. If it is, do not write the article: report the conflict, so marketing can change the topic.
-4. **Research** in official sources: secretariasenado.gov.co (laws and codes), dian.gov.co and normograma.dian.gov.co, funcionpublica.gov.co (Gestor Normativo), corteconstitucional.gov.co, consejodeestado.gov.co, mintrabajo.gov.co, colombiacompra.gov.co, sic.gov.co, suin-juriscol.gov.co. Some of them may refuse the connection: use another official source, or leave out what you cannot confirm. Never use blogs or other firms' sites as a source.
+2. **Pick the topic** with the daily plan above. On Sunday (or when no decision fits), take the **first** topic with `estado: pendiente`, top to bottom, skipping every other state (`propuesto`, `borrador`, `publicado`, `pausado`). If there is none, report "No hay temas pendientes en el calendario".
+3. **Check the keyword** is not used by another article or a service page. For a calendar topic with a conflict, do not write it: report the conflict, so marketing can change the topic. For a decision, choose another keyword or another decision.
+4. **Research** in official sources: the court sites above, secretariasenado.gov.co (laws and codes), dian.gov.co and normograma.dian.gov.co, funcionpublica.gov.co (Gestor Normativo), mintrabajo.gov.co, colombiacompra.gov.co, sic.gov.co, suin-juriscol.gov.co. Some of them may refuse the connection: use another official source, or leave out what you cannot confirm. Never use blogs or other firms' sites as a source.
 5. **Write the article** following "How G&M writes", "Accuracy" and the template:
-   - From the calendar topic: `titulo` → `title`, `palabra_clave` → `keyword`, `url` → file name, `autor` → `author`, `servicio` → `service`, `etiquetas` → `tags`. Follow its `notas`.
+   - From a calendar topic: `titulo` → `title`, `palabra_clave` → `keyword`, `url` → file name, `autor` → `author`, `servicio` → `service`, `etiquetas` → `tags`. Follow its `notas`.
    - Front matter also: `draft: true`, `reviewed: false`, `generated_by: claude-agente`, `review_notes`, `published` and `updated` = today, `image: /img/blog/<url>.webp`, `image_alt: "Portada del artículo: <title>"`.
 6. **Cover:** `pip install -q -r tools/requirements-portadas.txt` (first time), then `python tools/portada.py <category> <url> "<title>"`.
-7. **Calendar:** change that topic's `estado` from `pendiente` to `borrador`.
-8. **Propose topics when the list runs low:** if fewer than 10 topics remain `pendiente`, add up to 5 new topics at the end of `content/blog/calendario.yml` with `estado: propuesto` and every field filled in (`titulo`, `categoria`, `palabra_clave`, `url`, `autor`, `servicio`, `etiquetas`, `notas` with the angle and why it matters to the firm's clients). Follow the keyword rules; no duplicates of articles or topics. Spread them across the firm's areas. Marketing approves a proposal by changing it to `pendiente`.
+7. **Calendar:** only for a calendar topic, change its `estado` from `pendiente` to `borrador`. An "Actualidad" article does not touch the calendar.
+8. **Propose topics when the list runs low:** if fewer than 4 topics remain `pendiente`, add up to 3 new practical-guide topics at the end of `content/blog/calendario.yml` with `estado: propuesto` and every field filled in (`titulo`, `categoria`, `palabra_clave`, `url`, `autor`, `servicio`, `etiquetas`, `notas` with the angle and why it matters to the firm's clients). Follow the keyword rules; no duplicates of articles or topics. Spread them across the firm's areas; none about extinción de dominio. Marketing approves a proposal by changing it to `pendiente`.
 9. **Check:** `python tools/build_site.py` must finish without "EL SITIO NO SE ACTUALIZÓ". Warnings that your draft is not reviewed are expected.
-10. **Commit only your files** (the article, the cover, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
-11. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the author lawyer who must read it, the `review_notes`, and any topics you proposed.
+10. **Commit only your files** (the article, the cover and, if changed, `content/blog/calendario.yml`); discard everything else the build changed (`git checkout -- . && git clean -fdq blog admin` after `git add`). Then `git push --force origin HEAD:claude/borradores-blog`.
+11. **Report** in Spanish, in a few lines: the title, the `/admin/` category where the draft is, the author lawyer who must read it, the decision it is based on (court, date, number) or the calendar topic, the `review_notes`, and any topics you proposed.
 
 **Never** push to `main`, change `tools/`, `css/`, `js/`, the workflows or a published article, or change any calendar topic except as in steps 7 and 8. The GitHub Action "Revisar y copiar borradores de Claude" (`.github/workflows/borradores.yml`, script `tools/borradores_claude.py`) copies your work into `main` only if you changed nothing else. If it fails, GitHub emails the repo owner with the reason.
 
