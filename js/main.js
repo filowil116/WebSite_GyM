@@ -164,32 +164,6 @@
     parallax();
   }
 
-  // ---- Parallax en las fotos de fondo de sección: solo en escritorio y sin movimiento reducido ----
-  // The photo is 240px taller than the section (style.css), so it can move up to 120px each way.
-  var bgPhotos = document.querySelectorAll('.section-photo > .section-bg');
-  var desktop = window.matchMedia ? window.matchMedia('(min-width: 901px)') : { matches: true };
-  if (bgPhotos.length && !reduceMotion.matches) {
-    var bgTick = false;
-    var bgParallax = function () {
-      bgTick = false;
-      var vh = window.innerHeight;
-      bgPhotos.forEach(function (img) {
-        if (!desktop.matches) { img.style.transform = ''; return; }
-        var r = img.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var shift = (r.top + r.height / 2 - vh / 2) * -0.15;
-        shift = Math.max(-120, Math.min(120, shift));
-        img.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
-      });
-    };
-    var bgRequest = function () {
-      if (!bgTick) { bgTick = true; window.requestAnimationFrame(bgParallax); }
-    };
-    window.addEventListener('scroll', bgRequest, { passive: true });
-    window.addEventListener('resize', bgRequest);
-    bgParallax();
-  }
-
   // ---- Barra de acciones en móvil: aparece cuando el héroe sale de la pantalla ----
   var bar = document.querySelector('.action-bar');
   var heroEl = document.querySelector('main .hero');

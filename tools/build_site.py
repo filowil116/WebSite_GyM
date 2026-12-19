@@ -736,31 +736,6 @@ def hero_img(key):
            f'alt="" fetchpriority="high" decoding="async" style="object-position:{pos}">')
     return f" hero-image overlay-{overlay} on-dark", img
 
-# Third-section background photos (wave 4): name in img/fondos/, overlay colour (same as the page's hero), object-position,
-# optional overlay opacity (default .84, css/style.css)
-SECTION_PHOTOS = {
-    "inicio": ("fondo-inicio", "navy", "50% 50%"),
-    "comercial": ("fondo-comercial", "navy", "50% 50%"),
-    "estatal": ("fondo-contratacion-estatal", "navy", "50% 50%"),
-    "tributario": ("fondo-tributario", "black", "50% 50%"),
-    "dian": ("fondo-dian", "wine", "50% 50%", .9),  # light photo: stronger overlay
-    "laboral": ("fondo-laboral", "wine", "50% 50%"),
-    "publico": ("fondo-publico", "navy", "50% 40%"),
-    "penal": ("fondo-penal", "navy", "50% 50%"),
-    "extincion": ("fondo-extincion-de-dominio", "navy", "50% 50%"),
-    "crear": ("fondo-crear-empresa", "navy", "50% 50%"),
-}
-
-def photo_section(key, id_=""):
-    """Opening tag of a section with a background photo, colour overlay and parallax (main.js)."""
-    name, overlay, pos, *shade = SECTION_PHOTOS[key]
-    style = f' style="--shade:{shade[0]}"' if shade else ""
-    srcset = ", ".join(f"/img/fondos/{name}-{w}.webp {w}w" for w in (1000, 1600, 2400))
-    idattr = f' id="{id_}"' if id_ else ""
-    return (f'<section class="section section-alt section-photo overlay-{overlay} on-dark"{idattr}{style}>\n'
-            f'      <img class="section-bg" src="/img/fondos/{name}-1600.webp" srcset="{srcset}" sizes="100vw" '
-            f'width="2400" height="1350" alt="" loading="lazy" decoding="async" style="object-position:{pos}">')
-
 def hero_rating(href):
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     return f'<p class="hero-rating"><a href="{href}"{ext}>{STARS} <strong>{G_RATING}</strong> · {G_COUNT} reseñas en Google</a></p>'
@@ -881,7 +856,7 @@ home_body = f'''{hero("Consultores Jurídicos · Bogotá y Estados Unidos",
     image="inicio", rating="#resenas")}
 {trust_bar(sectors=True)}
 
-    {photo_section("inicio", "servicios")}
+    <section class="section section-alt" id="servicios">
       <div class="container">
         {section_head("Servicios", "Áreas de práctica", "Asesoría preventiva, acompañamiento y defensa en los asuntos legales que más impactan a su empresa.")}
         <div class="grid grid-3 area-list">{area_cards}</div>
@@ -1073,7 +1048,7 @@ com_body = f'''{hero("Derecho Comercial y Societario", "Abogados especialistas e
 {trust_bar(sectors=True, title="G&amp;M en cifras: derecho comercial colombiano",
     area="Especialistas y magísteres en derecho comercial y societario · Oficina en Bogotá y cobertura en todo el país")}
 
-    {photo_section("comercial")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué asuntos de derecho comercial podemos apoyarle?")}
         {cards([
@@ -1128,7 +1103,7 @@ est_body = f'''{hero("Contratación Estatal", "Abogados expertos en contratació
 {trust_bar(sectors=True, sector_label="Experiencia en sectores estratégicos", title="Respaldo y experiencia",
     area="Magísteres en Derecho del Estado, con experiencia en litigios con el sector público y en contratación pública y comercial · Defensa de contratistas ante entidades del Estado, en sede administrativa, judicial y arbitral")}
 
-    {photo_section("estatal")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué podemos apoyarle en contratación pública?", "Contratos de obra, suministro e interventoría, y acompañamiento a empresas que contratan con entidades públicas.")}
         {cards([
@@ -1170,7 +1145,7 @@ trib_body = f'''{hero("Derecho Tributario", "Abogados especialistas en derecho t
     aside=free_consult_card(["Planeación y cumplimiento", "Defensa ante la DIAN y Hacienda", "Acuerdos de pago y cobro coactivo", "Defensa penal tributaria"]), image="tributario", rating="#resenas")}
 {trust_bar(area="Especialistas en derecho tributario y aduanero · Defensa ante la DIAN y Secretarías de Hacienda")}
 
-    {photo_section("tributario")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué podemos apoyarle en materia tributaria?")}
         <div class="grid grid-3 compact-list">
@@ -1224,7 +1199,7 @@ dian_body = f'''{hero("Defensa tributaria · DIAN", "Abogado tributario en Colom
     trail, image="dian", rating=G_REVIEWS_URL)}
 {trust_bar()}
 
-    {photo_section("dian")}
+    <section class="section section-alt">
       <div class="container split">
         <div class="reveal">
           <span class="badge">Atención</span>
@@ -1295,7 +1270,7 @@ lab_body = f'''{hero("Derecho Laboral", "Abogados laborales expertos en Colombia
 {trust_bar(title="Datos de G&amp;M en derecho laboral colombiano",
     area="Especialistas en derecho laboral individual y colectivo · Acompañamos a pymes y grandes empresas en sus relaciones laborales · Oficina en Bogotá y atención remota en Medellín, Cali y todo el país")}
 
-    {photo_section("laboral")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué asuntos de derecho laboral podemos apoyarle?")}
         {cards([
@@ -1346,7 +1321,7 @@ pub_body = f'''{hero("Derecho Público y Administrativo", "Abogado en derecho p�
 {trust_bar(title="Algunos datos de G&amp;M en derecho público y administrativo",
     area="Magísteres en Derecho del Estado y en Derechos Humanos · Más de 15 años de experiencia en litigios y acciones colectivas · Oficina en Bogotá y cobertura remota en todo el país")}
 
-    {photo_section("publico")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué conflictos de derecho público y administrativo podemos apoyarle?")}
         <div class="grid grid-3 compact-list">
@@ -1402,7 +1377,7 @@ pen_body = f'''{hero("Derecho Penal", "Abogado penalista en Bogotá: defensa pen
 {trust_bar(title="Datos de G&amp;M en derecho penal",
     area="Magíster en Derecho Penal y especialista en Derecho Procesal Penal · Más de 20 años de experiencia en litigio penal · Oficina en Bogotá y cobertura en todo el país")}
 
-    {photo_section("penal")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿En qué asuntos penales podemos apoyarle?")}
         <div class="grid grid-3 compact-list">
@@ -1447,7 +1422,7 @@ ext_body = f'''{hero("Extinción de Dominio", "Abogado en extinción de dominio 
 {trust_bar(title="Datos de G&amp;M en extinción de dominio",
     area="10 años de experiencia en extinción de dominio · Magíster en Derecho Penal · Oficina en Bogotá y cobertura en todo el país")}
 
-    {photo_section("extincion")}
+    <section class="section section-alt">
       <div class="container">
         {section_head("Servicios", "¿Cómo le ayudamos en un proceso de extinción de dominio?")}
         <div class="grid grid-3 compact-list">
@@ -1492,7 +1467,7 @@ emp_body = f'''{hero("Emprendedores", "Cree su empresa en Colombia",
     btn("Quiero crear mi empresa", "#formulario") + btn("Escríbanos por WhatsApp", wa_link("Hola, quiero crear mi empresa."), "secondary", True), trail, rating=G_REVIEWS_URL)}
 {trust_bar()}
 
-    {photo_section("crear")}
+    <section class="section section-alt">
       <div class="container narrow">
         {section_head("Todo incluido", "Todo lo que necesita para arrancar")}
         <ul class="checklist two reveal">

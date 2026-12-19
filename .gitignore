@@ -3,6 +3,3 @@ img/hero/originales/
 
 # Python cache
 __pycache__/
-
-# Original section background photos (heavy; the site uses the WebP versions in img/fondos/)
-img/fondos/originales/
