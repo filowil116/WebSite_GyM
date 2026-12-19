@@ -73,7 +73,7 @@ temas:
   servicio: extincion
   etiquetas: []
   notas: 'Fase inicial ante la Fiscalía y juicio ante el juez especializado (Ley 1708 de 2014): qué pasa en cada etapa, cuándo puede pedir pruebas y oponerse.'
-  estado: pendiente
+  estado: pausado
 - titulo: ¿Cómo demandar al Estado? Medios de control y plazos
   categoria: publico
   palabra_clave: demanda contra el Estado
@@ -109,7 +109,7 @@ temas:
   servicio: extincion
   etiquetas: []
   notas: Embargo, secuestro y suspensión del poder dispositivo; el control de legalidad ante el juez; qué pasa con un inmueble o una empresa mientras dura el proceso.
-  estado: pendiente
+  estado: pausado
 - titulo: Calendario tributario 2027 para empresas
   categoria: tributario
   palabra_clave: calendario tributario 2027
@@ -145,7 +145,7 @@ temas:
   servicio: extincion
   etiquetas: []
   notas: Qué significa, qué debe probar el comprador o acreedor, y ejemplos de cuidados que demuestran la buena fe al comprar un bien.
-  estado: pendiente
+  estado: pausado
 - titulo: 'Liquidación del contrato estatal: plazos y efectos'
   categoria: contratacion-estatal
   palabra_clave: liquidación contrato estatal
@@ -181,7 +181,7 @@ temas:
   servicio: extincion
   etiquetas: []
   notas: 'Lista práctica de revisión antes de comprar: certificado de tradición, historia del bien y de los vendedores, origen del dinero. Conecta con la buena fe exenta de culpa.'
-  estado: pendiente
+  estado: pausado
 - titulo: 'Delitos tributarios en Colombia: cuándo una deuda con la DIAN es penal'
   categoria: tributario
   palabra_clave: delitos tributarios
