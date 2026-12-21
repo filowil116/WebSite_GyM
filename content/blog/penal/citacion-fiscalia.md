@@ -7,7 +7,7 @@ keyword: citación de la Fiscalía
 author: jaramillo
 published: 2026-12-20
 updated: 2026-12-20
-image: /img/blog/citacion-fiscalia.webp
+image: /img/blog/85d44a62-1a01-44bf-8b78-23eeecad05cd.webp
 image_alt: 'Portada del artículo: ¿Qué hacer si la Fiscalía lo cita? Sus derechos'
 summary: Primero, identifique para qué lo citan. Una entrevista como testigo, un interrogatorio como indiciado, una audiencia de imputación o una conciliación tienen efectos distintos. En todas conserva sus derechos constitucionales y, si puede resultar investigado, tiene derecho a guardar silencio y a ir con un abogado de confianza. No ignore la citación.
 excerpt: Tipos de citación, sus derechos y qué hacer antes de asistir.
@@ -16,6 +16,7 @@ faq_link: ''
 featured: false
 draft: true
 reviewed: false
+reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
   - Ley 906 de 2004, arts. 8 (lits. a, b, c, e, g), 97, 119, 200, 206, 267, 282, 286, 288, 289, 291, 292, 351, 383, 384, 385 y 522: leídos en secretariasenado.gov.co (texto actualizado al 15 de diciembre de 2026). Revisar las notas de exequibilidad condicionada de los arts. 8, 282, 289, 291, 351 y 385, que no se desarrollan en el texto.
