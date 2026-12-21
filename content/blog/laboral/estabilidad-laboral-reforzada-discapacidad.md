@@ -1,13 +1,13 @@
 ---
 title: Estabilidad laboral reforzada por discapacidad en la obra o labor
-meta_title: 'Estabilidad Laboral Reforzada por Discapacidad | G&M'
+meta_title: Estabilidad Laboral Reforzada por Discapacidad | G&M
 description: 'Estabilidad laboral reforzada por discapacidad en contratos por obra o labor: qué debe probar la empresa para terminar el contrato, según la Corte Suprema.'
 category: laboral
 keyword: estabilidad laboral reforzada por discapacidad
 author: rodriguez
 published: 2026-12-21
 updated: 2026-12-21
-image: /img/blog/estabilidad-laboral-reforzada-discapacidad.webp
+image: /img/blog/39eb9e33-e5f9-4b9e-8f51-9e7c2034101d.webp
 image_alt: 'Portada del artículo: Estabilidad laboral reforzada por discapacidad en la obra o labor'
 summary: Sí aplica. Si el trabajador con contrato por obra o labor tiene una discapacidad que la empresa conoce, se presume que el despido es discriminatorio. Para desvirtuarlo, la empresa debe probar que la obra contratada terminó de verdad. No basta decir que ya no necesita el cargo ni enviar una carta de "finalización de la labor".
 excerpt: La Corte Suprema precisa qué debe probar la empresa para terminar un contrato por obra o labor.
@@ -16,6 +16,7 @@ faq_link: ''
 featured: false
 draft: true
 reviewed: false
+reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
   - Decisión base: Corte Suprema de Justicia, Sala de Casación Laboral, SL1286-2026 del 23 de septiembre de 2026, rad. 05001-31-05-021-2018-00670-01 (no casa). Leídas la sentencia completa y la ficha de relatoría en archivodigitalapi.cortesuprema.gov.co (Boletín Laboral n.º 11 del 15 de diciembre de 2026).
