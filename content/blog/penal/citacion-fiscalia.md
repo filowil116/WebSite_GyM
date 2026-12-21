@@ -14,8 +14,8 @@ excerpt: Tipos de citación, sus derechos y qué hacer antes de asistir.
 service: penal
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
