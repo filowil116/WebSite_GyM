@@ -16,7 +16,7 @@ faq_link: ''
 featured: false
 draft: false
 reviewed: true
-reviewed_by: ''
+reviewed_by: jaramillo
 generated_by: claude-agente
 review_notes: |-
   - Ley 906 de 2004, arts. 8 (lits. a, b, c, e, g), 97, 119, 200, 206, 267, 282, 286, 288, 289, 291, 292, 351, 383, 384, 385 y 522: leídos en secretariasenado.gov.co (texto actualizado al 15 de diciembre de 2026). Revisar las notas de exequibilidad condicionada de los arts. 8, 282, 289, 291, 351 y 385, que no se desarrollan en el texto.
