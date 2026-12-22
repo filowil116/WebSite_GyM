@@ -37,19 +37,19 @@ faqs:
 tags: []
 ---
 
-Recibir una citación de la Fiscalía genera inquietud, sobre todo cuando no dice con claridad si usted es testigo o investigado. Para un empresario o un directivo, la respuesta define qué decir, qué documentos llevar y si debe ir con abogado. Esta guía explica los tipos de citación, los derechos que tiene en cada una y los pasos que conviene seguir antes de asistir.
+Recibir una citación de la Fiscalía General de la Nación genera inquietud, sobre todo cuando no dice con claridad si usted es testigo o investigado. Para un empresario o un directivo, la respuesta define qué decir, qué documentos llevar y si debe ir con abogado. Esta guía explica los tipos de citación, los derechos que tiene en cada una y los pasos que conviene seguir antes de asistir.
 
 ## ¿Qué tipos de citación puede enviar la Fiscalía?
 
-El proceso penal en Colombia se rige por la Ley 906 de 2004 (Código de Procedimiento Penal). En la etapa de investigación, la Fiscalía y la policía judicial que ella dirige[^1] pueden llamarlo por razones muy distintas:
+El proceso penal en Colombia se rige por la Ley 906 de 2004 (Código de Procedimiento Penal). En la etapa de indagación e investigación, la Fiscalía y la policía judicial que ella dirige[^1] pueden llamarlo por razones muy distintas:
 
 1. **Entrevista.** La policía judicial entrevista a quien considera víctima, testigo o persona con información útil[^2]. Es la citación más frecuente: por ejemplo, el gerente de una empresa a la que le robaron mercancía o el contador que conoce los movimientos de una cuenta.
-2. **Interrogatorio a indiciado.** Si el fiscal o la policía judicial tienen motivos fundados para pensar que usted es autor o partícipe del delito, pueden interrogarlo. "Indiciado" es la persona sobre la que recaen sospechas, aunque todavía no tenga cargos formales[^3].
+2. **Interrogatorio a indiciado.** Si el fiscal o la policía judicial tienen motivos fundados para pensar que usted es autor o partícipe del delito, pueden interrogarlo. "Indiciado" es la persona sobre la que recaen sospechas, aunque todavía no tenga cargos formales[^3]. Siempre debe concurrir asistido de un abogado, en algunos casos lo mejor es guardar silencio. 
 3. **Audiencia de formulación de imputación.** Es la diligencia ante un juez de control de garantías en la que la Fiscalía le comunica que es "imputado", es decir, que lo investiga formalmente por un delito concreto[^4].
-4. **Diligencia de conciliación.** En los delitos querellables (los que solo se investigan si la víctima presenta querella, como algunas lesiones personales o la injuria), la conciliación es obligatoria antes de que la Fiscalía ejerza la acción penal[^5].
-5. **Testimonio en juicio.** Si el caso llega a juicio, usted puede ser citado como testigo ante el juez.
+4. **Diligencia de conciliación.** En los delitos querellables (los que solo se investigan si la víctima presenta querella, como algunas lesiones personales, injuria, calumnia, entre otros), la conciliación es obligatoria antes de que la Fiscalía ejerza la acción penal. Sea mediante imputación o traslado del escrito de acusación[^5].
+5. **Testimonio en juicio.** Si el caso llega a juicio, usted puede ser citado como testigo ante el juez, su asistencia es obligatoria. 
 
-Lea la citación con cuidado: debe indicar quién lo cita, la fecha, el lugar y el número de la noticia criminal. Si no dice en qué calidad lo llaman, pregúntelo al despacho antes de asistir.
+Lea la citación con cuidado: debe indicar quién lo cita, la fecha, el lugar y el número de la noticia criminal. Si no dice en qué calidad lo llaman, confirme con el despacho antes de asistir a la audiencia. 
 
 ## ¿Qué derechos tiene si la Fiscalía lo cita?
 
@@ -69,6 +69,8 @@ Si lo citan como posible responsable, el Código de Procedimiento Penal concreta
 No tiene que esperar a la imputación para buscar defensa. Quien advierte que se adelanta una investigación en su contra puede asesorarse de un abogado, recoger elementos que lo favorezcan y pedir al juez de control de garantías que proteja sus derechos fundamentales[^7]. La ley también le permite designar defensor desde que la Fiscalía le comunica que es investigado[^8].
 
 Si la citación lo ubica como indiciado o imputado, nuestros [abogados penalistas](/abogado-penal/) pueden revisar el caso y preparar la diligencia con usted.
+
+**¿Necesita ayuda con su caso?. Nuestros abogados penalistas lo revisan sin costo en una primera asesoría.** 
 
 ## ¿Estoy obligado a asistir?
 
@@ -95,7 +97,7 @@ Por ejemplo, un gerente citado a imputación por un presunto fraude en una licit
 
 1. **Verifique la citación.** Confirme que proviene de la Fiscalía llamando al despacho por los canales oficiales de la entidad, no al número que aparezca en un mensaje sospechoso.
 2. **Identifique su calidad.** Pregunte si lo citan como testigo, víctima, indiciado o imputado, y por qué hechos.
-3. **Busque asesoría si puede resultar investigado.** Si hay alguna posibilidad de que lo vinculen al caso, consulte con un abogado antes de hablar, no después.
+3. **Busque asesoría si puede resultar investigado.** Si hay alguna posibilidad de que lo vinculen al caso, consulte con un abogado antes de hablar, no después. En algunos casos es mejor guardar silencio. 
 4. **Ordene los documentos.** Reúna contratos, correos, facturas o actas relacionados con los hechos. Entregue solo lo pertinente y deje constancia de lo que entrega.
 5. **Prepare su versión con su abogado.** Si decide declarar, hágalo con claridad y sin especular. Si no está seguro de algo, dígalo.
 6. **Lea antes de firmar.** Revise el acta o el registro de la diligencia y pida que se corrija cualquier error.
