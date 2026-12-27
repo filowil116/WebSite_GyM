@@ -64,7 +64,7 @@ temas:
   servicio: laboral
   etiquetas: []
   notas: ''
-  estado: pendiente
+  estado: borrador
 - titulo: Etapas del proceso de extinción de dominio y sus plazos
   categoria: extincion-de-dominio
   palabra_clave: proceso de extinción de dominio
