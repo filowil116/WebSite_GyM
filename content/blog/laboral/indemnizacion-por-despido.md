@@ -14,8 +14,8 @@ excerpt: Cuántos días de salario se pagan según el contrato, con ejemplos.
 service: laboral
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
 reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
