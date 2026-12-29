@@ -1,15 +1,15 @@
 ---
 title: 'Indemnización por despido sin justa causa: cómo se calcula'
 meta_title: 'Indemnización por Despido: Cómo se Calcula en 2027 | G&M'
-description: 'Cómo se calcula la indemnización por despido sin justa causa en Colombia según el contrato, el salario y el tiempo de servicio, con ejemplos y plazos.'
+description: Cómo se calcula la indemnización por despido sin justa causa en Colombia según el contrato, el salario y el tiempo de servicio, con ejemplos y plazos.
 category: laboral
 keyword: indemnización por despido
 author: rodriguez
 published: 2026-12-27
 updated: 2026-12-27
-image: /img/blog/indemnizacion-por-despido.webp
+image: /img/blog/b75316a5-156e-4ed5-a60b-b05c61654a2c.webp
 image_alt: 'Portada del artículo: Indemnización por despido sin justa causa: cómo se calcula'
-summary: 'Depende del contrato. En el indefinido se pagan 30 días de salario por el primer año y 20 por cada año siguiente; si el salario es de diez mínimos o más, 20 y 15 días. En el contrato a término fijo se pagan los salarios que faltan hasta el vencimiento, y en obra o labor, mínimo 15 días.'
+summary: Depende del contrato. En el indefinido se pagan 30 días de salario por el primer año y 20 por cada año siguiente; si el salario es de diez mínimos o más, 20 y 15 días. En el contrato a término fijo se pagan los salarios que faltan hasta el vencimiento, y en obra o labor, mínimo 15 días.
 excerpt: Cuántos días de salario se pagan según el contrato, con ejemplos.
 service: laboral
 faq_link: ''
