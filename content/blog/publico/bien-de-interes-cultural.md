@@ -7,7 +7,7 @@ keyword: bien de interés cultural
 author: gloria
 published: 2026-12-26
 updated: 2026-12-26
-image: /img/blog/bien-de-interes-cultural.webp
+image: /img/blog/ff150efe-faf8-43b0-a7d6-274d5cfae011.webp
 image_alt: 'Portada del artículo: Bien de interés cultural: ¿vale aunque no identifique su predio?'
 summary: Sí puede valer. En octubre de 2026, el Consejo de Estado mantuvo la declaratoria de un centro histórico hecha en 2002, aunque no identificaba cada inmueble ni incluía el plan de protección. Si su predio está en una zona así, necesita autorización de la autoridad cultural antes de hacer obras, además de la licencia urbanística.
 excerpt: El Consejo de Estado mantuvo la protección de un centro histórico. Qué debe revisar el dueño.
@@ -16,6 +16,7 @@ faq_link: ''
 featured: false
 draft: true
 reviewed: false
+reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
   - Decisión base: Consejo de Estado, Sección Primera, 29 de octubre de 2026, rad. 11001-03-24-000-2016-00197-00. Solo se leyó el resumen del Boletín 301 (págs. 9 y 10); la sentencia completa no se pudo abrir (SAMAI no es accesible desde este entorno). Conviene leerla antes de publicar.
