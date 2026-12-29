@@ -14,9 +14,9 @@ excerpt: El Consejo de Estado mantuvo la protección de un centro histórico. Qu
 service: publico
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
-reviewed_by: ''
+draft: false
+reviewed: true
+reviewed_by: garcia
 generated_by: claude-agente
 review_notes: |-
   - Decisión base: Consejo de Estado, Sección Primera, 29 de octubre de 2026, rad. 11001-03-24-000-2016-00197-00. Solo se leyó el resumen del Boletín 301 (págs. 9 y 10); la sentencia completa no se pudo abrir (SAMAI no es accesible desde este entorno). Conviene leerla antes de publicar.
