@@ -7,15 +7,16 @@ keyword: obtención de documento público falso
 author: jaramillo
 published: 2026-12-25
 updated: 2026-12-25
-image: /img/blog/obtencion-documento-publico-falso.webp
+image: /img/blog/cc0ed20d-5f4c-45eb-acab-4676cd28554c.webp
 image_alt: 'Portada del artículo: Obtención de documento público falso: ¿cuándo es delito en notaría?'
 summary: Es delito cuando alguien, a sabiendas, engaña a un servidor público para que deje constancia de algo falso en un documento que puede servir de prueba. En noviembre de 2026, la Corte Suprema aclaró que no hace falta buscar un beneficio ni causar un daño, y confirmó la condena de un prestamista que canceló una hipoteca ajena.
 excerpt: La Corte Suprema confirma la condena de quien canceló una hipoteca que ya no era suya.
 service: penal
 faq_link: ''
 featured: false
-draft: true
-reviewed: false
+draft: false
+reviewed: true
+reviewed_by: ''
 generated_by: claude-agente
 review_notes: |-
   - Decisión base: Corte Suprema, Sala de Casación Penal, SP1431-2026, rad. 70534, 11 de noviembre de 2026, M.P. Gerardo Barbosa Castillo. Se leyó la sentencia completa en el sitio de la Corte y su resumen en el Boletín 11 de 2026. El PDF enlazado en la nota 1 contiene los nombres de las partes; el artículo no los menciona. Decidir si se prefiere enlazar solo el boletín, que usa iniciales.
